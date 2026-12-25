@@ -1,21 +1,28 @@
-/* Общий набор для комнат второго этажа: шапка, рекорды, всплывашки, карточки, пауза, «Шеф рядом» */
+/* Общий набор для спецпроекта «Сделайте вирусно: до курантов» — агентство «Сёстры» */
 (function () {
   'use strict';
-  var PFX = 'sv:';
+  var PFX = 'sv:ny27:';
   var K = {};
 
   K.get = function (k, d) { try { var v = localStorage.getItem(PFX + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } };
   K.set = function (k, v) { try { localStorage.setItem(PFX + k, JSON.stringify(v)); } catch (e) {} };
   K.del = function (k) { try { localStorage.removeItem(PFX + k); } catch (e) {} };
   K.best = function (k) { return K.get('best:' + k, null); };
-  // lowerIsBetter для времени; label попадает на дверь комнаты на этаже
+
+  var ARCADE_IDS = ['kontent-plan', 'pravki', 'kpi', 'soglasovanie', 'kommentarii', 'voronka'];
   K.record = function (k, v, label, lowerIsBetter) {
-    K.set('last:' + k, { v: v, t: Date.now() }); // последний результат: его читают задания во дворе
+    K.set('last:' + k, { v: v, t: Date.now() });
     var b = K.best(k);
     var isNew = b == null || (lowerIsBetter ? v < b : v > b);
     if (isNew) { K.set('best:' + k, v); if (label) K.set('label:' + k, label); }
+    var played = K.get('arcade:played', {});
+    if (ARCADE_IDS.indexOf(k) >= 0) {
+      played[k] = 1; K.set('arcade:played', played);
+      if (ARCADE_IDS.every(function (id) { return !!played[id]; })) K.unlock('arcade_all');
+    }
     return { best: isNew ? v : b, isNew: isNew };
   };
+
   K.fmt = function (n) { return Math.round(n).toLocaleString('ru-RU'); };
   K.tok = function (name) { return getComputedStyle(document.documentElement).getPropertyValue('--' + name).trim(); };
   K.rand = function (a) { return a[Math.floor(Math.random() * a.length)]; };
@@ -24,16 +31,130 @@
   K.FONT = "Onest, 'Segoe UI', system-ui, sans-serif";
   K.onTheme = function (fn) { try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', fn); } catch (e) {} };
 
-  // шапка комнаты
+  // ——— Достижения и пасхалки ———
+  K.ACH_DEFS = [
+    { id: 'first_step', ico: '🎄', t: 'Первый рабочий декабрь', d: 'Пройти любой новогодний квест' },
+    { id: 'rosa_lead', ico: '💄', t: 'Директор по\u00A0красоте', d: 'Пройти все 5\u00A0уровней завода «Роса»' },
+    { id: 'sisters_lead', ico: '🧵', t: 'Свой в\u00A0«Сёстрах»', d: 'Пройти все 5\u00A0уровней студии «Сёстры»' },
+    { id: 'both_sides', ico: '🌉', t: 'По\u00A0обе стороны двора', d: 'Дойти до\u00A0лида на\u00A0заводе и\u00A0в\u00A0студии' },
+    { id: 'master_hand', ico: '✨', t: 'Почерк мастера', d: 'Набрать 90+\u00A0% очков без\u00A0трёх рисков' },
+    { id: 'clean_pin', ico: '🧹', t: 'Чистый закреп\u00A02027', d: 'Снять рекламные хвосты без\u00A0единого штрафа' },
+    { id: 'no_logo', ico: '🖋️', t: 'Узнали без\u00A0логотипа', d: 'Сохранить почерк бренда в\u00A0текстах' },
+    { id: 'gift_love', ico: '🎁', t: 'Подарок без\u00A0условий', d: 'Отправить сургучные боксы без\u00A0бартера' },
+    { id: 'no_six_fingers', ico: '✋', t: 'Шестой палец не\u00A0прошёл', d: 'Поймать нейробрак до\u00A0публикации' },
+    { id: 'bot_vacation', ico: '🤖', t: 'Бот отправлен в\u00A0отпуск', d: 'Обезвредить ИИ-дежурного 30\u00A0декабря' },
+    { id: 'weekend_safe', ico: '⛸️', t: 'Выходные целы', d: 'Не\u00A0сорвать вечер команды перед праздником' },
+    { id: 'smart_budget', ico: '📊', t: 'Формула 60/20/10/10', d: 'Защитить взвешенный план на\u00A02027\u00A0год' },
+    { id: 'lemon_drop', ico: '🍋', t: 'Лимонная долька мудрости', d: 'Заглянуть к\u00A0Альберту Михайловичу в\u00A05\u00A0квестах' },
+    { id: 'pine_raf', ico: '☕', t: 'Пихтовый перерыв', d: 'Восстановить нервы кофе или\u00A0мандарином' },
+    { id: 'boss_near', ico: '📉', t: 'Олег, ты\u00A0где?', d: 'Спрятать игру таблицей «Шеф рядом» (Esc)' },
+    { id: 'meme_hunter', ico: '🕵️', t: 'Мемолог Урала', d: 'Найти 8\u00A0пасхалок в\u00A0заводе и\u00A0студии' },
+    { id: 'yard_helper', ico: '⛄', t: 'Душа квартала', d: 'Выполнить все 7\u00A0поручений во\u00A0дворе' },
+    { id: 'arcade_all', ico: '🎮', t: 'Чемпион перерыва', d: 'Сыграть во\u00A0все 6\u00A0мини-игр двора' }
+  ];
+  K.achMap = function () { return K.get('ach', {}); };
+  K.achCount = function () { return Object.keys(K.achMap()).length; };
+  K.unlock = function (id) {
+    var m = K.achMap();
+    if (m[id]) return false;
+    var def = K.ACH_DEFS.filter(function (a) { return a.id === id; })[0];
+    if (!def) return false;
+    m[id] = Date.now();
+    K.set('ach', m);
+    K.toast(def.ico + ' Достижение: ' + def.t, 3600);
+    K.syncAchBtn();
+    return true;
+  };
+  K.meme = function (id) {
+    var seen = K.get('memes', {});
+    if (seen[id]) return Object.keys(seen).length;
+    seen[id] = 1;
+    K.set('memes', seen);
+    var n = Object.keys(seen).length;
+    if (n === 8) K.unlock('meme_hunter');
+    else if (n < 8) K.toast('Пасхалка найдена (' + n + '/8)', 2200);
+    return n;
+  };
+  K.totalPoints = function () {
+    var total = 0;
+    ['client', 'agency'].forEach(function (side) {
+      var p = K.get('kv:prog:' + side, { done: {} });
+      Object.keys(p.done || {}).forEach(function (qid) { total += (p.done[qid] && p.done[qid].score) || 0; });
+    });
+    return total;
+  };
+  K.syncAchBtn = function () {
+    var b = document.getElementById('kitAchBtn');
+    if (b) b.textContent = 'Достижения ' + K.achCount() + '/' + K.ACH_DEFS.length;
+    var hb = document.getElementById('homeAchBtn');
+    if (hb) hb.textContent = 'Доска достижений (' + K.achCount() + '/' + K.ACH_DEFS.length + ')';
+  };
+  K.showAchievements = function () {
+    K.closeCard();
+    var m = K.achMap(), cnt = Object.keys(m).length, pts = K.totalPoints();
+    var memes = Object.keys(K.get('memes', {})).length;
+    var ov = document.createElement('div');
+    ov.className = 'kit-over'; ov.id = 'kitOver';
+    var items = K.ACH_DEFS.map(function (a) {
+      var on = !!m[a.id];
+      return '<div class="ach-item' + (on ? ' on' : '') + '"><span class="ach-ico">' + (on ? a.ico : '▫️') + '</span><div><b>' + a.t + '</b><small>' + a.d + '</small></div></div>';
+    }).join('');
+    ov.innerHTML =
+      '<div class="kit-card wide" role="dialog" aria-modal="true">' +
+      '<div class="ach-head"><div><div class="kit-stamp">Квартал у\u00A0Миасса · Доска достижений</div><h2>Ваши значки и\u00A0итоги\u00A02026</h2></div></div>' +
+      '<div class="kit-nums">' +
+      '<div class="kit-num"><span>Достижения</span><b>' + cnt + ' / ' + K.ACH_DEFS.length + '</b></div>' +
+      '<div class="kit-num"><span>Очки квестов</span><b>' + pts + ' / 1\u00A0000</b></div>' +
+      '<div class="kit-num"><span>Пасхалки</span><b>' + Math.min(memes, 8) + ' / 8</b></div>' +
+      '</div>' +
+      '<div class="ach-grid">' + items + '</div>' +
+      '<div class="ach-cta"><b>Новогодний спецпроект агентства «Сёстры»</b><br>Гайд по\u00A0правилам соцсетей\u00A02027, кейсы и\u00A0новости\u00A0— в\u00A0<a href="https://t.me/sistersagency" target="_blank" rel="noopener">Telegram-канале «Сестёр»</a> и\u00A0на\u00A0<a href="https://sisters.team" target="_blank" rel="noopener">sisters.team</a>.</div>' +
+      '<div class="kit-card-btns">' +
+      '<button type="button" class="kit-btn gold" id="achShare">Скопировать результат</button>' +
+      '<button type="button" class="kit-btn ghost" id="achClose">Закрыть</button>' +
+      '</div></div>';
+    var host = document.body;
+    host.appendChild(ov);
+    ov.querySelector('#achClose').addEventListener('click', function () { K.closeCard(); });
+    ov.addEventListener('click', function (e) { if (e.target === ov) K.closeCard(); });
+    ov.querySelector('#achShare').addEventListener('click', function () {
+      var txt = 'Я прошёл спецпроект агентства «Сёстры» — «Сделайте вирусно: до курантов» (Челябинск, декабрь 2026). Очки: ' + pts + '/1000, достижения: ' + cnt + '/' + K.ACH_DEFS.length + '. Попробовать: https://scsstrs-ai.github.io/sdelayte-virusno/';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(function () { K.toast('Результат скопирован — отправьте коллегам'); }, function () { K.toast('Скопируйте вручную из адресной строки'); });
+      } else K.toast('Очки: ' + pts + ', значки: ' + cnt + '/' + K.ACH_DEFS.length);
+    });
+  };
+
+  // ——— Снег на фоне ———
+  K.snow = function () {
+    if (K.reduced || document.querySelector('.kit-snow')) return;
+    var box = document.createElement('div'); box.className = 'kit-snow'; box.setAttribute('aria-hidden', 'true');
+    for (var i = 0; i < 24; i++) {
+      var f = document.createElement('i');
+      f.style.left = ((i * 4.3 + (i % 3) * 1.7) % 100) + '%';
+      f.style.setProperty('--s', (2.5 + (i % 4) * 1.2) + 'px');
+      f.style.setProperty('--o', (0.28 + (i % 5) * 0.1).toFixed(2));
+      f.style.setProperty('--d', (11 + (i % 7) * 2.4) + 's');
+      f.style.setProperty('--dl', (-(i * 1.9) % 16) + 's');
+      f.style.setProperty('--sw', ((i % 2 ? 1 : -1) * (12 + (i % 5) * 6)) + 'px');
+      box.appendChild(f);
+    }
+    document.body.insertBefore(box, document.body.firstChild);
+  };
+
+  // ——— Шапка ———
   K.mount = function (o) {
     var top = document.getElementById('kitTop');
-    var back = o.back || { href: '../dvor/', label: 'Во двор' };
+    var back = o.back || { href: '../ofis/?side=dvor', label: 'Во\u00A0двор' };
     top.innerHTML =
-      '<a class="kit-logo" href="' + back.href + '">сделайте вирусно</a>' +
+      '<a class="kit-logo" href="' + back.href + '">сёстры</a>' +
       '<div class="kit-room"><span>' + o.room + '</span><b>' + o.game + '</b></div>' +
-      '<div class="kit-actions"><button class="kit-btn ghost" type="button" id="kitBossBtn" title="Клавиша Esc">Шеф рядом</button>' +
+      '<div class="kit-actions">' +
+      '<button class="kit-btn gold" type="button" id="kitAchBtn">Достижения ' + K.achCount() + '/' + K.ACH_DEFS.length + '</button>' +
+      '<button class="kit-btn ghost" type="button" id="kitBossBtn" title="Клавиша Esc">Шеф рядом</button>' +
       '<a class="kit-btn" href="' + back.href + '">' + back.label + '</a></div>';
     document.getElementById('kitBossBtn').addEventListener('click', function () { K.boss(true); });
+    document.getElementById('kitAchBtn').addEventListener('click', function () { K.showAchievements(); });
     if (o.stats) K.stats(o.stats);
   };
   K.stats = function (defs) {
@@ -50,7 +171,7 @@
     b.addEventListener('click', fn); box.appendChild(b); return b;
   };
 
-  // всплывашки сверху
+  // ——— Тосты ———
   K.toast = function (text, ms) {
     var box = document.querySelector('.kit-toasts');
     if (!box) { box = document.createElement('div'); box.className = 'kit-toasts'; box.setAttribute('aria-live', 'polite'); document.body.appendChild(box); }
@@ -59,55 +180,62 @@
     setTimeout(function () { t.classList.add('out'); setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 300); }, ms || 2400);
   };
 
-  // карточка поверх сцены: {stamp, title, text, nums:[[подпись, значение]], btns:[[текст, fn]]}
+  // ——— Карточки поверх сцены ———
   K.card = function (o) {
     K.closeCard();
-    var stage = document.querySelector('.kit-stage');
+    var stage = o.global ? document.body : (document.querySelector('.kit-stage') || document.body);
     var ov = document.createElement('div'); ov.className = 'kit-over'; ov.id = 'kitOver';
-    var h = '<div class="kit-card" role="dialog" aria-modal="true">';
+    var h = '<div class="kit-card' + (o.wide ? ' wide' : '') + (o.fail ? ' fail' : '') + '" role="dialog" aria-modal="true">';
     if (o.stamp) h += '<div class="kit-stamp">' + o.stamp + '</div>';
     if (o.title) h += '<h2>' + o.title + '</h2>';
     if (o.text) h += '<p>' + o.text + '</p>';
     if (o.nums) h += '<div class="kit-nums">' + o.nums.map(function (n) { return '<div class="kit-num"><span>' + n[0] + '</span><b>' + n[1] + '</b></div>'; }).join('') + '</div>';
     h += '<div class="kit-card-btns">';
-    (o.btns || []).forEach(function (b, i) { h += '<button type="button" class="kit-btn' + (i ? ' ghost' : '') + '" data-i="' + i + '">' + b[0] + '</button>'; });
+    (o.btns || []).forEach(function (b, i) {
+      var cls = b[2] ? (' ' + b[2]) : (i ? ' ghost' : '');
+      h += '<button type="button" class="kit-btn' + cls + '" data-i="' + i + '">' + b[0] + '</button>';
+    });
     h += '</div></div>';
     ov.innerHTML = h; stage.appendChild(ov);
     Array.prototype.forEach.call(ov.querySelectorAll('[data-i]'), function (el) {
-      el.addEventListener('click', function () { var b = o.btns[+el.getAttribute('data-i')]; K.closeCard(); if (b[1]) b[1](); });
+      el.addEventListener('click', function () {
+        var b = o.btns[+el.getAttribute('data-i')];
+        if (!b[3]) K.closeCard();
+        if (b[1]) b[1]();
+      });
     });
     var first = ov.querySelector('.kit-btn'); if (first) setTimeout(function () { first.focus(); }, 30);
   };
   K.closeCard = function () { var ov = document.getElementById('kitOver'); if (ov) ov.parentNode.removeChild(ov); };
   K.cardOpen = function () { return !!document.getElementById('kitOver'); };
 
-  // пауза: игра ставит K.onPause = function (причина) {...}
+  // ——— Пауза ———
   K.onPause = null;
   function pause(why) { if (typeof K.onPause === 'function') K.onPause(why); }
   document.addEventListener('visibilitychange', function () { if (document.hidden) pause('hidden'); });
   window.addEventListener('blur', function () { pause('blur'); });
 
-  // «Шеф рядом»: скучная таблица поверх всего
+  // ——— «Шеф рядом» (таблица Excel с пасхалкой про Олега) ———
   var bossEl = null, oldTitle = '';
   function buildBoss() {
     var cols = ['', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I'];
     var rows = [
       ['Показатель', 'Q1', 'Q2', 'Q3', 'Q4', 'План', '% плана', 'Отв.', ''],
-      ['Охват, тыс.', '1 284', '1 412', '1 377', '1 520', '1 600', '95%', 'SMM', ''],
-      ['Переходы на сайт', '18 420', '19 930', '17 860', '21 310', '22 000', '97%', 'SMM', ''],
-      ['Заявки', '412', '448', '431', '502', '520', '97%', 'Продажи', ''],
-      ['Квал. лиды', '201', '219', '207', '244', '260', '94%', 'Продажи', ''],
-      ['CPL, руб.', '1 940', '1 870', '2 010', '1 820', '1 800', '101%', 'Маркетинг', ''],
-      ['Бюджет, тыс. руб.', '780', '820', '832', '913', '900', '101%', 'Маркетинг', ''],
-      ['ROMI, %', '146', '151', '139', '158', '160', '99%', 'Маркетинг', ''],
+      ['Охват, тыс.', '1\u00A0284', '1\u00A0412', '1\u00A0377', '1\u00A0640', '1\u00A0600', '103%', 'SMM', ''],
+      ['Переходы на\u00A0сайт', '18\u00A0420', '19\u00A0930', '17\u00A0860', '22\u00A0180', '22\u00A0000', '101%', 'SMM', ''],
+      ['Заказы (зимний дроп)', '412', '448', '431', '548', '520', '105%', 'Продажи', ''],
+      ['Доля VK\u00A0Шопсов, %', '8', '11', '15', '24', '20', '120%', 'Трафик', ''],
+      ['CPL, руб.', '1\u00A0940', '1\u00A0870', '2\u00A0010', '1\u00A0790', '1\u00A0800', '99%', 'Маркетинг', ''],
+      ['Бюджет, тыс. руб.', '780', '820', '832', '905', '900', '101%', 'Маркетинг', ''],
+      ['ROMI, %', '146', '151', '139', '162', '160', '101%', 'Маркетинг', ''],
       ['', '', '', '', '', '', '', '', ''],
-      ['Итого заявок', '', '', '', '1 793', '', '', '', ''],
-      ['Комментарий', 'Q4 с учётом акции «Саморез месяца»', '', '', '', '', '', '', '']
+      ['Пропорция\u00A02027', '60%', '20%', '10%', '10%', '100%', 'Ок', 'Стратегия', ''],
+      ['Комментарий', 'Докупить органический охват к\u00A031.12', '', '', '', '', '', 'Олег (не\u00A0в\u00A0сети с\u00A0корпоратива)', '']
     ];
-    var html = '<div class="kb-title"><span>Отчёт_Q4_финал_v3.xlsx</span><span>Сохранено</span></div>' +
+    var html = '<div class="kb-title"><span>Отчёт_2026_финал_до_курантов.xlsx</span><span>Сохранено</span></div>' +
       '<div class="kb-menu"><span>Файл</span><span>Главная</span><span>Вставка</span><span>Разметка</span><span>Формулы</span><span>Данные</span><span>Рецензирование</span><span>Вид</span></div>' +
       '<div class="kb-fx"><b>F5</b><span>=СУММ(B5:E5)/4</span></div><div class="kb-grid"><table><colgroup><col style="width:36px"><col style="width:170px">';
-    for (var c = 0; c < 8; c++) html += '<col style="width:92px">';
+    for (var c = 0; c < 8; c++) html += '<col style="width:98px">';
     html += '</colgroup><tr>';
     cols.forEach(function (c) { html += '<th>' + c + '</th>'; });
     html += '</tr>';
@@ -117,7 +245,7 @@
       row.forEach(function (v, i) { html += '<td' + (i === 0 || i === 7 || (r === 10 && i === 1) ? ' class="l"' : '') + '>' + v + '</td>'; });
       html += '</tr>';
     }
-    html += '</table></div><div class="kb-tabs"><span class="on">Свод</span><span>Каналы</span><span>Бюджет</span><button type="button" id="kbBack">Лист1</button></div>';
+    html += '</table></div><div class="kb-tabs"><span class="on">Свод</span><span>Каналы\u00A02027</span><span>Бюджет</span><button type="button" id="kbBack">Лист1</button></div>';
     bossEl = document.createElement('div'); bossEl.className = 'kit-boss'; bossEl.hidden = true; bossEl.innerHTML = html;
     document.body.appendChild(bossEl);
     bossEl.querySelector('#kbBack').addEventListener('click', function () { K.boss(false); });
@@ -126,8 +254,12 @@
     if (!bossEl) buildBoss();
     if (show === undefined) show = bossEl.hidden;
     if (show === !bossEl.hidden) return;
-    if (show) { pause('boss'); oldTitle = document.title; document.title = 'Отчёт_Q4_финал_v3.xlsx'; bossEl.hidden = false; }
-    else { bossEl.hidden = true; document.title = oldTitle; }
+    if (show) {
+      pause('boss'); oldTitle = document.title; document.title = 'Отчёт_2026_финал_до_курантов.xlsx'; bossEl.hidden = false;
+      K.unlock('boss_near');
+    } else {
+      bossEl.hidden = true; document.title = oldTitle;
+    }
   };
   K.bossOn = function () { return !!bossEl && !bossEl.hidden; };
   document.addEventListener('keydown', function (e) {

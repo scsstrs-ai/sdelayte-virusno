@@ -3,60 +3,90 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Сделайте вирусно</title>
-<meta name="description" content="Квест про маркетолога перед Чёрной пятницей: агентство или молочный бренд, грейды от стажёра до лида, двор с играми на перерыв.">
-<meta property="og:title" content="Сделайте вирусно">
-<meta property="og:description" content="Квест про маркетолога перед Чёрной пятницей. Играйте за агентство или за бренд молока.">
+<title>Сделайте вирусно: до курантов — спецпроект «Сестёр»</title>
+<meta name="description" content="Новогодний квест агентства «Сёстры» про маркетинг перед 2027 годом: красивый зимний Челябинск, бьюти-завод «Роса», студия «Сёстры», общий двор с 6 мини-играми и Доска достижений.">
+<meta property="og:title" content="Сделайте вирусно: до курантов — спецпроект «Сестёр»">
+<meta property="og:description" content="Красивый зимний Челябинск, бьюти-завод «Роса» и студия «Сёстры» через один двор. 10 квестов с очками, провалами и мемами про переход в 2027 год.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#E62020">
+<meta name="theme-color" content="#7B1515">
 <link rel="icon" href="kit/icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800&display=swap">
 <link rel="stylesheet" href="kit/kit.css">
 <style>
-.hero{padding:clamp(18px,5vw,48px) 0 8px;max-width:680px}
-.hero .big{display:inline-block;border:3px solid #fff;border-radius:999px;padding:8px 28px 14px;font-weight:800;font-size:clamp(34px,8vw,64px);letter-spacing:-.03em;line-height:1}
-.hero p{font-size:clamp(16px,2.2vw,19px);line-height:1.45;margin:18px 0 0}
-.sides{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:22px}
-.side{display:flex;flex-direction:column;gap:8px;background:var(--panel);color:var(--panel-ink);border-radius:22px;padding:20px;text-decoration:none;transition:transform .15s ease,box-shadow .15s ease}
-.side:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.2)}
+.hero{padding:clamp(16px,4.5vw,42px) 0 6px;max-width:780px}
+.eyebrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.eyebrow .kit-logo{font-size:17px;padding:4px 15px 6px}
+.eyebrow span{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.hero h1{margin:0;font-weight:800;font-size:clamp(34px,7.5vw,62px);letter-spacing:-.035em;line-height:.98;color:var(--fg)}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p{font-size:clamp(15.5px,2.1vw,18.5px);line-height:1.48;margin:16px 0 0;max-width:690px;opacity:.94}
+.sides{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;margin-top:22px}
+.side{display:flex;flex-direction:column;gap:9px;background:var(--panel);color:var(--panel-ink);border-radius:22px;padding:22px;text-decoration:none;border:1px solid rgba(243,201,105,.25);transition:transform .15s ease,box-shadow .15s ease;box-shadow:0 12px 30px rgba(24,4,8,.22)}
+.side:hover{transform:translateY(-3px);box-shadow:0 18px 36px rgba(24,4,8,.34)}
 .side .tag{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
-.side b{font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.05}
-.side p{margin:0;font-size:15px;line-height:1.45;opacity:.88;flex:1}
-.side .go{align-self:flex-start;background:var(--red);color:#fff;border-radius:99px;padding:10px 18px;font-weight:700;font-size:14px}
-.side .prog{font-size:13px;font-weight:700;color:var(--muted)}
-.side.soon .go{background:var(--muted)}
-.more{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.foot{font-size:12.5px;opacity:.85;margin:22px 0 4px;line-height:1.45}
+.side b{font-size:25px;font-weight:800;letter-spacing:-.02em;line-height:1.08}
+.side p{margin:0;font-size:14.5px;line-height:1.45;opacity:.88;flex:1}
+.side .meta{display:flex;gap:8px;flex-wrap:wrap;font-size:12.5px;font-weight:700;color:var(--muted)}
+.side .go{align-self:flex-start;background:var(--red);color:#FAF7F2;border-radius:99px;padding:10px 18px;font-weight:700;font-size:14px;margin-top:2px}
+.more{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:20px;background:rgba(250,247,242,.08);border:1px solid rgba(250,247,242,.16);border-radius:18px;padding:14px 16px;font-size:13.5px;line-height:1.4}
+.rules b{display:block;color:var(--gold);font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}
+.foot{font-size:12.5px;opacity:.85;margin:18px 0 8px;line-height:1.5;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.foot a{color:var(--gold);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
 <body>
 <div class="kit-wrap">
   <div class="hero">
-    <span class="big">сделайте вирусно</span>
-    <p>Квест про маркетолога в ноябре. До Чёрной пятницы 27 ноября пять заданий от разных коллег, и после каждого повышение: стажёр, джуниор, мидл, сеньор, лид. Шеф Борис хочет вирусно, его жена хочет котиков, юрист хочет токен.</p>
+    <div class="eyebrow">
+      <a class="kit-logo" href="https://sisters.team" target="_blank" rel="noopener">сёстры</a>
+      <span>Новогодний спецпроект · Челябинск, декабрь 2026</span>
+    </div>
+    <h1>сделайте вирусно: <em>до&nbsp;курантов</em></h1>
+    <p>Краснокирпичный квартал у&nbsp;набережной Миасса за&nbsp;пять дней до&nbsp;2027&nbsp;года. Слева бьюти-завод «Роса», справа студия «Сестёр», между ними заснеженный двор с&nbsp;ёлкой, проходной Альберта Михайловича и&nbsp;шестью мини-играми.</p>
   </div>
   <div class="sides" id="sides"></div>
   <div class="more">
-    <a class="kit-btn" href="dvor/">Двор: шесть игр на перерыв</a>
-    <a class="kit-btn ghost" href="demo/">Первая версия квеста</a>
+    <a class="kit-btn gold" href="ofis/?side=dvor">Общий зимний двор: 6&nbsp;игр</a>
+    <button type="button" class="kit-btn ghost" id="homeAchBtn">Доска достижений (0/18)</button>
+    <a class="kit-btn ghost" href="demo/">Первое демо</a>
   </div>
-  <p class="foot">Звука нет. Кнопка «Шеф рядом» или <kbd>Esc</kbd> прячет игру за таблицей. Прогресс хранится в этом браузере.</p>
+  <div class="rules">
+    <div><b>Как работают квесты</b>10&nbsp;решений в&nbsp;каждом квесте: +10&nbsp;очков за&nbsp;точный ход, +4&nbsp;за&nbsp;компромисс с&nbsp;риском, провал за&nbsp;грубую ошибку.</div>
+    <div><b>Четыре поколения</b>Зумеры, миллениалы с&nbsp;«Гарри Поттером», корвалол на&nbsp;ОРД и&nbsp;добрый охранник-мудрец с&nbsp;лимонными карамельками.</div>
+    <div><b>Единая карта</b>Из&nbsp;любого корпуса можно выйти пешком в&nbsp;общий двор, пройти квест соседей и&nbsp;собрать все 18&nbsp;значков.</div>
+  </div>
+  <div class="foot">
+    <span>Звука нет. Кнопка «Шеф рядом» или&nbsp;<kbd>Esc</kbd> прячет игру за&nbsp;таблицей.</span>
+    <span><a href="https://t.me/sistersagency" target="_blank" rel="noopener">Telegram «Сестёр»</a> · <a href="https://sisters.team" target="_blank" rel="noopener">sisters.team</a></span>
+  </div>
 </div>
 <script src="kit/kit.js"></script>
 <script>
 (function () {
   var K = window.Kit;
+  K.snow();
   var SIDES = [
-    { id: 'client', tag: 'Сторона клиента', name: '«Бурёнка в кедах»', hero: 'Сашу', text: 'Маркетинг молочного бренда. Правки от жены шефа, лист согласования с цехом, «Честный знак» и рекорд заказов, после которого денег меньше.', ready: true },
-    { id: 'agency', tag: 'Сторона агентства', name: '«Финал Финал 2»', hero: 'Женю', text: 'Агентство в ноябре. Сорок баннеров за ночь, корова с шестью ногами от нейросети, правка в пятницу в 19:40 и тендер на двадцать агентств.', ready: true }
+    { id: 'client', tag: 'Корпус слева · Клиент', name: 'Бьюти-завод «Роса»', hero: 'Сашу', text: 'Зимний дроп «Уральская слюда» перед 1\u00A0января: чистим карточку после нейросети, снимаем промокод из\u00A0закрепа, спасаем сургучные подарки и\u00A0защищаем бюджет\u00A02027.' },
+    { id: 'agency', tag: 'Корпус справа · Агентство', name: 'Студия «Сёстры»', hero: 'Женю', text: 'Ставим почерк бренду, переносим видео в\u00A0VK\u00A0Видео, запускаем фабрику креаторов, выключаем ИИ-дежурного 30\u00A0декабря и\u00A0держим удар до\u00A0боя курантов.' }
   ];
   document.getElementById('sides').innerHTML = SIDES.map(function (s) {
-    var lab = K.get('label:kvest-' + s.id, null);
-    return '<a class="side' + (s.ready ? '' : ' soon') + '" href="ofis/?side=' + s.id + '"><span class="tag">' + s.tag + '</span><b>' + s.name + '</b><p>' + s.text + ' Играете за ' + s.hero + '.</p>' +
-      (lab ? '<span class="prog">Ваш грейд: ' + lab + '</span>' : '') + '<span class="go">' + (s.ready ? 'Играть' : 'Скоро') + '</span></a>';
+    var p = K.get('kv:prog:' + s.id, { done: {}, grade: 1 });
+    var doneN = Object.keys(p.done || {}).length;
+    var pts = Object.keys(p.done || {}).reduce(function (a, k) { return a + (p.done[k].score || 0); }, 0);
+    var grades = ['Стажёр', 'Джуниор', 'Мидл', 'Сеньор', 'Лид'];
+    var gLabel = grades[Math.min(5, Math.max(1, p.grade || 1)) - 1];
+    return '<a class="side" href="ofis/?side=' + s.id + '">' +
+      '<span class="tag">' + s.tag + '</span>' +
+      '<b>' + s.name + '</b>' +
+      '<p>' + s.text + ' Играете за\u00A0' + s.hero + '.</p>' +
+      '<div class="meta"><span>Грейд: ' + gLabel + '</span><span>·</span><span>Пройдено: ' + doneN + '/5</span>' + (pts ? '<span>·</span><span>' + pts + '\u00A0очк.</span>' : '') + '</div>' +
+      '<span class="go">' + (doneN ? 'Продолжить' : 'Войти в\u00A0корпус') + '</span></a>';
   }).join('');
+  K.syncAchBtn();
+  document.getElementById('homeAchBtn').addEventListener('click', function () { K.showAchievements(); });
 })();
 </script>
 </body>
