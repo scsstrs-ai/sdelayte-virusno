@@ -3,146 +3,225 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Сделайте вирусно: до курантов — новогодний квест агентства «Сёстры»</title>
-<meta name="description" content="Интерактивная браузерная игра агентства «Сёстры» про маркетинг перед 2027 годом: бьюти-завод «Роса», зимний двор с 6 мини-играми, рекламное агентство и Доска достижений.">
+<title>Сделайте вирусно: до курантов — новогодний спецпроект «Сестёр»</title>
+<meta name="description" content="Интерактивный квартал агентства «Сёстры» в Челябинске: рекламное агентство, бьюти-завод «Роса», общий зимний двор с 6 аркадами, 10 квестов и 18 достижений.">
 <meta property="og:title" content="Сделайте вирусно: до курантов — спецпроект «Сестёр»">
-<meta property="og:description" content="Завод «Роса», зимний двор Челябинска и рекламное агентство на одной карте. 10 квестов, 6 мини-игр и 18 достижений.">
+<meta property="og:description" content="Добро пожаловать в зимний квартал у набережной Миасса. Рекламное агентство, бьюти-завод «Роса», общий двор и 10 квестов до боя курантов.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#801E16">
+<meta name="theme-color" content="#380C13">
 <link rel="icon" href="kit/icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="kit/kit.css">
 <style>
+  body.home{background:#FAF7F2;color:#261717;overflow-x:hidden}
   .container{width:min(1240px,calc(100% - 48px));margin-inline:auto}
 
-  /* Шапка */
-  .masthead{position:sticky;top:0;z-index:30;background:rgba(250,247,242,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-  .masthead-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 0}
-  .brand-row{display:inline-flex;align-items:center;gap:12px;text-decoration:none;flex-shrink:0}
-  .brand-row img{height:26px;width:auto;display:block}
-  .brand-sep{width:1px;height:18px;background:rgba(38,23,23,.2)}
-  .brand-note{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#6E5A56;white-space:nowrap}
-  .top-nav{display:flex;align-items:center;gap:22px;font-size:14px;font-weight:500}
-  .top-nav a{color:#261717;text-decoration:none;position:relative;padding-bottom:2px;white-space:nowrap}
-  .top-nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;border-bottom:1.5px solid #801E16;transform:scaleX(0);transform-origin:left;transition:transform .18s ease}
-  .top-nav a:hover{color:#801E16}
-  .top-nav a:hover::after{transform:scaleX(1)}
-  .top-right{display:flex;align-items:center;gap:10px;flex-shrink:0}
-  .pill-stat{display:inline-flex;align-items:center;padding:8px 14px;border-radius:999px;background:#EBE3D7;color:#801E16;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap;font-variant-numeric:tabular-nums}
-  .pill-stat:hover{background:#E3D8C8}
+  /* Плавающая бархатная шапка-пилюля */
+  .sp-header{position:fixed;top:14px;left:0;right:0;z-index:35;pointer-events:none;padding:0 16px}
+  .sp-dock{pointer-events:auto;width:min(1240px,100%);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:9px 12px 9px 20px;border-radius:999px;background:rgba(40,10,15,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(250,247,242,.18);box-shadow:0 18px 44px rgba(18,4,7,.34);color:#FAF7F2;transition:background-color .22s ease,border-color .22s ease}
+  .sp-brand{display:inline-flex;align-items:center;gap:11px;text-decoration:none;flex-shrink:0}
+  .sp-brand img{height:22px;width:auto;display:block}
+  .sp-tag{font-size:10.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:#E5BEAF;padding:4px 9px;border-radius:999px;background:rgba(250,247,242,.09);border:1px solid rgba(229,190,175,.28);white-space:nowrap}
+  .sp-nav{display:flex;align-items:center;gap:20px;font-size:13.5px;font-weight:500}
+  .sp-nav a{color:rgba(250,247,242,.86);text-decoration:none;white-space:nowrap;transition:color .16s ease}
+  .sp-nav a:hover{color:#F5E2DD}
+  .sp-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
+  .sp-ach-pill{display:inline-flex;align-items:center;padding:7px 13px;border-radius:999px;background:rgba(250,247,242,.1);color:#F5E2DD;font-size:12.5px;font-weight:600;text-decoration:none;white-space:nowrap;font-variant-numeric:tabular-nums;border:1px solid rgba(250,247,242,.14)}
+  .sp-ach-pill:hover{background:rgba(250,247,242,.18)}
+  .sp-enter{display:inline-flex;align-items:center;padding:8px 16px;border-radius:999px;background:#FAF7F2;color:#380C13;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap;transition:transform .14s ease,background-color .16s ease}
+  .sp-enter:hover{background:#F5E2DD;transform:translateY(-1px)}
 
-  /* Кнопки редакционного стиля */
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:999px;font-size:14.5px;font-weight:600;text-decoration:none;white-space:nowrap;border:0;cursor:pointer;transition:background-color .16s ease,color .16s ease,border-color .16s ease,transform .14s ease}
+  /* Общие редакционные кнопки */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;border-radius:999px;font-size:14.5px;font-weight:600;text-decoration:none;white-space:nowrap;border:0;cursor:pointer;transition:transform .16s ease,background-color .16s ease,border-color .16s ease,box-shadow .16s ease}
   .btn:hover{transform:translateY(-1px)}
-  .btn-sm{padding:9px 18px;font-size:13.5px}
+  .btn-ivory{background:#FAF7F2;color:#380C13;box-shadow:0 10px 26px rgba(15,3,6,.28)}
+  .btn-ivory:hover{background:#F5E2DD}
+  .btn-glass{background:rgba(250,247,242,.12);color:#FAF7F2;border:1px solid rgba(250,247,242,.34);backdrop-filter:blur(8px)}
+  .btn-glass:hover{background:rgba(250,247,242,.2)}
+  .btn-ghost-light{background:transparent;color:#FAF7F2;border:1px solid rgba(250,247,242,.28)}
+  .btn-ghost-light:hover{border-color:#FAF7F2;background:rgba(250,247,242,.08)}
   .btn-wine{background:#801E16;color:#FAF7F2}
   .btn-wine:hover{background:#64150F}
-  .btn-outline{background:transparent;color:#261717;border:1px solid rgba(38,23,23,.28)}
-  .btn-outline:hover{background:#261717;color:#FAF7F2;border-color:#261717}
-  .btn-paper{background:#EBE3D7;color:#801E16}
-  .btn-paper:hover{background:#E2D6C5}
-  .btn:focus-visible,.top-nav a:focus-visible,.zone-tab:focus-visible{outline:3px solid rgba(128,30,22,.4);outline-offset:2px}
+  .btn-outline{background:transparent;color:#261717;border:1px solid rgba(38,23,23,.26)}
+  .btn-outline:hover{background:#261717;color:#FAF7F2}
+  .btn-sm{padding:9px 18px;font-size:13.5px}
 
-  /* Секция 1: Вступительный экран + интерактивная схема квартала */
-  .hero-hub{border-bottom:1px solid var(--line);overflow-x:clip;background:#FAF7F2}
-  .hero-split{display:grid;grid-template-columns:1.04fr 0.96fr;min-height:570px}
-  .hero-left{padding:48px 46px 46px 0;display:flex;flex-direction:column;justify-content:space-between;gap:24px;border-right:1px solid var(--line)}
-  .eyebrow{display:inline-block;font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#801E16;margin-bottom:14px}
-  .hero-h1{font-family:var(--font-display);font-weight:400;font-size:clamp(44px,5vw,68px);line-height:.99;letter-spacing:-.015em;margin:0 0 18px;color:#261717}
-  .hero-h1 span{color:#801E16}
-  .hero-copy{display:flex;flex-direction:column;gap:12px;max-width:560px;margin:0 0 26px}
-  .hero-copy p{margin:0;font-size:16.5px;line-height:1.55;color:#5C534C}
-  .hero-ctas{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-  .hero-foot{padding-top:16px;border-top:1px solid var(--line);font-size:13px;line-height:1.45;color:#6E5A56}
-  .hero-foot kbd{font-family:inherit;font-weight:600;background:#EBE3D7;color:#261717;border-radius:5px;padding:1px 6px}
+  /* Акт I: Полноэкранный настоящий игровой квартал 72x20 */
+  .hero-world{position:relative;min-height:92svh;background:#26080D;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;color:#FAF7F2}
+  #worldHeroCv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+  #worldHeroCv:active{cursor:grabbing}
+  .hero-vignette{position:absolute;inset:0;pointer-events:none;background:
+    linear-gradient(90deg,rgba(28,6,10,.93) 0%,rgba(28,6,10,.80) 36%,rgba(28,6,10,.26) 66%,rgba(28,6,10,.14) 100%),
+    linear-gradient(180deg,rgba(28,6,10,.52) 0%,transparent 22%,transparent 70%,rgba(28,6,10,.86) 100%)}
+  .hero-snow{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}
+  .hero-snow i{position:absolute;top:-16px;border-radius:50%;background:radial-gradient(circle,rgba(250,247,242,.92) 0%,rgba(250,247,242,0) 72%);animation:h-snow var(--d,13s) linear var(--dl,0s) infinite}
+  @keyframes h-snow{
+    0%{transform:translate3d(0,-14px,0)}
+    50%{transform:translate3d(var(--sw,24px),50vh,0)}
+    100%{transform:translate3d(calc(var(--sw,24px)*-0.35),105vh,0)}
+  }
 
-  /* Правая винная панель с интерактивной диорамой */
-  .hero-right{background:#801E16;color:#FAF7F2;padding:30px 0 32px 34px;position:relative;display:flex;flex-direction:column;justify-content:flex-start;gap:20px}
-  .hero-right::after{content:"";position:absolute;top:0;bottom:0;left:100%;width:50vw;background:#801E16;pointer-events:none}
-  .map-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
-  .map-head img{height:20px;width:auto;display:block}
-  .map-head span{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#E5BEAF}
-  .map-stage{background:#380C13;border:1px solid rgba(250,247,242,.18);border-radius:20px;overflow:hidden;margin-block:auto}
-  #heroCanvas{display:block;width:100%;height:300px;cursor:pointer}
-  .zone-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:10px 10px 0}
-  .zone-tab{background:rgba(250,247,242,.08);color:rgba(250,247,242,.82);border:1px solid rgba(250,247,242,.16);border-radius:10px;padding:8px 8px;font-size:12px;font-weight:600;line-height:1.2;text-align:center;cursor:pointer;transition:background-color .15s ease,color .15s ease}
-  .zone-tab:hover{background:rgba(250,247,242,.16);color:#FAF7F2}
-  .zone-tab.active{background:#FAF7F2;color:#380C13;border-color:#FAF7F2}
-  .map-caption{padding:14px 16px 16px;display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap}
-  .map-caption-info{flex:1;min-width:200px}
-  .map-caption-meta{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#E5BEAF;margin-bottom:4px}
-  .map-caption h3{margin:0 0 4px;font-family:var(--font-display);font-weight:400;font-size:25px;line-height:1.08;color:#FAF7F2}
-  .map-caption p{margin:0;font-size:13.5px;line-height:1.45;color:rgba(250,247,242,.84)}
-  .map-go{display:inline-flex;align-items:center;padding:9px 16px;border-radius:999px;background:#FAF7F2;color:#380C13;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
-  .map-go:hover{background:#F5E2DD}
+  .hero-inner{position:relative;z-index:3;width:min(1240px,calc(100% - 48px));margin:0 auto;padding:106px 0 28px;pointer-events:none;flex:1;display:flex;align-items:center}
+  .hero-story{pointer-events:auto;max-width:590px}
+  .hero-kicker{display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+  .hero-kicker img{height:20px;width:auto;display:block}
+  .hero-badge{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;background:rgba(250,247,242,.1);border:1px solid rgba(229,190,175,.36);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#F5E2DD}
+  .pulse-dot{width:7px;height:7px;border-radius:50%;background:#F5E2DD;box-shadow:0 0 0 0 rgba(245,226,221,.6);animation:sp-pulse 2.2s ease-out infinite}
+  @keyframes sp-pulse{0%{box-shadow:0 0 0 0 rgba(245,226,221,.65)}75%{box-shadow:0 0 0 9px rgba(245,226,221,0)}100%{box-shadow:0 0 0 0 rgba(245,226,221,0)}}
 
-  /* Общие заголовки секций */
-  .sec{padding:68px 0}
-  .sec-white{background:#FFFFFF;border-bottom:1px solid var(--line)}
-  .sec-paper{background:#EBE3D7;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .sec-ivory{background:#FAF7F2}
-  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:34px}
-  .sec-head-text{max-width:740px}
-  .sec-title{font-family:var(--font-display);font-weight:400;font-size:clamp(32px,3.6vw,46px);line-height:1.06;margin:0 0 10px;color:#261717}
-  .sec-sub{margin:0;font-size:16.5px;line-height:1.5;color:#5C534C}
+  .hero-title{font-family:var(--font-display);font-weight:400;font-size:clamp(46px,5.8vw,78px);line-height:.96;letter-spacing:-.015em;margin:0 0 20px;color:#FAF7F2;text-shadow:0 8px 28px rgba(15,3,6,.36)}
+  .hero-title em{font-style:normal;color:#F5E2DD}
+  .hero-lead{display:flex;flex-direction:column;gap:11px;max-width:540px;margin:0 0 26px}
+  .hero-lead p{margin:0;font-size:16.5px;line-height:1.54;color:rgba(250,247,242,.9)}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+  .hero-micro{font-size:12.5px;color:#E5BEAF;line-height:1.4}
+  .hero-micro kbd{font-family:inherit;font-weight:600;background:rgba(250,247,242,.15);border-radius:5px;padding:1px 6px;color:#FAF7F2}
 
-  /* Секция 2: Простая схема взаимодействия (4 шага) */
-  .flow-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
-  .flow-card{border-top:2px solid #801E16;padding-top:16px;display:flex;flex-direction:column;gap:10px}
-  .flow-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
-  .flow-num{font-family:var(--font-display);font-size:34px;line-height:1;color:#801E16}
-  .flow-arrow{font-size:16px;color:rgba(128,30,22,.45);font-weight:600}
-  .flow-card:last-child .flow-arrow{display:none}
-  .flow-card h3{margin:0;font-family:var(--font-display);font-weight:400;font-size:24px;line-height:1.1;color:#261717}
-  .flow-card p{margin:0;font-size:14.5px;line-height:1.5;color:#5C534C}
-  .legend-list{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}
-  .legend-list li{display:flex;align-items:flex-start;gap:9px;font-size:13.5px;line-height:1.4;color:#261717}
-  .mk{flex:none;min-width:26px;height:24px;padding:0 6px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;background:#F5E2DD;color:#801E16}
-  .mk.ok{background:#E3F0E9;color:#1F5E3D}
-  .mk.risk{background:#EBE3D7;color:#6E4B10}
-  .mk.bad{background:#380C13;color:#FAF7F2}
-  .key-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
-  .key-row kbd{font-family:inherit;font-size:12px;font-weight:600;padding:3px 8px;border-radius:7px;background:#FAF7F2;border:1px solid rgba(38,23,23,.18);color:#261717}
+  /* Нижняя панель перелётов камеры */
+  .cam-bar-wrap{position:relative;z-index:3;width:min(1240px,calc(100% - 48px));margin:0 auto 24px}
+  .cam-dock{display:flex;align-items:center;justify-content:space-between;gap:14px 18px;flex-wrap:wrap;padding:12px 14px;border-radius:20px;background:rgba(38,10,15,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(250,247,242,.18);box-shadow:0 18px 46px rgba(15,3,6,.42)}
+  .cam-pills{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .cam-pill{border:1px solid rgba(250,247,242,.18);background:rgba(250,247,242,.06);color:rgba(250,247,242,.86);border-radius:999px;padding:8px 14px;font-size:12.5px;font-weight:600;cursor:pointer;transition:background-color .16s ease,color .16s ease,border-color .16s ease;white-space:nowrap}
+  .cam-pill:hover{background:rgba(250,247,242,.16);color:#FAF7F2}
+  .cam-pill.active{background:#FAF7F2;color:#380C13;border-color:#FAF7F2}
+  .cam-meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-left:auto}
+  .cam-desc{font-size:12.5px;color:#E5BEAF;max-width:290px;line-height:1.3}
+  .cam-go{display:inline-flex;align-items:center;padding:8px 14px;border-radius:999px;background:#801E16;color:#FAF7F2;font-size:12.5px;font-weight:600;text-decoration:none;white-space:nowrap}
+  .cam-go:hover{background:#64150F}
+  .light-toggle{border:1px solid rgba(229,190,175,.38);background:rgba(250,247,242,.08);color:#FAF7F2;border-radius:999px;padding:8px 12px;font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap}
+  .light-toggle:hover{background:rgba(250,247,242,.18)}
 
-  /* Секция 3: Подробные карточки двух корпусов и всех квестов */
-  .sides-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
-  .side-card{background:#FFFFFF;border:1px solid var(--line);border-radius:22px;padding:30px;display:flex;flex-direction:column;gap:16px}
-  .side-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-  .side-kicker{font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#801E16}
-  .side-status{font-size:12.5px;font-weight:600;padding:5px 11px;border-radius:999px;background:#EBE3D7;color:#261717;font-variant-numeric:tabular-nums}
-  .side-card h3{margin:0;font-family:var(--font-display);font-weight:400;font-size:34px;line-height:1.05;color:#261717}
-  .side-hero-line{margin:-8px 0 0;font-size:14px;font-weight:600;color:#801E16}
-  .side-desc{margin:0;font-size:15.5px;line-height:1.52;color:#5C534C}
-  .quest-list{list-style:none;margin:2px 0 0;padding:0;border-top:1px solid var(--line)}
-  .q-item{display:grid;grid-template-columns:74px 1fr auto;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
-  .q-grade{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#801E16}
-  .q-body b{display:block;font-size:14.5px;font-weight:600;line-height:1.25;color:#261717}
-  .q-body small{display:block;font-size:12.5px;line-height:1.38;color:#6E5A56;margin-top:2px}
-  .q-action{font-size:12.5px;font-weight:600;color:#801E16;text-decoration:none;white-space:nowrap;padding:5px 11px;border-radius:999px;background:#F5E2DD}
-  .q-action:hover{background:#801E16;color:#FAF7F2}
-  .q-lock{font-size:12px;color:#6E5A56;white-space:nowrap}
-  .q-done{font-size:12px;font-weight:600;color:#1F5E3D;white-space:nowrap;background:#E3F0E9;padding:4px 10px;border-radius:999px;font-variant-numeric:tabular-nums}
-  .side-item-locked .q-body b{color:#6E5A56}
-  .side-foot{margin-top:auto;padding-top:6px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  /* Бегущая строка-лента */
+  .marquee-band{background:#801E16;color:#FAF7F2;border-top:1px solid rgba(250,247,242,.14);border-bottom:1px solid rgba(250,247,242,.14);padding:13px 0;overflow:hidden;white-space:nowrap}
+  .marquee-track{display:inline-flex;align-items:center;gap:0;animation:sp-marquee 34s linear infinite;will-change:transform}
+  .marquee-band:hover .marquee-track{animation-play-state:paused}
+  .marquee-track span{font-family:var(--font);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding-right:28px;color:#FAF7F2}
+  .marquee-track b{font-family:var(--font-display);font-weight:400;font-size:17px;letter-spacing:0;text-transform:none;color:#F5E2DD;padding-right:28px}
+  @keyframes sp-marquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+
+  /* Общие заголовки и появление при скролле */
+  .sec{padding:82px 0;position:relative}
+  .sec-ivory{background:#FAF7F2;color:#261717}
+  .sec-paper{background:#EBE3D7;color:#261717;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .sec-velvet{background:radial-gradient(circle at 82% 16%,#5F1619 0%,#380C13 52%,#26080D 100%);color:#FAF7F2;overflow:hidden}
+  .eyebrow{display:inline-block;font-size:11.5px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:#801E16;margin-bottom:12px}
+  .sec-velvet .eyebrow{color:#E5BEAF}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:38px}
+  .sec-head-copy{max-width:740px}
+  .sec-title{font-family:var(--font-display);font-weight:400;font-size:clamp(34px,4vw,52px);line-height:1.03;letter-spacing:-.01em;margin:0 0 12px}
+  .sec-sub{margin:0;font-size:17px;line-height:1.52;color:#5C534C}
+  .sec-velvet .sec-sub{color:rgba(250,247,242,.82)}
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .65s cubic-bezier(.22,.61,.36,1),transform .65s cubic-bezier(.22,.61,.36,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* Акт II: Люди в окнах напротив */
+  .cast-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .cast-card{background:#FFFFFF;border:1px solid var(--line);border-radius:22px;padding:18px 20px 20px;display:flex;flex-direction:column;gap:12px;cursor:pointer;transition:transform .22s ease,border-color .2s ease,box-shadow .22s ease;position:relative}
+  .cast-card:hover{transform:translateY(-4px);border-color:rgba(128,30,22,.36);box-shadow:0 18px 36px rgba(56,12,19,.09)}
+  .cast-top{display:flex;gap:14px;align-items:center}
+  .cast-stage{flex:none;width:96px;height:102px;border-radius:16px;background:radial-gradient(circle at 50% 35%,#5B181B 0%,#380C13 100%);border:1px solid rgba(128,30,22,.16);overflow:hidden;position:relative}
+  .cast-stage canvas{display:block;width:96px;height:102px}
+  .cast-id{min-width:0;flex:1}
+  .cast-gen{display:inline-block;font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#801E16;background:#F5E2DD;padding:3px 9px;border-radius:999px;margin-bottom:6px}
+  .cast-card h3{margin:0 0 3px;font-family:var(--font-display);font-weight:400;font-size:27px;line-height:1.05;color:#261717}
+  .cast-role{font-size:12.5px;font-weight:500;color:#6E5A56}
+  .cast-quote{background:#FAF7F2;border:1px solid rgba(38,23,23,.09);border-radius:14px;padding:11px 13px;font-size:14px;line-height:1.45;color:#261717;min-height:66px;display:flex;align-items:center;position:relative;transition:transform .2s ease}
+  .cast-quote.pop{animation:sp-pop .28s ease-out}
+  @keyframes sp-pop{0%{transform:scale(.96);opacity:.65}100%{transform:scale(1);opacity:1}}
+  .cast-bio{margin:0;font-size:13.5px;line-height:1.48;color:#5C534C;flex:1}
+  .cast-hint{font-size:12px;font-weight:600;color:#801E16;display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid var(--line)}
+
+  /* Акт III: Интерактивная проба решения + 4 графические карточки */
+  .sandbox{background:#FAF7F2;border:1px solid rgba(38,23,23,.14);border-radius:26px;overflow:hidden;box-shadow:0 22px 54px rgba(56,12,19,.1);margin-bottom:28px}
+  .sandbox-bar{background:#380C13;color:#FAF7F2;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .sandbox-bar-title{font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#E5BEAF}
+  .sandbox-metrics{display:flex;gap:10px;flex-wrap:wrap;font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums}
+  .sb-chip{padding:4px 11px;border-radius:999px;background:rgba(250,247,242,.12);color:#FAF7F2}
+  .sandbox-body{display:grid;grid-template-columns:280px 1fr;gap:0}
+  .sandbox-scene{background:#F4EFEA;border-right:1px solid var(--line);padding:24px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;justify-content:center}
+  .sb-ava-box{width:132px;height:132px;border-radius:22px;background:radial-gradient(circle at 50% 35%,#7B1E1A 0%,#380C13 100%);border:2px solid rgba(128,30,22,.16);overflow:hidden;box-shadow:0 12px 26px rgba(56,12,19,.18)}
+  .sb-ava-box canvas{display:block;width:132px;height:132px}
+  .sandbox-scene b{font-family:var(--font-display);font-weight:400;font-size:26px;color:#261717;line-height:1.05}
+  .sandbox-scene small{font-size:13px;line-height:1.4;color:#6E5A56}
+  .sandbox-right{padding:26px 28px;display:flex;flex-direction:column;gap:14px;justify-content:center;transition:background-color .22s ease,color .22s ease}
+  .sandbox-right.fail-mode{background:#380C13;color:#FAF7F2}
+  .sb-q{margin:0;font-family:var(--font-display);font-weight:400;font-size:clamp(22px,2.6vw,30px);line-height:1.18;color:#261717}
+  .sandbox-right.fail-mode .sb-q{color:#FAF7F2}
+  .sb-choices{display:flex;flex-direction:column;gap:9px}
+  .sb-btn{display:flex;align-items:flex-start;gap:11px;text-align:left;width:100%;padding:13px 16px;border-radius:14px;background:#FFFFFF;border:1px solid rgba(38,23,23,.15);color:#261717;font-size:14.5px;font-weight:500;line-height:1.38;cursor:pointer;transition:transform .12s ease,background-color .16s ease,border-color .16s ease,color .16s ease}
+  .sb-btn:hover{border-color:#801E16;background:#F5E2DD;transform:translateX(3px)}
+  .sb-btn i{font-style:normal;font-weight:700;color:#801E16;min-width:16px}
+  .sb-outcome{padding:16px 18px;border-radius:16px;font-size:14.5px;line-height:1.48;display:flex;flex-direction:column;gap:10px}
+  .sb-outcome.ok{background:#E3F0E9;color:#18472F;border:1px solid rgba(31,122,77,.28)}
+  .sb-outcome.risk{background:#F5E2DD;color:#5A1913;border:1px solid rgba(128,30,22,.28)}
+  .sb-outcome.bad{background:rgba(250,247,242,.1);color:#FAF7F2;border:1px solid rgba(245,226,221,.34)}
+  .sb-outcome strong{font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+  .sb-outcome-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:2px}
+
+  .rule-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .rule-card{background:#FAF7F2;border:1px solid var(--line);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:10px}
+  .rule-art{height:76px;border-radius:14px;background:#FFFFFF;border:1px solid rgba(38,23,23,.08);display:flex;align-items:center;justify-content:center;padding:0 12px;overflow:hidden}
+  .rule-card h3{margin:0;font-family:var(--font-display);font-weight:400;font-size:23px;line-height:1.1;color:#261717}
+  .rule-card p{margin:0;font-size:13.5px;line-height:1.48;color:#5C534C;flex:1}
+  .bob-dot{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;font-weight:700;font-size:16px;background:#F5E2DD;border:2px solid #801E16;color:#801E16;animation:sp-bob 2.6s ease-in-out infinite}
+  .bob-dot:nth-child(2){animation-delay:.35s;background:#FFFFFF}
+  .bob-dot:nth-child(3){animation-delay:.7s;background:#EBE3D7}
+  @keyframes sp-bob{0%,100%{transform:translateY(3px)}50%{transform:translateY(-4px)}}
+  .grade-bars{display:flex;align-items:flex-end;gap:7px;height:46px}
+  .grade-bars i{display:block;width:18px;border-radius:5px 5px 2px 2px;background:#E2D6C5;animation:sp-grow 3.2s ease-in-out infinite}
+  .grade-bars i:nth-child(1){height:18px}
+  .grade-bars i:nth-child(2){height:26px;background:#D6B2A8}
+  .grade-bars i:nth-child(3){height:34px;background:#B76E64}
+  .grade-bars i:nth-child(4){height:40px;background:#9A3E36}
+  .grade-bars i:nth-child(5){height:46px;background:#801E16}
+  @keyframes sp-grow{0%,100%{opacity:.78;transform:scaleY(.92)}50%{opacity:1;transform:scaleY(1)}}
+  .esc-demo-btn{align-self:flex-start;border:1px solid rgba(128,30,22,.32);background:#FFFFFF;color:#801E16;border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:600;cursor:pointer;transition:background-color .16s ease,color .16s ease}
+  .esc-demo-btn:hover{background:#801E16;color:#FAF7F2}
+
+  /* Акт IV: Два берега одного дедлайна */
+  .dossiers{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+  .dossier{background:#FFFFFF;border:1px solid var(--line);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:16px;transition:box-shadow .22s ease}
+  .dossier:hover{box-shadow:0 20px 44px rgba(56,12,19,.08)}
+  .dossier-head{display:flex;gap:16px;align-items:center}
+  .dossier-ava{flex:none;width:72px;height:76px;border-radius:16px;background:radial-gradient(circle at 50% 35%,#7A1E1A 0%,#380C13 100%);overflow:hidden}
+  .dossier-ava canvas{width:72px;height:76px;display:block}
+  .dossier-meta{flex:1;min-width:0}
+  .dossier-kicker{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#801E16;margin-bottom:4px}
+  .dossier h3{margin:0 0 3px;font-family:var(--font-display);font-weight:400;font-size:32px;line-height:1.04;color:#261717}
+  .dossier-sub{font-size:13.5px;color:#6E5A56}
+  .dossier-prog{height:6px;border-radius:999px;background:#EBE3D7;overflow:hidden}
+  .dossier-prog i{display:block;height:100%;background:#801E16;border-radius:999px;transition:width .5s ease}
+  .dossier-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+  .d-row{display:grid;grid-template-columns:72px 1fr auto;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+  .d-day{font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#801E16}
+  .d-info b{display:block;font-size:14.5px;font-weight:600;color:#261717;line-height:1.25}
+  .d-info small{display:block;font-size:12.5px;color:#6E5A56;line-height:1.36;margin-top:2px}
+  .d-row.lock .d-info b{color:#6E5A56}
+  .d-go{font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:999px;background:#F5E2DD;color:#801E16;text-decoration:none;white-space:nowrap}
+  .d-go:hover{background:#801E16;color:#FAF7F2}
+  .d-done{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:#E3F0E9;color:#1F5E3D;white-space:nowrap}
+  .d-lock{font-size:12px;color:#6E5A56;white-space:nowrap}
+  .dossier-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
   .text-link{font-size:14px;font-weight:600;color:#801E16;text-decoration:underline;text-underline-offset:4px}
 
-  /* Секция 4: 6 быстрых мини-игр общего двора */
-  .games-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-  .game-card{background:#FAF7F2;border:1px solid var(--line);border-radius:18px;padding:22px 22px 20px;display:flex;flex-direction:column;gap:10px;text-decoration:none;color:inherit;transition:transform .14s ease,border-color .16s ease,box-shadow .16s ease}
-  .game-card:hover{transform:translateY(-2px);border-color:rgba(128,30,22,.42);box-shadow:0 12px 26px rgba(38,23,23,.08)}
-  .game-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
-  .game-num{font-family:var(--font-display);font-size:26px;line-height:1;color:rgba(128,30,22,.48)}
-  .game-card:hover .game-num{color:#801E16}
-  .game-place{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:#6E5A56;text-align:right}
-  .game-card h3{margin:0;font-family:var(--font-display);font-weight:400;font-size:26px;line-height:1.08;color:#261717}
-  .game-card p{margin:0;font-size:14px;line-height:1.48;color:#5C534C;flex:1}
-  .game-foot{margin-top:6px;padding-top:12px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;font-weight:600;color:#801E16}
-  .game-best{color:#6E5A56;font-weight:500;font-variant-numeric:tabular-nums}
+  /* Акт V: Тёмно-бархатная витрина 6 аркад двора */
+  .arcade-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .arcade-card{background:rgba(250,247,242,.06);border:1px solid rgba(250,247,242,.14);border-radius:22px;padding:22px;text-decoration:none;color:#FAF7F2;display:flex;flex-direction:column;gap:12px;transition:transform .22s ease,background-color .22s ease,border-color .22s ease,color .22s ease}
+  .arcade-card:hover{transform:translateY(-4px);background:#FAF7F2;color:#261717;border-color:#FAF7F2}
+  .arcade-art{height:78px;border-radius:14px;background:rgba(250,247,242,.07);border:1px solid rgba(250,247,242,.1);display:flex;align-items:center;justify-content:center;overflow:hidden;transition:background-color .22s ease}
+  .arcade-card:hover .arcade-art{background:#EBE3D7;border-color:rgba(38,23,23,.08)}
+  .arcade-kicker{font-size:11px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:#E5BEAF}
+  .arcade-card:hover .arcade-kicker{color:#801E16}
+  .arcade-card h3{margin:0;font-family:var(--font-display);font-weight:400;font-size:28px;line-height:1.05}
+  .arcade-card p{margin:0;font-size:14px;line-height:1.48;color:rgba(250,247,242,.82);flex:1}
+  .arcade-card:hover p{color:#5C534C}
+  .arcade-foot{padding-top:12px;border-top:1px solid rgba(250,247,242,.14);display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600;color:#F5E2DD}
+  .arcade-card:hover .arcade-foot{border-top-color:rgba(38,23,23,.12);color:#801E16}
 
-  /* Секция 5: Доска достижений прямо на экране */
-  .ach-panel{background:#FFFFFF;border:1px solid var(--line);border-radius:24px;padding:30px}
+  /* Акт VI: Доска достижений на экране */
+  .ach-panel{background:#FFFFFF;border:1px solid var(--line);border-radius:26px;padding:30px}
   #homeAchMount .kit-nums{grid-template-columns:repeat(3,1fr);margin-bottom:18px}
   #homeAchMount .ach-grid{grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 18px}
   #homeAchMount .kit-card-btns{justify-content:flex-start}
@@ -150,209 +229,274 @@
   #homeAchMount .kit-btn:hover{background:#64150F}
 
   /* Подвал */
-  .site-footer{background:#380C13;color:#FAF7F2;padding:42px 0 30px}
-  .footer-top{display:flex;align-items:flex-start;justify-content:space-between;gap:28px;flex-wrap:wrap;padding-bottom:24px;border-bottom:1px solid rgba(250,247,242,.15)}
+  .sp-footer{background:#26080D;color:#FAF7F2;padding:44px 0 30px}
+  .footer-top{display:flex;align-items:flex-start;justify-content:space-between;gap:28px;flex-wrap:wrap;padding-bottom:24px;border-bottom:1px solid rgba(250,247,242,.14)}
   .footer-brand img{height:24px;width:auto;display:block;margin-bottom:10px}
-  .footer-brand p{margin:0;font-size:14px;line-height:1.5;color:rgba(250,247,242,.82);max-width:460px}
-  .footer-links{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;font-size:14px;font-weight:500}
-  .footer-links a{color:#FAF7F2;text-decoration:none;border-bottom:1px solid rgba(229,190,175,.45);padding-bottom:2px}
+  .footer-brand p{margin:0;font-size:14px;line-height:1.52;color:rgba(250,247,242,.78);max-width:460px}
+  .footer-links{display:flex;flex-wrap:wrap;gap:12px 22px;font-size:14px;font-weight:500}
+  .footer-links a{color:#FAF7F2;text-decoration:none;border-bottom:1px solid rgba(229,190,175,.42);padding-bottom:2px}
   .footer-links a:hover{color:#E5BEAF}
-  .footer-bottom{padding-top:16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12.5px;color:rgba(250,247,242,.68)}
+  .footer-bottom{padding-top:16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12.5px;color:rgba(250,247,242,.66)}
   .footer-bottom kbd{font-family:inherit;font-weight:600;background:rgba(250,247,242,.14);border-radius:5px;padding:1px 6px;color:#FAF7F2}
 
-  @media (max-width:1040px){
-    .top-nav{display:none}
-    .hero-split{grid-template-columns:1fr}
-    .hero-left{padding:36px 0 32px;border-right:0}
-    .hero-right{padding:26px 22px 28px;border-radius:24px;margin-bottom:32px}
-    .hero-right::after{display:none}
-    .flow-grid{grid-template-columns:repeat(2,1fr)}
-    .sides-grid{grid-template-columns:1fr}
-    .games-grid{grid-template-columns:repeat(2,1fr)}
+  @media (max-width:1060px){
+    .sp-nav{display:none}
+    .cast-grid,.arcade-grid{grid-template-columns:repeat(2,1fr)}
+    .rule-cards{grid-template-columns:repeat(2,1fr)}
+    .dossiers{grid-template-columns:1fr}
+    .sandbox-body{grid-template-columns:1fr}
+    .sandbox-scene{border-right:0;border-bottom:1px solid var(--line)}
     #homeAchMount .ach-grid{grid-template-columns:repeat(2,1fr)}
   }
-  @media (max-width:640px){
-    .container{width:calc(100% - 32px)}
-    .brand-sep,.brand-note,.pill-stat{display:none}
-    .masthead-inner{padding:11px 0}
-    .hero-left{padding:28px 0 24px}
-    .hero-h1{font-size:40px}
-    .hero-ctas .btn{width:100%}
-    .zone-tabs{grid-template-columns:1fr}
-    #heroCanvas{height:210px}
-    .sec{padding:48px 0}
-    .flow-grid,.games-grid{grid-template-columns:1fr}
-    .side-card,.ach-panel{padding:22px 18px;border-radius:18px}
-    .q-item{grid-template-columns:1fr auto;gap:4px 10px}
-    .q-grade{grid-column:1/-1}
+  @media (max-width:680px){
+    .container,.hero-inner,.cam-bar-wrap{width:calc(100% - 32px)}
+    .sp-header{top:10px;padding:0 10px}
+    .sp-dock{padding:8px 10px 8px 14px}
+    .sp-tag,.sp-ach-pill{display:none}
+    .hero-world{min-height:94svh}
+    .hero-inner{padding:92px 0 18px}
+    .hero-vignette{background:linear-gradient(180deg,rgba(28,6,10,.76) 0%,rgba(28,6,10,.86) 58%,rgba(28,6,10,.94) 100%)}
+    .hero-title{font-size:40px}
+    .hero-lead p{font-size:15px}
+    .hero-actions .btn{width:100%}
+    .cam-meta{margin-left:0;width:100%;justify-content:space-between}
+    .cam-desc{max-width:none;width:100%}
+    .sec{padding:56px 0}
+    .cast-grid,.rule-cards,.arcade-grid{grid-template-columns:1fr}
+    .d-row{grid-template-columns:1fr auto}
+    .d-day{grid-column:1/-1}
+    .ach-panel,.dossier{padding:20px 18px}
     #homeAchMount .kit-nums,#homeAchMount .ach-grid{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .hero-snow i,.marquee-track,.bob-dot,.grade-bars i,.pulse-dot{animation:none!important}
+    .reveal{opacity:1!important;transform:none!important}
   }
 </style>
 </head>
 <body class="home">
-  <header class="masthead">
-    <div class="container masthead-inner">
-      <a class="brand-row" href="https://sisters.team" target="_blank" rel="noopener" aria-label="Агентство «Сёстры»">
-        <img src="kit/assets/img/logo-wordmark-wine.svg" alt="Сёстры">
-        <span class="brand-sep" aria-hidden="true"></span>
-        <span class="brand-note">Новогодний спецпроект</span>
+  <!-- Плавающая шапка -->
+  <header class="sp-header">
+    <div class="sp-dock">
+      <a class="sp-brand" href="https://sisters.team" target="_blank" rel="noopener" aria-label="Агентство «Сёстры»">
+        <img src="kit/assets/img/logo-wordmark-ivory.svg" alt="Сёстры">
+        <span class="sp-tag">спецпроект&nbsp;2027</span>
       </a>
-      <nav class="top-nav" aria-label="Навигация по странице">
-        <a href="#how">Схема игры</a>
-        <a href="#places">Куда пойти</a>
-        <a href="#games">6&nbsp;мини-игр</a>
+      <nav class="sp-nav" aria-label="Разделы">
+        <a href="#cast">Команда</a>
+        <a href="#rules">Как играть</a>
+        <a href="#routes">Два берега</a>
+        <a href="#games">Аркады</a>
         <a href="#achievements">Достижения</a>
       </nav>
-      <div class="top-right">
-        <a class="pill-stat" id="homeAchBtn" href="#achievements">Значки: 0/18 · 0&nbsp;очк.</a>
-        <a class="btn btn-wine btn-sm" href="ofis/?side=dvor">На&nbsp;карту квартала →</a>
+      <div class="sp-right">
+        <a class="sp-ach-pill" id="homeAchBtn" href="#achievements">Значки: 0/18 · 0&nbsp;очк.</a>
+        <a class="sp-enter" href="ofis/?side=agency">Войти в&nbsp;игру →</a>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- 1. Вступительный экран и интерактивная схема квартала -->
-    <section class="hero-hub">
-      <div class="container hero-split">
-        <div class="hero-left">
-          <div>
-            <span class="eyebrow">Челябинск · 26–31&nbsp;декабря · браузерная игра</span>
-            <h1 class="hero-h1">Сделайте вирусно:<br><span>до&nbsp;курантов</span></h1>
-            <div class="hero-copy">
-              <p>Это сюжетная игра про маркетинг в&nbsp;последние рабочие дни декабря. С&nbsp;1&nbsp;января 2027&nbsp;года меняются правила рекламы в&nbsp;соцсетях&nbsp;— и&nbsp;двум командам в&nbsp;зимнем квартале Челябинска нужно разобрать старые посты, подарки блогерам, маркировку и&nbsp;отчёты до&nbsp;боя курантов.</p>
-              <p>Весь мир&nbsp;— одна общая карта. Слева работает бьюти-завод «Роса», справа&nbsp;— рекламное агентство, а&nbsp;между ними лежит снежный двор с&nbsp;ёлкой, вахтой и&nbsp;шестью быстрыми мини-играми.</p>
-            </div>
-            <div class="hero-ctas">
-              <a class="btn btn-wine" href="ofis/?side=client">Начать за&nbsp;завод «Роса» →</a>
-              <a class="btn btn-outline" href="ofis/?side=agency">Начать за&nbsp;Рекламное агентство →</a>
-              <a class="btn btn-paper" href="ofis/?side=dvor">Сразу во&nbsp;двор →</a>
-            </div>
-          </div>
-          <div class="hero-foot">
-            Без&nbsp;звука и&nbsp;регистрации · Прогресс сохраняется в&nbsp;браузере · Клавиша <kbd>Esc</kbd> прячет игру за&nbsp;рабочей таблицей Excel
-          </div>
-        </div>
+    <!-- АКТ I: Полноэкранный настоящий игровой квартал -->
+    <section class="hero-world" id="heroWorld" aria-label="Интерактивный квартал Челябинска">
+      <canvas id="worldHeroCv" aria-label="Движущаяся сцена квартала: бьюти-завод Роса, зимний двор с ёлкой и рекламное агентство"></canvas>
+      <div class="hero-vignette" aria-hidden="true"></div>
+      <div class="hero-snow" id="heroSnow" aria-hidden="true"></div>
 
-        <aside class="hero-right" aria-label="Схема игрового квартала">
-          <div class="map-head">
+      <div class="hero-inner">
+        <div class="hero-story">
+          <div class="hero-kicker">
             <img src="kit/assets/img/logo-oval-ivory.svg" alt="Сёстры">
-            <span>Карта мира · переход пешком</span>
+            <span class="hero-badge"><i class="pulse-dot" aria-hidden="true"></i>До&nbsp;боя курантов · 5&nbsp;рабочих дней</span>
           </div>
-          <div class="map-stage">
-            <canvas id="heroCanvas" aria-label="Схема квартала: завод Роса слева, зимний двор в центре, рекламное агентство справа"></canvas>
-            <div class="zone-tabs" role="tablist" aria-label="Зоны игрового мира">
-              <button type="button" class="zone-tab" data-zone="client" role="tab" aria-selected="false">← Завод «Роса»</button>
-              <button type="button" class="zone-tab active" data-zone="dvor" role="tab" aria-selected="true">❄ Общий двор</button>
-              <button type="button" class="zone-tab" data-zone="agency" role="tab" aria-selected="false">Агентство →</button>
+          <h1 class="hero-title">Добро пожаловать<br>в&nbsp;квартал <em>до&nbsp;курантов</em></h1>
+          <div class="hero-lead">
+            <p>Набережная Миасса, снег на&nbsp;красном кирпиче и&nbsp;горящие окна креативного кластера в&nbsp;Челябинске. Через пять дней&nbsp;— Новый год и&nbsp;новые правила рекламы в&nbsp;соцсетях, а&nbsp;значит, пора спасать запуски, подарки и&nbsp;нервы.</p>
+            <p>Прямо за&nbsp;этим окном&nbsp;— настоящая игровая карта. Справа кипит рекламное агентство, слева гудит бьюти-завод «Роса», а&nbsp;между ними светится общий двор с&nbsp;ёлкой, вахтой и&nbsp;шестью аркадами. Нажимайте на&nbsp;персонажей прямо на&nbsp;сцене!</p>
+          </div>
+          <div class="hero-actions">
+            <a class="btn btn-ivory" href="ofis/?side=agency">В&nbsp;Рекламное агентство →</a>
+            <a class="btn btn-glass" href="ofis/?side=client">На&nbsp;бьюти-завод «Роса» →</a>
+            <a class="btn btn-ghost-light" href="ofis/?side=dvor">Во&nbsp;двор у&nbsp;ёлки</a>
+          </div>
+          <div class="hero-micro">Без&nbsp;регистрации и&nbsp;звука · Сохранение в&nbsp;браузере · <kbd>Esc</kbd> прячет игру за&nbsp;таблицей</div>
+        </div>
+      </div>
+
+      <div class="cam-bar-wrap">
+        <div class="cam-dock">
+          <div class="cam-pills" role="tablist" aria-label="Перелёт камеры по кварталу">
+            <button type="button" class="cam-pill active" data-cam="agency" role="tab" aria-selected="true">01 · Рекламное агентство</button>
+            <button type="button" class="cam-pill" data-cam="dvor" role="tab" aria-selected="false">02 · Зимний двор</button>
+            <button type="button" class="cam-pill" data-cam="client" role="tab" aria-selected="false">03 · Бьюти-завод «Роса»</button>
+          </div>
+          <div class="cam-meta">
+            <span class="cam-desc" id="camDesc">Справа на&nbsp;карте: креатив, съёмки, переговорная «Почерк» и&nbsp;ИИ-дежурный</span>
+            <a class="cam-go" id="camGo" href="ofis/?side=agency">Шагнуть сюда →</a>
+            <button type="button" class="light-toggle" id="lightToggle" aria-pressed="true">☀ День</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Кинетическая лента-разделитель -->
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track">
+        <span>26–31&nbsp;декабря · Челябинск, квартал у&nbsp;Миасса</span><b>✦</b>
+        <span>Рекламное агентство × бьюти-завод «Роса»</span><b>✦</b>
+        <span>10&nbsp;сюжетных квестов</span><b>✦</b>
+        <span>6&nbsp;аркад у&nbsp;большой ёлки</span><b>✦</b>
+        <span>18&nbsp;достижений и&nbsp;пасхалок</span><b>✦</b>
+        <span>Клавиша Esc прячет экран за&nbsp;Excel</span><b>✦</b>
+        <span>26–31&nbsp;декабря · Челябинск, квартал у&nbsp;Миасса</span><b>✦</b>
+        <span>Рекламное агентство × бьюти-завод «Роса»</span><b>✦</b>
+        <span>10&nbsp;сюжетных квестов</span><b>✦</b>
+        <span>6&nbsp;аркад у&nbsp;большой ёлки</span><b>✦</b>
+        <span>18&nbsp;достижений и&nbsp;пасхалок</span><b>✦</b>
+        <span>Клавиша Esc прячет экран за&nbsp;Excel</span><b>✦</b>
+      </div>
+    </div>
+
+    <!-- АКТ II: Знакомство с командой (анимированные персонажи) -->
+    <section class="sec sec-ivory" id="cast">
+      <div class="container">
+        <div class="sec-head reveal">
+          <div class="sec-head-copy">
+            <span class="eyebrow">Люди в&nbsp;окнах напротив</span>
+            <h2 class="sec-title">Познакомьтесь с&nbsp;командой квартала</h2>
+            <p class="sec-sub">Четыре поколения по&nbsp;обе стороны снежного двора. Наведите курсор или&nbsp;нажмите на&nbsp;карточку&nbsp;— герой зашагает и&nbsp;поделится мыслью о&nbsp;декабре.</p>
+          </div>
+        </div>
+        <div class="cast-grid" id="castGrid"></div>
+      </div>
+    </section>
+
+    <!-- АКТ III: Играбельный пример + наглядные правила -->
+    <section class="sec sec-paper" id="rules">
+      <div class="container">
+        <div class="sec-head reveal">
+          <div class="sec-head-copy">
+            <span class="eyebrow">Правила квартала</span>
+            <h2 class="sec-title">Проверьте интуицию на&nbsp;одном примере</h2>
+            <p class="sec-sub">В&nbsp;каждом квесте 10&nbsp;таких рабочих развилок. Выберите ответ ниже, чтобы увидеть, как&nbsp;работают очки, риски и&nbsp;откат после ошибки.</p>
+          </div>
+        </div>
+
+        <div class="sandbox reveal" id="sandbox">
+          <div class="sandbox-bar">
+            <span class="sandbox-bar-title">Мини-сцена · 29&nbsp;декабря · Проходная завода «Роса»</span>
+            <div class="sandbox-metrics">
+              <span class="sb-chip" id="sbScore">Очки: 0 / 10</span>
+              <span class="sb-chip" id="sbRisk">Риски: 0</span>
+              <span class="sb-chip" id="sbNerves">Нервы: 85</span>
             </div>
-            <div class="map-caption" id="mapCaption"></div>
           </div>
-        </aside>
-      </div>
-    </section>
-
-    <!-- 2. Простая и понятная схема взаимодействия -->
-    <section class="sec sec-white" id="how">
-      <div class="container">
-        <div class="sec-head">
-          <div class="sec-head-text">
-            <span class="eyebrow">Схема взаимодействия</span>
-            <h2 class="sec-title">Как всё устроено&nbsp;— за&nbsp;полминуты</h2>
-            <p class="sec-sub">Никаких сложных правил: ходите по&nbsp;кварталу, общайтесь с&nbsp;коллегами и&nbsp;принимайте решения в&nbsp;рабочих ситуациях.</p>
-          </div>
-        </div>
-        <div class="flow-grid">
-          <article class="flow-card">
-            <div class="flow-top"><span class="flow-num">01</span><span class="flow-arrow" aria-hidden="true">→</span></div>
-            <h3>Движение и&nbsp;диалоги</h3>
-            <p>Нажмите мышью или&nbsp;пальцем в&nbsp;любую точку карты&nbsp;— герой сам обойдёт столы и&nbsp;подойдёт к&nbsp;нужному человеку или&nbsp;предмету.</p>
-            <div class="key-row">
-              <kbd>Стрелки / WASD</kbd>
-              <kbd>E&nbsp;— действие</kbd>
-              <kbd>1–3&nbsp;— ответ</kbd>
+          <div class="sandbox-body">
+            <div class="sandbox-scene">
+              <div class="sb-ava-box"><canvas id="sbRuslanCv" aria-label="Руслан"></canvas></div>
+              <b>Руслан</b>
+              <small>Коммерческий директор · плавит сургуч феном перед приездом курьера</small>
             </div>
-          </article>
-
-          <article class="flow-card">
-            <div class="flow-top"><span class="flow-num">02</span><span class="flow-arrow" aria-hidden="true">→</span></div>
-            <h3>Знаки на&nbsp;карте</h3>
-            <p>Они подсказывают, куда идти дальше в&nbsp;сюжете и&nbsp;к&nbsp;кому заглянуть за&nbsp;советом:</p>
-            <ul class="legend-list">
-              <li><span class="mk">!</span><span>Коллега выдаёт новый квест или&nbsp;поручение</span></li>
-              <li><span class="mk">?</span><span>Нужный человек или&nbsp;объект по&nbsp;текущему шагу</span></li>
-              <li><span class="mk">🍋</span><span>Охранник Альберт Михайлович на&nbsp;вахте во&nbsp;дворе: неочевидный совет и&nbsp;+5&nbsp;к&nbsp;нервам</span></li>
-            </ul>
-          </article>
-
-          <article class="flow-card">
-            <div class="flow-top"><span class="flow-num">03</span><span class="flow-arrow" aria-hidden="true">→</span></div>
-            <h3>Решения и&nbsp;очки</h3>
-            <p>В&nbsp;каждом квесте 10&nbsp;ситуаций. От&nbsp;выбранного варианта зависят ваши очки и&nbsp;итог:</p>
-            <ul class="legend-list">
-              <li><span class="mk ok">+10</span><span>Точный и&nbsp;безопасный ход</span></li>
-              <li><span class="mk risk">+4</span><span>Компромисс с&nbsp;риском</span></li>
-              <li><span class="mk bad">×</span><span>Грубая ошибка: кнопка «На&nbsp;шаг назад (−5&nbsp;очков)» вернёт к&nbsp;развилке</span></li>
-            </ul>
-          </article>
-
-          <article class="flow-card">
-            <div class="flow-top"><span class="flow-num">04</span><span class="flow-arrow" aria-hidden="true">→</span></div>
-            <h3>Карьера и&nbsp;нервы</h3>
-            <p>Наберите <b>60+&nbsp;очков из&nbsp;100</b>, чтобы открыть следующий грейд: от&nbsp;стажёра до&nbsp;лида.</p>
-            <p>Кофемашина и&nbsp;мандарины восстанавливают шкалу нервов, а&nbsp;кнопка <b>«Шеф рядом»</b> или&nbsp;клавиша <kbd>Esc</kbd> прячут игру за&nbsp;скучной таблицей.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. Подробные карточки корпусов и всех 10 квестов -->
-    <section class="sec sec-ivory" id="places">
-      <div class="container">
-        <div class="sec-head">
-          <div class="sec-head-text">
-            <span class="eyebrow">Куда пойти</span>
-            <h2 class="sec-title">Два сюжетных корпуса и&nbsp;общий двор</h2>
-            <p class="sec-sub">Начинать можно с&nbsp;любой стороны. Выйти к&nbsp;соседям или&nbsp;в&nbsp;зимний двор получится пешком в&nbsp;любой момент&nbsp;— все локации соединены дверями.</p>
+            <div class="sandbox-right" id="sbRight"></div>
           </div>
-          <a class="btn btn-paper" href="ofis/?side=dvor&amp;menu=1">Открыть меню всех квестов</a>
         </div>
-        <div class="sides-grid" id="sidesGrid"></div>
+
+        <div class="rule-cards">
+          <article class="rule-card reveal">
+            <div class="rule-art" aria-hidden="true">
+              <svg viewBox="0 0 220 56" width="220" height="56" fill="none">
+                <rect x="6" y="10" width="52" height="36" rx="8" fill="#EBE3D7" stroke="#801E16" stroke-width="1.5"/>
+                <text x="32" y="32" text-anchor="middle" fill="#261717" font-size="10" font-weight="600" font-family="Onest,sans-serif">РОСА</text>
+                <rect x="84" y="10" width="52" height="36" rx="8" fill="#F5E2DD" stroke="#801E16" stroke-width="1.5"/>
+                <text x="110" y="32" text-anchor="middle" fill="#801E16" font-size="10" font-weight="600" font-family="Onest,sans-serif">ДВОР</text>
+                <rect x="162" y="10" width="52" height="36" rx="8" fill="#380C13"/>
+                <text x="188" y="32" text-anchor="middle" fill="#FAF7F2" font-size="9.2" font-weight="600" font-family="Onest,sans-serif">АГЕНТ.</text>
+                <path d="M58 28H84M136 28H162" stroke="#801E16" stroke-width="2" stroke-dasharray="4 4"/>
+              </svg>
+            </div>
+            <h3>Три зоны без&nbsp;загрузок</h3>
+            <p>Нажмите на&nbsp;любую точку пола&nbsp;— герой сам обойдёт столы и&nbsp;выйдет к&nbsp;соседям. Работают также стрелки, <kbd>WASD</kbd>, <kbd>E</kbd> и&nbsp;цифры <kbd>1–3</kbd>.</p>
+          </article>
+
+          <article class="rule-card reveal">
+            <div class="rule-art" aria-hidden="true" style="gap:14px">
+              <span class="bob-dot">!</span>
+              <span class="bob-dot">?</span>
+              <span class="bob-dot">🍋</span>
+            </div>
+            <h3>Три знака над&nbsp;головами</h3>
+            <p><b>!</b>&nbsp;— коллега даёт новое задание. <b>?</b>&nbsp;— цель текущего шага. <b>🍋</b>&nbsp;— Альберт Михайлович на&nbsp;вахте: совет и&nbsp;+5&nbsp;к&nbsp;нервам.</p>
+          </article>
+
+          <article class="rule-card reveal">
+            <div class="rule-art" aria-hidden="true">
+              <div class="grade-bars"><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <h3>От&nbsp;стажёра до&nbsp;лида</h3>
+            <p>Наберите <b>60+&nbsp;очков</b> из&nbsp;100, чтобы открыть следующий уровень. За&nbsp;<b>90+</b> без&nbsp;трёх рисков получите штамп «Почерк мастера».</p>
+          </article>
+
+          <article class="rule-card reveal">
+            <div class="rule-art" aria-hidden="true" style="flex-direction:column;gap:8px">
+              <div style="width:100%;height:10px;border-radius:99px;background:#EBE3D7;overflow:hidden"><div style="width:76%;height:100%;background:linear-gradient(90deg,#801E16,#B7493E);border-radius:99px"></div></div>
+              <span style="font-size:11px;font-weight:600;color:#6E5A56;letter-spacing:.06em;text-transform:uppercase">Шкала нервов · кофе и&nbsp;мандарины</span>
+            </div>
+            <h3>Режим «Шеф рядом»</h3>
+            <p>Нажмите <kbd>Esc</kbd> в&nbsp;любую секунду&nbsp;— игра мгновенно спрячется за&nbsp;скучной таблицей Excel. Попробуйте прямо сейчас:</p>
+            <button type="button" class="esc-demo-btn" id="escDemoBtn">Проверить кнопку Esc</button>
+          </article>
+        </div>
       </div>
     </section>
 
-    <!-- 4. Общий зимний двор и 6 быстрых мини-игр -->
-    <section class="sec sec-paper" id="games">
+    <!-- АКТ IV: Два берега одного дедлайна (5 смен в каждом корпусе) -->
+    <section class="sec sec-ivory" id="routes">
       <div class="container">
-        <div class="sec-head">
-          <div class="sec-head-text">
-            <span class="eyebrow">Общий зимний двор</span>
-            <h2 class="sec-title">6&nbsp;быстрых мини-игр между сменами</h2>
-            <p class="sec-sub">Во&nbsp;дворе стоят ёлка, будка Альберта Михайловича и&nbsp;7&nbsp;коротких поручений коллег. В&nbsp;мини-игры можно зайти прямо с&nbsp;карты двора или&nbsp;с&nbsp;карточек ниже.</p>
+        <div class="sec-head reveal">
+          <div class="sec-head-copy">
+            <span class="eyebrow">Два берега одного дедлайна</span>
+            <h2 class="sec-title">Выберите, за&nbsp;какой дверью начать смену</h2>
+            <p class="sec-sub">У&nbsp;каждой стороны своя история с&nbsp;26&nbsp;по&nbsp;31&nbsp;декабря. Перейти пешком через снежный двор в&nbsp;соседний корпус можно в&nbsp;любой момент.</p>
           </div>
-          <a class="btn btn-wine" href="ofis/?side=dvor">Гулять по&nbsp;двору →</a>
+          <a class="btn btn-outline btn-sm" href="ofis/?side=dvor&amp;menu=1">Все квесты в&nbsp;одном списке</a>
         </div>
-        <div class="games-grid" id="gamesGrid"></div>
+        <div class="dossiers" id="dossiersGrid"></div>
       </div>
     </section>
 
-    <!-- 5. Доска достижений прямо на главном экране -->
+    <!-- АКТ V: Тёмно-бархатная витрина 6 аркад двора -->
+    <section class="sec sec-velvet" id="games">
+      <div class="container">
+        <div class="sec-head reveal">
+          <div class="sec-head-copy">
+            <span class="eyebrow">Перерыв у&nbsp;большой ёлки</span>
+            <h2 class="sec-title">6&nbsp;быстрых аркад зимнего двора</h2>
+            <p class="sec-sub">Когда устанете от&nbsp;переговоров, выходите на&nbsp;улицу. В&nbsp;каждую мини-игру можно заглянуть прямо с&nbsp;карточек ниже или&nbsp;пройдясь по&nbsp;двору.</p>
+          </div>
+          <a class="btn btn-ivory btn-sm" href="ofis/?side=dvor">Прогуляться по&nbsp;двору →</a>
+        </div>
+        <div class="arcade-grid" id="arcadeGrid"></div>
+      </div>
+    </section>
+
+    <!-- АКТ VI: Доска достижений прямо на главном экране -->
     <section class="sec sec-ivory" id="achievements">
       <div class="container">
-        <div class="sec-head">
-          <div class="sec-head-text">
-            <span class="eyebrow">Ваш прогресс</span>
+        <div class="sec-head reveal">
+          <div class="sec-head-copy">
+            <span class="eyebrow">Коллекция квартала</span>
             <h2 class="sec-title">Доска достижений</h2>
-            <p class="sec-sub">Все 18&nbsp;значков открываются сами по&nbsp;ходу игры&nbsp;— за&nbsp;пройденные квесты, пасхалки в&nbsp;кабинетах, советы на&nbsp;вахте и&nbsp;игры во&nbsp;дворе. Прогресс хранится в&nbsp;вашем браузере.</p>
+            <p class="sec-sub">Все 18&nbsp;значков открываются автоматически: за&nbsp;пройденные квесты, пасхалки в&nbsp;кабинетах, карамельки на&nbsp;вахте и&nbsp;аркады во&nbsp;дворе.</p>
           </div>
         </div>
-        <div class="ach-panel">
+        <div class="ach-panel reveal">
           <div id="homeAchMount"></div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
+  <footer class="sp-footer">
     <div class="container">
       <div class="footer-top">
         <div class="footer-brand">
@@ -360,406 +504,546 @@
           <p>Новогодний спецпроект креативного агентства «Сёстры» · Челябинск. Ставим брендам почерк с&nbsp;2017&nbsp;года.</p>
         </div>
         <div class="footer-links">
-          <a href="#how">Схема игры</a>
-          <a href="#places">Два корпуса</a>
-          <a href="#games">6&nbsp;мини-игр</a>
+          <a href="#cast">Команда</a>
+          <a href="#rules">Правила</a>
+          <a href="#routes">Два берега</a>
+          <a href="#games">6&nbsp;аркад</a>
           <a href="https://t.me/sistersagency" target="_blank" rel="noopener">Telegram «Сестёр»</a>
           <a href="https://sisters.team" target="_blank" rel="noopener">sisters.team</a>
         </div>
       </div>
       <div class="footer-bottom">
         <span>Сделайте вирусно: до&nbsp;курантов · декабрь 2026</span>
-        <span>Клавиша <kbd>Esc</kbd> включает режим «Шеф рядом»</span>
+        <span>Клавиша <kbd>Esc</kbd> включает экран «Шеф рядом»</span>
       </div>
     </div>
   </footer>
 
 <script src="kit/kit.js"></script>
+<script src="kit/iso.js"></script>
+<script src="kvest/furniture.js"></script>
+<script src="kvest/office-dvor.js"></script>
+<script src="kvest/office-client.js"></script>
+<script src="kvest/office-agency.js"></script>
 <script>
 (function () {
+  'use strict';
   var K = window.Kit;
   var GRADES = ['Стажёр', 'Джуниор', 'Мидл', 'Сеньор', 'Лид'];
 
-  var SIDES = [
+  // Обновляем Доску достижений и счётчик в шапке
+  K.syncAchBtn();
+
+  // Плавное появление секций при прокрутке
+  if ('IntersectionObserver' in window && !K.reduced) {
+    var revObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); revObs.unobserve(en.target); }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(function (el) { revObs.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+  }
+
+  // ——— Снег поверх Hero ———
+  (function initHeroSnow() {
+    if (K.reduced) return;
+    var box = document.getElementById('heroSnow');
+    for (var i = 0; i < 28; i++) {
+      var f = document.createElement('i');
+      var sz = (3 + (i % 5) * 1.9).toFixed(1);
+      f.style.left = ((i * 3.8 + (i % 4) * 1.9) % 100) + '%';
+      f.style.width = sz + 'px'; f.style.height = sz + 'px';
+      f.style.opacity = (0.28 + (i % 5) * 0.11).toFixed(2);
+      f.style.setProperty('--d', (10 + (i % 7) * 2.1) + 's');
+      f.style.setProperty('--dl', (-(i * 1.7) % 14) + 's');
+      f.style.setProperty('--sw', ((i % 2 ? 1 : -1) * (16 + (i % 5) * 8)) + 'px');
+      box.appendChild(f);
+    }
+  })();
+
+  // ——— АКТ I: Полноэкранный настоящий 72x20 квартал в Hero ———
+  var heroWorldEl = document.getElementById('heroWorld');
+  var heroCv = document.getElementById('worldHeroCv');
+  var heroW = new Iso.World({
+    canvas: heroCv, stage: heroWorldEl, cols: 72, rows: 20, ext: 2, top: 130,
+    start: [56.5, 9.4], flat: true, ts: 46, zk: 0.74,
+    minZoom: window.innerWidth > 720 ? 0.92 : 0.62, maxZoom: 1.08, font: K.FONT
+  });
+  var F = window.KVF(heroW);
+  function shiftObj(o, ox, oy) {
+    ['x', 'ax', 'tx', 'hx'].forEach(function (k) { if (o[k] != null) o[k] += ox; });
+    ['y', 'ay', 'ty', 'hy'].forEach(function (k) { if (o[k] != null) o[k] += oy; });
+    if (o.orbit) { o.orbit.cx += ox; o.orbit.cy += oy; }
+  }
+  function shiftLights(from, ox, oy) {
+    for (var i = from; i < heroW.lights.length; i++) {
+      heroW.lights[i] = [heroW.lights[i][0] + ox, heroW.lights[i][1] + oy].concat(heroW.lights[i].slice(2));
+    }
+  }
+  var nl0 = heroW.lights.length; heroW.ox = 0; heroW.oy = 1;
+  var client = window.KVOffice.client(heroW, F); shiftLights(nl0, 0, 1);
+  var nl1 = heroW.lights.length; heroW.ox = 24; heroW.oy = 0;
+  var yard = window.KVOffice.dvor(heroW, F, { embedded: true, hub: true }); shiftLights(nl1, 24, 0);
+  var nl2 = heroW.lights.length; heroW.ox = 48; heroW.oy = 1;
+  var agency = window.KVOffice.agency(heroW, F); shiftLights(nl2, 48, 1);
+  heroW.ox = 0; heroW.oy = 0;
+  heroW.block(0, 0, 23, 0); heroW.block(0, 19, 23, 19);
+  heroW.block(48, 0, 71, 0); heroW.block(48, 19, 71, 19);
+  Object.keys(client.npcs).forEach(function (k) { shiftObj(client.npcs[k], 0, 1); });
+  Object.keys(client.spots).forEach(function (k) { shiftObj(client.spots[k], 0, 1); });
+  Object.keys(yard.npcs).forEach(function (k) { shiftObj(yard.npcs[k], 24, 0); });
+  Object.keys(yard.spots).forEach(function (k) { shiftObj(yard.spots[k], 24, 0); });
+  Object.keys(agency.npcs).forEach(function (k) { shiftObj(agency.npcs[k], 48, 1); });
+  Object.keys(agency.spots).forEach(function (k) { shiftObj(agency.spots[k], 48, 1); });
+
+  var allNpcs = Object.assign({}, yard.npcs, client.npcs, agency.npcs);
+  heroW.spots = Object.keys(Object.assign({}, yard.spots, client.spots, agency.spots)).map(function (k) {
+    return yard.spots[k] || client.spots[k] || agency.spots[k];
+  });
+  var zhenyaHero = {
+    id: 'zhenya_h', name: 'Женя', role: 'вы в\u00A0агентстве', x: 55.6, y: 8.6, pose: 'stand', cup: true, talkable: true,
+    look: { shirt: '#7B1515', pants: '#2B2523', skin: '#EBC0A0', hair: '#C9773A', style: 'curly', acc: null, seed: 10 },
+    lines: ['Несу кофе и\u00A0чек-лист по\u00A0маркировке.', 'Загляни в\u00A0переговорную «Почерк»!']
+  };
+  var sashaHero = {
+    id: 'sasha_h', name: 'Саша', role: 'вы на\u00A0заводе', x: 5.2, y: 13.0, pose: 'stand', cup: true, talkable: true,
+    look: { shirt: '#7B1515', pants: '#2B2523', skin: '#F2C7A5', hair: '#3B2A20', style: 'short', acc: 'badge', seed: 1 },
+    lines: ['Сверяю состав «Уральской слюды».', 'Через двор в\u00A0агентство две минуты пешком!']
+  };
+  allNpcs.zhenya_h = zhenyaHero;
+  allNpcs.sasha_h = sashaHero;
+  heroW.npcs = Object.keys(allNpcs).map(function (k) { var n = allNpcs[k]; n.talkable = true; return n; }).filter(function (n) { return !n.hidden; });
+  heroW.o.bg = '#26080D';
+  heroW.night = true;
+  heroW.player.pose = 'hidden';
+  heroW.player.me = false;
+  heroW.chatAt = 2.6;
+
+  // Камера-дрон между 3 точками квартала
+  var CAMS = {
+    agency: { x: 55.5, y: 9.2, desc: 'Справа на\u00A0карте: креатив, съёмки, переговорная «Почерк» и\u00A0ИИ-дежурный', href: 'ofis/?side=agency', btn: 'В\u00A0агентство →' },
+    dvor: { x: 35.8, y: 12.6, desc: 'Центр квартала: ёлка, будка Альберта Михайловича и\u00A06\u00A0мини-игр', href: 'ofis/?side=dvor', btn: 'Выйти во\u00A0двор →' },
+    client: { x: 10.6, y: 10.8, desc: 'Слева на\u00A0карте: лаборатория «Уральской слюды», цех и\u00A0маркетинг', href: 'ofis/?side=client', btn: 'На\u00A0завод «Роса» →' }
+  };
+  var camOrder = ['agency', 'dvor', 'client'], camIdx = 0, autoTour = true;
+  var camPills = Array.prototype.slice.call(document.querySelectorAll('.cam-pill'));
+  var camDesc = document.getElementById('camDesc'), camGo = document.getElementById('camGo');
+  function focusCam(id, manual) {
+    if (!CAMS[id]) return;
+    if (manual) autoTour = false;
+    var target = CAMS[id];
+    heroW.player.x = target.x; heroW.player.y = target.y;
+    camIdx = camOrder.indexOf(id);
+    camPills.forEach(function (b) {
+      var on = b.getAttribute('data-cam') === id;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    camDesc.textContent = target.desc;
+    camGo.href = target.href;
+    camGo.textContent = target.btn;
+  }
+  camPills.forEach(function (b) {
+    b.addEventListener('click', function () { focusCam(b.getAttribute('data-cam'), true); });
+  });
+  focusCam('agency', false);
+  setInterval(function () {
+    if (!autoTour || document.hidden || K.reduced) return;
+    camIdx = (camIdx + 1) % camOrder.length;
+    focusCam(camOrder[camIdx], false);
+  }, 9000);
+
+  // Переключатель освещения «Вечер / День»
+  var lightBtn = document.getElementById('lightToggle');
+  lightBtn.addEventListener('click', function () {
+    heroW.night = !heroW.night;
+    heroW.o.bg = heroW.night ? '#26080D' : '#CFDCE8';
+    lightBtn.textContent = heroW.night ? '☀ День' : '☾ Вечер';
+    lightBtn.setAttribute('aria-pressed', heroW.night ? 'true' : 'false');
+  });
+
+  // Автономные прогулки Жени и Саши по своим корпусам
+  var patrols = [
+    { n: zhenyaHero, pts: [[55.6, 8.6], [62.2, 8.6], [62.2, 15.6], [56.8, 15.6], [52.6, 12.2]], i: 1, path: null },
+    { n: sashaHero, pts: [[5.2, 13.0], [10.4, 15.8], [18.5, 16.2], [11.5, 13.2], [4.6, 10.6]], i: 1, path: null }
+  ];
+  function stepPatrols(dt) {
+    patrols.forEach(function (pt) {
+      var n = pt.n;
+      if (!pt.path || !pt.path.length) {
+        var tg = pt.pts[pt.i]; pt.i = (pt.i + 1) % pt.pts.length;
+        pt.path = heroW.path(n.x, n.y, tg[0], tg[1]) || [tg];
+      }
+      var next = pt.path[0], dx = next[0] - n.x, dy = next[1] - n.y, dist = Math.hypot(dx, dy), sp = 1.65 * dt;
+      if (dist <= sp) { n.x = next[0]; n.y = next[1]; pt.path.shift(); }
+      else { n.x += dx / dist * sp; n.y += dy / dist * sp; }
+      n.moving = true; n.walk = (n.walk || 0) + dt * 8.5;
+      if (Math.abs(dx) > 1e-4) n.flip = dx > 0 ? 1 : -1;
+      n.face = dy < -1e-4 ? -1 : 1;
+    });
+  }
+
+  // Клик по персонажам / точкам аркад на интерактивной сцене (без перехвата клавиш скролла!)
+  heroCv.addEventListener('click', function (e) {
+    var r = heroCv.getBoundingClientRect();
+    var sx = e.clientX - r.left, sy = e.clientY - r.top;
+    var n = heroW.npcAt(sx, sy);
+    if (n) { heroW.talk(n); return; }
+    var sp = heroW.spotAt(sx, sy);
+    if (sp && sp.href) { location.href = sp.href.replace(/^\.\.\//, ''); }
+  });
+
+  heroW.resize();
+  window.addEventListener('resize', function () {
+    heroW.o.minZoom = window.innerWidth > 720 ? 0.92 : 0.62;
+    heroW.resize();
+  });
+  var heroVisible = true;
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (en) { heroVisible = en[0].isIntersecting; }, { threshold: 0.02 }).observe(heroWorldEl);
+  }
+  var hLast = performance.now();
+  function heroLoop(now) {
+    var dt = Math.min(0.05, (now - hLast) / 1000); hLast = now;
+    if (heroVisible) {
+      heroW.t += dt;
+      if (!K.reduced) stepPatrols(dt);
+      heroW.update(dt);
+      // Отменяем сброс moving после W.update для наших патрульных героев
+      patrols.forEach(function (pt) { if (!K.reduced) pt.n.moving = true; });
+      heroW.draw();
+    }
+    requestAnimationFrame(heroLoop);
+  }
+  requestAnimationFrame(heroLoop);
+
+  // ——— Мини-рендерщик настоящих персонажей из Iso.World для карточек ———
+  var spriteDrawers = [];
+  function drawMiniPerson(cv, look, opt, t, hovered) {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = cv.clientWidth || parseInt(cv.getAttribute('width'), 10) || 96;
+    var h = cv.clientHeight || parseInt(cv.getAttribute('height'), 10) || 102;
+    if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) {
+      cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+    }
+    var c = cv.getContext('2d');
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    c.clearRect(0, 0, w, h);
+
+    // Снежный подиум и тёплый отблеск окна
+    var gr = c.createRadialGradient(w * 0.5, h * 0.4, 4, w * 0.5, h * 0.4, w * 0.58);
+    gr.addColorStop(0, hovered ? 'rgba(245,226,221,0.34)' : 'rgba(245,226,221,0.16)');
+    gr.addColorStop(1, 'rgba(56,12,19,0)');
+    c.fillStyle = gr; c.fillRect(0, 0, w, h);
+
+    c.fillStyle = 'rgba(250,247,242,0.14)';
+    c.beginPath(); c.ellipse(w * 0.5, h * 0.87, w * 0.34, 8, 0, 0, Math.PI * 2); c.fill();
+
+    // Рисуем настоящего персонажа движка
+    var scale = Math.min(w / 46, h / 50) * 0.92;
+    heroW.t = t;
+    c.save();
+    c.translate(w * 0.5, h * 0.86);
+    c.scale(scale, scale);
+    heroW.person(c, 0, 0, look, {
+      pose: 'stand',
+      moving: hovered && !K.reduced,
+      walk: t * 8.5,
+      face: 1,
+      flip: opt.flip || 1,
+      cup: !!opt.cup,
+      phone: !!opt.phone
+    });
+    c.restore();
+  }
+
+  // ——— АКТ II: Команда квартала (6 карточек с живым ходом и репликами) ———
+  var CAST = [
     {
-      id: 'client',
-      kicker: 'Корпус слева · Сторона клиента',
-      name: 'Бьюти-завод «Роса»',
-      hero: 'Играете за\u00A0Сашу · маркетолог косметического производства',
-      desc: 'Завод готовит зимний дроп «Уральская слюда» и\u00A0подарочные боксы к\u00A0Новому году. Нужно убрать нейробрак, вычистить старые рекламные хвосты и\u00A0защитить честный план на\u00A02027\u00A0год.',
-      cta: 'Войти в\u00A0завод «Роса»',
-      quests: [
-        { id: 'k1', title: 'Уральская слюда и\u00A0шесть пальцев', d: 'Проверяем состав, маркировку и\u00A0ИИ-кадры карточки товара.' },
-        { id: 'k2', title: 'Снимите это из\u00A0закрепа', d: 'Разбираем старые закреплённые посты и\u00A0правила\u00A02027.' },
-        { id: 'k3', title: 'Двадцать коробок у\u00A0проходной', d: 'Решаем, как\u00A0дарить новогодние боксы авторам без\u00A0скрытого бартера.' },
-        { id: 'k4', title: 'Алиса нас не\u00A0знает', d: 'Чиним сайт, остатки склада и\u00A0промокод перед праздниками.' },
-        { id: 'k5', title: 'Честный декабрь и\u00A0план на\u00A0январь', d: 'Сдаём честные итоги и\u00A0раскладываем бюджет\u00A060/20/10/10.' }
+      name: 'Женя', gen: 'Рекламное агентство', role: 'Вы в\u00A0правом корпусе',
+      look: { shirt: '#7B1515', pants: '#2B2523', skin: '#EBC0A0', hair: '#C9773A', style: 'curly', acc: null, seed: 10 }, cup: true,
+      bio: 'Держит запуски клиентов в\u00A0последние пять дней декабря: почерк, видео, авторы и\u00A0ИИ-бот на\u00A0ночном дежурстве.',
+      quotes: [
+        '«Главное\u00A0— донести макет до\u00A0курантов без\u00A0единого штрафа.»',
+        '«В\u00A0переговорной „Почерк“ снова спорят про\u00A0закреп.»',
+        '«Пихтовый раф на\u00A0кухне спасает лучше любого брифа.»'
       ]
     },
     {
-      id: 'agency',
-      kicker: 'Корпус справа · Сторона подрядчика',
-      name: 'Рекламное агентство',
-      hero: 'Играете за\u00A0Женю · специалист рекламного агентства',
-      desc: 'В\u00A0соседнем краснокирпичном корпусе горит предновогодний релиз для\u00A0клиентов. Держим почерк бренда, переносим видео, настраиваем авторов и\u00A0выключаем лишнего ИИ-бота перед выходными.',
-      cta: 'Войти в\u00A0Рекламное агентство',
-      quests: [
-        { id: 'a1', title: 'Тест на\u00A0почерк', d: 'Убираем штампы и\u00A0возвращаем бренду узнаваемый голос.' },
-        { id: 'a2', title: 'Штраф на\u00A0блогере не\u00A0работает', d: 'Честно разбираем риски рекламы и\u00A0акты в\u00A0ОРД.' },
-        { id: 'a3', title: 'Пять авторов, тридцать дублей', d: 'Собираем системную работу с\u00A0креаторами без\u00A0хаоса в\u00A0праздники.' },
-        { id: 'a4', title: 'Бот остался за\u00A0старшего', d: 'Останавливаем самодеятельного ИИ-дежурного 30\u00A0декабря.' },
-        { id: 'a5', title: 'Спецпроект вместо закрепа', d: 'Финальный запуск года: бережём команду, договор и\u00A0маркировку.' }
+      name: 'Саша', gen: 'Бьюти-завод «Роса»', role: 'Вы в\u00A0левом корпусе',
+      look: { shirt: '#7B1515', pants: '#2B2523', skin: '#F2C7A5', hair: '#3B2A20', style: 'short', acc: 'badge', seed: 1 }, cup: true,
+      bio: 'Выпускает зимнюю сыворотку «Уральская слюда», ловит шестипалые ИИ-кадры и\u00A0защищает честный бюджет\u00A02027.',
+      quotes: [
+        '«Перед отгрузкой проверяем состав, код и\u00A0число пальцев.»',
+        '«До\u00A0агентства через двор\u00A0— ровно одна песня в\u00A0наушниках.»',
+        '«Если сомневаешься, загляни к\u00A0Альберту Михайловичу на\u00A0вахту.»'
+      ]
+    },
+    {
+      name: 'Альберт Михайлович', gen: 'Вахта во\u00A0дворе', role: 'Хранитель квартала',
+      look: { shirt: '#7B1515', pants: '#342A2B', skin: '#F3CDB4', hair: '#E8E6E1', style: 'short', acc: 'glasses', seed: 9 },
+      bio: 'Тридцать лет открывает калитку обеим командам. Даёт неочевидный совет в\u00A0каждом квесте и\u00A0лимонную карамельку (+5&nbsp;к&nbsp;нервам).',
+      quotes: [
+        '«Бери лимонную карамельку. В\u00A0декабре без\u00A0неё никуда.»',
+        '«С\u00A0Миасса тянет\u00A0— застёгивай куртку и\u00A0не\u00A0подписывай в\u00A0спешке.»',
+        '«Не\u00A0клади все мандарины в\u00A0одну авоську\u00A0— порвётся.»'
+      ]
+    },
+    {
+      name: 'Руслан', gen: 'Миллениал 30+', role: 'Коммерческий директор · «Роса»',
+      look: { shirt: '#FFFFFF', pants: '#1F2937', skin: '#EBC2A0', hair: '#2A211C', style: 'short', acc: 'tie', seed: 6 }, phone: true,
+      bio: 'Плавит сургуч феном для\u00A0подарочных боксов, любит отсылки к\u00A0«Гарри Поттеру» и\u00A0ставит дедлайны «до\u00A0звонка курьеру».',
+      quotes: [
+        '«Придумал схему! Ну, как\u00A0Волан-де-Морт\u00A0— почти гениальную.»',
+        '«Коробки уже у\u00A0дверей. Курьер сказал: ещё десять минут.»',
+        '«Охваты в\u00A0январе сами себя не\u00A0сделают!»'
+      ]
+    },
+    {
+      name: 'Даня', gen: 'Зумер', role: 'Контент и\u00A0дизайн · «Роса»',
+      look: { shirt: '#2F5D50', pants: '#33363D', skin: '#F0C8A8', hair: '#E8C36A', style: 'curly', acc: 'phones', seed: 7 },
+      bio: 'Ровно в\u00A018:00 закрывает ноутбук, от\u00A0неожиданных звонков ловит скачок кортизола, зато сходу чует фальшь и\u00A0штампы.',
+      quotes: [
+        '«У\u00A0меня аж кортизол подскочил от\u00A0этого голосового.»',
+        '«Нет, я\u00A0правда не\u00A0смотрел „Гарри Поттера“. Это\u00A0про\u00A0коучинг?»',
+        '«В\u00A018:00 я\u00A0офлайн. Даже ради сургуча.»'
+      ]
+    },
+    {
+      name: 'Людмила Сергеевна', gen: 'Старая гвардия', role: 'Бухгалтерия и\u00A0ОРД · Агентство',
+      look: { shirt: '#6B7F4E', pants: '#3B2F3F', skin: '#F3CDB4', hair: '#8A4A2C', style: 'bob', acc: 'glasses', seed: 18 },
+      bio: 'Признаёт только оригиналы с\u00A0синей печатью, держит корвалол рядом с\u00A0монитором и\u00A0спасает обе стороны от\u00A0январских штрафов.',
+      quotes: [
+        '«Принесите бумажку с\u00A0печатью, а\u00A0потом уже ваши токен-шмокены.»',
+        '«Я\u00A0всё распечатала и\u00A0положила в\u00A0папку с\u00A0завязками.»',
+        '«Акты в\u00A0декабре закрываем ровно, иначе корвалол не\u00A0успеет.»'
       ]
     }
   ];
 
-  var GAMES = [
-    { id: 'kontent-plan', num: '01', place: 'Головоломка · Беседка', name: 'Контент-план', d: 'Раскладывайте фигуры постов, рилс и\u00A0эфиров по\u00A0неделе 28.12–03.01, чтобы целиком закрывать рубрики и\u00A0дни.', href: 'kontent-plan/' },
-    { id: 'pravki', num: '02', place: 'Маджонг · Зимняя веранда', name: 'Правки', d: 'Разбирайте слоёную стопку комментариев к\u00A0макету по\u00A0три одинаковые правки, пока не\u00A0переполнился лоток.', href: 'pravki/' },
-    { id: 'kpi', num: '03', place: 'Три в\u00A0ряд · Спортплощадка', name: 'Три KPI в\u00A0ряд', d: 'Меняйте местами соседние метрики и\u00A0выполняйте план квартала за\u00A0ограниченное число ходов.', href: 'kpi/' },
-    { id: 'soglasovanie', num: '04', place: 'Змейка · Дорожка у\u00A0ёлки', name: 'Змейка согласований', d: 'Проведите новогодний макет за\u00A0подписями шести отделов, обходя стены, свой хвост и\u00A0совещания.', href: 'soglasovanie/' },
-    { id: 'kommentarii', num: '05', place: 'Сапёр · Скамья у\u00A0ёлки', name: 'Комментарии', d: 'Открывайте обычные комментарии под\u00A0постом «Росы» и\u00A0скрывайте хейтеров по\u00A0числовым подсказкам.', href: 'kommentarii/' },
-    { id: 'voronka', num: '06', place: 'Слияния · Кофейня «Воронка»', name: 'Воронка', d: 'Бросайте показы в\u00A0воронку продаж, чтобы одинаковые этапы сливались в\u00A0заявки, сделки и\u00A0клиентов на\u00A0годы.', href: 'voronka/' }
-  ];
-
-  // Рендер карточек двух корпусов со всеми 5 квестами
-  document.getElementById('sidesGrid').innerHTML = SIDES.map(function (s) {
-    var p = K.get('kv:prog:' + s.id, { done: {}, grade: 1 });
-    var doneN = Object.keys(p.done || {}).length;
-    var pts = Object.keys(p.done || {}).reduce(function (a, k) { return a + (p.done[k].score || 0); }, 0);
-    var curGrade = Math.min(5, Math.max(1, p.grade || 1));
-    var nextQ = s.quests.filter(function (q) { return !(p.done && p.done[q.id]); })[0] || s.quests[0];
-
-    var listHtml = s.quests.map(function (q, i) {
-      var d = p.done && p.done[q.id];
-      var unlocked = (i + 1) <= curGrade || !!d;
-      var right;
-      if (d) right = '<span class="q-done">' + (d.score || 0) + '/100 ✓</span>';
-      else if (unlocked) right = '<a class="q-action" href="ofis/?side=' + s.id + '&amp;q=' + q.id + '">Играть →</a>';
-      else right = '<span class="q-lock">С\u00A0' + (i + 1) + '-го грейда</span>';
-      return '<li class="q-item' + (!unlocked ? ' side-item-locked' : '') + '">' +
-        '<span class="q-grade">' + GRADES[i] + '</span>' +
-        '<div class="q-body"><b>' + q.title + '</b><small>' + q.d + '</small></div>' +
-        right + '</li>';
-    }).join('');
-
-    return '<article class="side-card">' +
-      '<div class="side-top"><span class="side-kicker">' + s.kicker + '</span><span class="side-status">Пройдено ' + doneN + '/5' + (pts ? ' · ' + pts + '\u00A0очк.' : '') + '</span></div>' +
-      '<h3>' + s.name + '</h3>' +
-      '<p class="side-hero-line">' + s.hero + '</p>' +
-      '<p class="side-desc">' + s.desc + '</p>' +
-      '<ol class="quest-list">' + listHtml + '</ol>' +
-      '<div class="side-foot">' +
-        '<a class="btn btn-wine btn-sm" href="ofis/?side=' + s.id + '">' + (doneN ? 'Продолжить в\u00A0корпусе →' : s.cta + ' →') + '</a>' +
-        '<a class="text-link" href="ofis/?side=' + s.id + '&amp;q=' + nextQ.id + '">' + (doneN ? 'К\u00A0следующему квесту' : 'Сразу к\u00A01-му квесту') + '</a>' +
-      '</div></article>';
+  var castGrid = document.getElementById('castGrid');
+  castGrid.innerHTML = CAST.map(function (ch, idx) {
+    return '<article class="cast-card reveal" data-idx="' + idx + '" tabindex="0" role="button" aria-label="' + ch.name + ' — следующая реплика">' +
+      '<div class="cast-top">' +
+        '<div class="cast-stage"><canvas width="96" height="102" data-cast="' + idx + '"></canvas></div>' +
+        '<div class="cast-id"><span class="cast-gen">' + ch.gen + '</span><h3>' + ch.name + '</h3><div class="cast-role">' + ch.role + '</div></div>' +
+      '</div>' +
+      '<div class="cast-quote">' + ch.quotes[0] + '</div>' +
+      '<p class="cast-bio">' + ch.bio + '</p>' +
+      '<div class="cast-hint"><span>Нажмите, чтобы услышать ещё</span><span>' + (idx + 1) + ' / ' + CAST.length + ' →</span></div>' +
+    '</article>';
   }).join('');
 
-  // Рендер 6 мини-игр двора
-  document.getElementById('gamesGrid').innerHTML = GAMES.map(function (g) {
+  CAST.forEach(function (ch, idx) {
+    var cv = castGrid.querySelector('canvas[data-cast="' + idx + '"]');
+    var card = castGrid.querySelector('.cast-card[data-idx="' + idx + '"]');
+    var qEl = card.querySelector('.cast-quote');
+    var qi = 0, hovered = false;
+    card.addEventListener('mouseenter', function () { hovered = true; });
+    card.addEventListener('mouseleave', function () { hovered = false; });
+    function nextLine() {
+      qi = (qi + 1) % ch.quotes.length;
+      qEl.textContent = ch.quotes[qi];
+      qEl.classList.remove('pop'); void qEl.offsetWidth; qEl.classList.add('pop');
+      hovered = true;
+      setTimeout(function () { if (!card.matches(':hover')) hovered = false; }, 1400);
+    }
+    card.addEventListener('click', nextLine);
+    card.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); nextLine(); } });
+    spriteDrawers.push({ cv: cv, look: ch.look, opt: { cup: ch.cup, phone: ch.phone }, getHover: function () { return hovered; } });
+  });
+
+  // ——— АКТ III: Играбельный пример выбора решения (мини-сцена с Русланом) ———
+  var sbRuslanCv = document.getElementById('sbRuslanCv');
+  var sbHover = false;
+  spriteDrawers.push({
+    cv: sbRuslanCv,
+    look: { shirt: '#FFFFFF', pants: '#1F2937', skin: '#EBC2A0', hair: '#2A211C', style: 'short', acc: 'tie', seed: 6 },
+    opt: { phone: true },
+    getHover: function () { return sbHover; }
+  });
+  var sbRight = document.getElementById('sbRight');
+  var sbScoreEl = document.getElementById('sbScore');
+  var sbRiskEl = document.getElementById('sbRisk');
+  var sbNervesEl = document.getElementById('sbNerves');
+  var sbState = { score: 0, risk: 0, nerves: 85, mode: 'ask', msg: null };
+
+  function renderSandbox() {
+    sbScoreEl.textContent = 'Очки: ' + sbState.score + ' / 10';
+    sbRiskEl.textContent = 'Риски: ' + sbState.risk;
+    sbNervesEl.textContent = 'Нервы: ' + sbState.nerves;
+    sbRight.classList.toggle('fail-mode', sbState.mode === 'bad');
+
+    if (sbState.mode === 'ask') {
+      sbRight.innerHTML =
+        '<p class="sb-q">«Коробки с\u00A0косметикой у\u00A0дверей. Что пишем на\u00A0вложенных карточках для\u00A0блогеров?»</p>' +
+        '<div class="sb-choices">' +
+          '<button type="button" class="sb-btn" data-pick="ok"><i>1</i><span>Подписать от\u00A0руки простое поздравление без\u00A0каких-либо условий</span></button>' +
+          '<button type="button" class="sb-btn" data-pick="risk"><i>2</i><span>Оставить открытку чистой, но\u00A0в\u00A0личке намекнуть: «ждём сторис»</span></button>' +
+          '<button type="button" class="sb-btn" data-pick="bad"><i>3</i><span>Допечатать: «Выложите пост\u00A0— пришлём годовой запас крема»</span></button>' +
+        '</div>';
+      sbRight.querySelectorAll('.sb-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var p = b.getAttribute('data-pick');
+          sbHover = true; setTimeout(function () { sbHover = false; }, 1200);
+          if (p === 'ok') { sbState.score = 10; sbState.risk = 0; sbState.nerves = 90; sbState.mode = 'ok'; }
+          else if (p === 'risk') { sbState.score = 4; sbState.risk = 1; sbState.nerves = 75; sbState.mode = 'risk'; }
+          else { sbState.mode = 'bad'; sbState.nerves = 55; }
+          renderSandbox();
+        });
+      });
+    } else if (sbState.mode === 'ok') {
+      sbRight.innerHTML =
+        '<div class="sb-outcome ok"><strong>🟢 Точный ход · +10\u00A0очков</strong><span>Обычное новогоднее поздравление без\u00A0условий\u00A0— это\u00A0подарок, а\u00A0не\u00A0скрытая реклама. Ни\u00A0бартера, ни\u00A0маркировки, ни\u00A0январских претензий.</span></div>' +
+        '<div class="sb-outcome-actions"><button type="button" class="btn btn-outline btn-sm" id="sbReset">Попробовать другой вариант</button><a class="btn btn-wine btn-sm" href="ofis/?side=client&amp;q=k3">Открыть весь квест про коробки →</a></div>';
+      document.getElementById('sbReset').addEventListener('click', function () { sbState = { score: 0, risk: 0, nerves: 85, mode: 'ask' }; renderSandbox(); });
+    } else if (sbState.mode === 'risk') {
+      sbRight.innerHTML =
+        '<div class="sb-outcome risk"><strong>🟡 Компромисс · +4\u00A0очка · +1\u00A0риск</strong><span>Намекнуть про\u00A0сторис в\u00A0личке\u00A0— серая зона. Переписка легко превращается в\u00A0договорённость о\u00A0рекламе без\u00A0токена. Три таких риска снизят итоговый штамп.</span></div>' +
+        '<div class="sb-outcome-actions"><button type="button" class="btn btn-outline btn-sm" id="sbReset">Попробовать другой вариант</button><a class="btn btn-wine btn-sm" href="ofis/?side=client&amp;q=k3">Открыть весь квест →</a></div>';
+      document.getElementById('sbReset').addEventListener('click', function () { sbState = { score: 0, risk: 0, nerves: 85, mode: 'ask' }; renderSandbox(); });
+    } else {
+      sbRight.innerHTML =
+        '<div class="sb-outcome bad"><strong>Квест провален · Скрытый бартер</strong><span>Обещание годового запаса за\u00A0пост\u00A0— прямая оплата товаром. Без\u00A0договора и\u00A0маркировки такая открытка ведёт к\u00A0штрафу в\u00A0январе.</span></div>' +
+        '<div class="sb-outcome-actions"><button type="button" class="btn btn-ivory btn-sm" id="sbBack">На\u00A0шаг назад (−5\u00A0очков)</button><a class="btn btn-ghost-light btn-sm" href="ofis/?side=client&amp;q=k3">Пройти квест полностью →</a></div>';
+      document.getElementById('sbBack').addEventListener('click', function () { sbState.mode = 'ask'; sbState.score = Math.max(0, sbState.score - 5); renderSandbox(); });
+    }
+  }
+  renderSandbox();
+
+  // Кнопка проверки Esc («Шеф рядом»)
+  document.getElementById('escDemoBtn').addEventListener('click', function () { K.boss(true); });
+
+  // ——— АКТ IV: Два берега одного дедлайна (5 смен) ———
+  var DOSSIERS = [
+    {
+      id: 'agency', kicker: 'Правый берег · Сторона подрядчика', name: 'Рекламное агентство',
+      sub: 'Играете за\u00A0Женю · 5\u00A0смен с\u00A026\u00A0по\u00A031\u00A0декабря', cta: 'Войти в\u00A0Рекламное агентство →',
+      look: { shirt: '#7B1515', pants: '#2B2523', skin: '#EBC0A0', hair: '#C9773A', style: 'curly', acc: null, seed: 10 }, cup: true,
+      quests: [
+        { id: 'a1', day: '26\u00A0дек', t: 'Тест на\u00A0почерк', d: 'Убираем штампы и\u00A0возвращаем бренду свой голос.' },
+        { id: 'a2', day: '28\u00A0дек', t: 'Штраф на\u00A0блогере не\u00A0работает', d: 'Разбираем риски рекламы и\u00A0акты в\u00A0ОРД.' },
+        { id: 'a3', day: '29\u00A0дек', t: 'Пять авторов, тридцать дублей', d: 'Настраиваем работу с\u00A0креаторами без\u00A0суеты.' },
+        { id: 'a4', day: '30\u00A0дек', t: 'Бот остался за\u00A0старшего', d: 'Останавливаем ИИ-дежурного перед каникулами.' },
+        { id: 'a5', day: '31\u00A0дек', t: 'Спецпроект вместо закрепа', d: 'Финальный запуск: бережём команду и\u00A0договор.' }
+      ]
+    },
+    {
+      id: 'client', kicker: 'Левый берег · Сторона клиента', name: 'Бьюти-завод «Роса»',
+      sub: 'Играете за\u00A0Сашу · 5\u00A0смен с\u00A026\u00A0по\u00A031\u00A0декабря', cta: 'Войти в\u00A0завод «Роса» →',
+      look: { shirt: '#7B1515', pants: '#2B2523', skin: '#F2C7A5', hair: '#3B2A20', style: 'short', acc: 'badge', seed: 1 }, cup: true,
+      quests: [
+        { id: 'k1', day: '26\u00A0дек', t: 'Уральская слюда и\u00A0шесть пальцев', d: 'Чистим нейробрак и\u00A0состав карточки товара.' },
+        { id: 'k2', day: '28\u00A0дек', t: 'Снимите это из\u00A0закрепа', d: 'Вычищаем старые закрепы под\u00A0правила\u00A02027.' },
+        { id: 'k3', day: '29\u00A0дек', t: 'Двадцать коробок у\u00A0проходной', d: 'Решаем, как\u00A0дарить боксы без\u00A0бартера.' },
+        { id: 'k4', day: '30\u00A0дек', t: 'Алиса нас не\u00A0знает', d: 'Синхронизируем сайт, склад и\u00A0промокод.' },
+        { id: 'k5', day: '31\u00A0дек', t: 'Честный декабрь и\u00A0план на\u00A0январь', d: 'Сдаём итоги года и\u00A0бюджет\u00A060/20/10/10.' }
+      ]
+    }
+  ];
+
+  var dossiersGrid = document.getElementById('dossiersGrid');
+  dossiersGrid.innerHTML = DOSSIERS.map(function (dos, di) {
+    var p = K.get('kv:prog:' + dos.id, { done: {}, grade: 1 });
+    var doneN = Object.keys(p.done || {}).length;
+    var pts = Object.keys(p.done || {}).reduce(function (a, k) { return a + (p.done[k].score || 0); }, 0);
+    var curG = Math.min(5, Math.max(1, p.grade || 1));
+    var nextQ = dos.quests.filter(function (q) { return !(p.done && p.done[q.id]); })[0] || dos.quests[0];
+    var rows = dos.quests.map(function (q, i) {
+      var d = p.done && p.done[q.id];
+      var open = (i + 1) <= curG || !!d;
+      var right = d ? '<span class="d-done">' + (d.score || 0) + '/100 ✓</span>'
+        : open ? '<a class="d-go" href="ofis/?side=' + dos.id + '&amp;q=' + q.id + '">Играть →</a>'
+        : '<span class="d-lock">' + GRADES[i] + '</span>';
+      return '<li class="d-row' + (!open ? ' lock' : '') + '"><span class="d-day">' + q.day + '</span><div class="d-info"><b>' + q.t + '</b><small>' + q.d + '</small></div>' + right + '</li>';
+    }).join('');
+    return '<article class="dossier reveal">' +
+      '<div class="dossier-head">' +
+        '<div class="dossier-ava"><canvas width="72" height="76" data-dos="' + di + '"></canvas></div>' +
+        '<div class="dossier-meta"><div class="dossier-kicker">' + dos.kicker + '</div><h3>' + dos.name + '</h3><div class="dossier-sub">' + dos.sub + ' · ' + doneN + '/5' + (pts ? ' (' + pts + '\u00A0очк.)' : '') + '</div></div>' +
+      '</div>' +
+      '<div class="dossier-prog"><i style="width:' + (doneN * 20) + '%"></i></div>' +
+      '<ol class="dossier-list">' + rows + '</ol>' +
+      '<div class="dossier-foot"><a class="btn btn-wine btn-sm" href="ofis/?side=' + dos.id + '">' + (doneN ? 'Продолжить смену →' : dos.cta) + '</a><a class="text-link" href="ofis/?side=' + dos.id + '&amp;q=' + nextQ.id + '">К\u00A0текущему квесту</a></div>' +
+    '</article>';
+  }).join('');
+
+  DOSSIERS.forEach(function (dos, di) {
+    var cv = dossiersGrid.querySelector('canvas[data-dos="' + di + '"]');
+    spriteDrawers.push({ cv: cv, look: dos.look, opt: { cup: dos.cup }, getHover: function () { return true; } });
+  });
+
+  // Единый цикл анимации всех мини-канвасов персонажей
+  var sprStart = performance.now();
+  function spriteLoop(now) {
+    var t = (now - sprStart) / 1000;
+    spriteDrawers.forEach(function (s) {
+      var rect = s.cv.getBoundingClientRect();
+      if (rect.bottom < -60 || rect.top > window.innerHeight + 60) return;
+      drawMiniPerson(s.cv, s.look, s.opt, t, s.getHover());
+    });
+    if (!K.reduced) requestAnimationFrame(spriteLoop);
+  }
+  requestAnimationFrame(spriteLoop);
+
+  // ——— АКТ V: 6 аркад зимнего двора с мини-иллюстрациями SVG ———
+  var ARCADES = [
+    {
+      id: 'kontent-plan', place: 'Головоломка · Беседка', name: 'Контент-план', href: 'kontent-plan/',
+      d: 'Раскладывайте фигуры постов, рилс и\u00A0эфиров по\u00A0неделе 28.12–03.01, закрывая строки и\u00A0дни.',
+      svg: '<svg viewBox="0 0 120 48" width="120" height="48"><rect x="10" y="6" width="22" height="16" rx="4" fill="#801E16"/><rect x="36" y="6" width="22" height="16" rx="4" fill="#E5BEAF"/><rect x="62" y="6" width="22" height="16" rx="4" fill="#801E16" opacity=".6"/><rect x="88" y="6" width="22" height="36" rx="4" fill="#C48712" opacity=".8"/><rect x="10" y="26" width="48" height="16" rx="4" fill="#F5E2DD"/><rect x="62" y="26" width="22" height="16" rx="4" fill="#801E16"/></svg>'
+    },
+    {
+      id: 'pravki', place: 'Маджонг · Зимняя веранда', name: 'Правки', href: 'pravki/',
+      d: 'Разбирайте стопку правок по\u00A0три одинаковые, пока не\u00A0переполнился лоток из\u00A0семи мест.',
+      svg: '<svg viewBox="0 0 120 48" width="120" height="48"><rect x="20" y="10" width="24" height="30" rx="5" fill="#F5E2DD" stroke="#801E16" stroke-width="1.5"/><rect x="48" y="6" width="24" height="30" rx="5" fill="#FAF7F2" stroke="#801E16" stroke-width="1.5"/><rect x="76" y="10" width="24" height="30" rx="5" fill="#E5BEAF" stroke="#801E16" stroke-width="1.5"/><path d="M54 18h12M54 24h8" stroke="#801E16" stroke-width="2" stroke-linecap="round"/></svg>'
+    },
+    {
+      id: 'kpi', place: 'Три в\u00A0ряд · Спортплощадка', name: 'Три KPI в\u00A0ряд', href: 'kpi/',
+      d: 'Меняйте соседние метрики и\u00A0закрывайте план квартала за\u00A0ограниченное число ходов.',
+      svg: '<svg viewBox="0 0 120 48" width="120" height="48"><circle cx="30" cy="24" r="12" fill="#801E16"/><circle cx="60" cy="24" r="12" fill="#801E16"/><circle cx="90" cy="24" r="12" fill="#E5BEAF"/><text x="30" y="27" text-anchor="middle" fill="#FAF7F2" font-size="8" font-weight="700" font-family="Onest,sans-serif">ER</text><text x="60" y="27" text-anchor="middle" fill="#FAF7F2" font-size="8" font-weight="700" font-family="Onest,sans-serif">ER</text><text x="90" y="27" text-anchor="middle" fill="#380C13" font-size="8" font-weight="700" font-family="Onest,sans-serif">CTR</text></svg>'
+    },
+    {
+      id: 'soglasovanie', place: 'Змейка · Дорожка у\u00A0ёлки', name: 'Змейка согласований', href: 'soglasovanie/',
+      d: 'Проведите макет за\u00A0визами шести отделов, обходя стены, свой хвост и\u00A0совещания.',
+      svg: '<svg viewBox="0 0 120 48" width="120" height="48"><path d="M18 32H46V16H78V26H100" fill="none" stroke="#E5BEAF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="100" cy="26" r="7" fill="#801E16" stroke="#FAF7F2" stroke-width="2"/></svg>'
+    },
+    {
+      id: 'kommentarii', place: 'Сапёр · Скамья у\u00A0ёлки', name: 'Комментарии', href: 'kommentarii/',
+      d: 'Открывайте обычные комментарии под\u00A0постом «Росы» и\u00A0помечайте хейтеров по\u00A0подсказкам.',
+      svg: '<svg viewBox="0 0 120 48" width="120" height="48"><rect x="24" y="8" width="22" height="22" rx="6" fill="#FAF7F2"/><rect x="49" y="8" width="22" height="22" rx="6" fill="#F5E2DD"/><rect x="74" y="8" width="22" height="22" rx="6" fill="#801E16"/><text x="35" y="23" text-anchor="middle" fill="#261717" font-size="11" font-weight="700" font-family="Onest,sans-serif">1</text><text x="60" y="23" text-anchor="middle" fill="#801E16" font-size="11" font-weight="700" font-family="Onest,sans-serif">2</text><text x="85" y="23" text-anchor="middle" fill="#FAF7F2" font-size="11" font-weight="700" font-family="Onest,sans-serif">!</text><rect x="24" y="34" width="72" height="6" rx="3" fill="#E5BEAF" opacity=".5"/></svg>'
+    },
+    {
+      id: 'voronka', place: 'Слияния · Кофейня «Воронка»', name: 'Воронка', href: 'voronka/',
+      d: 'Бросайте показы в\u00A0воронку, чтобы одинаковые этапы сливались до\u00A0клиента на\u00A0годы.',
+      svg: '<svg viewBox="0 0 120 48" width="120" height="48"><path d="M26 6H94L76 42H44Z" fill="none" stroke="#E5BEAF" stroke-width="2"/><circle cx="48" cy="18" r="6" fill="#F5E2DD"/><circle cx="70" cy="20" r="7" fill="#E5BEAF"/><circle cx="60" cy="33" r="8" fill="#801E16"/></svg>'
+    }
+  ];
+
+  document.getElementById('arcadeGrid').innerHTML = ARCADES.map(function (g) {
     var lab = K.get('label:' + g.id, null);
-    return '<a class="game-card" href="' + g.href + '">' +
-      '<div class="game-head"><span class="game-num">' + g.num + '</span><span class="game-place">' + g.place + '</span></div>' +
+    return '<a class="arcade-card reveal" href="' + g.href + '">' +
+      '<div class="arcade-art">' + g.svg + '</div>' +
+      '<span class="arcade-kicker">' + g.place + '</span>' +
       '<h3>' + g.name + '</h3>' +
       '<p>' + g.d + '</p>' +
-      '<div class="game-foot"><span class="game-best">' + (lab ? 'Рекорд: ' + lab : 'Свободная партия') + '</span><span>Играть →</span></div>' +
+      '<div class="arcade-foot"><span>' + (lab ? 'Рекорд: ' + lab : 'Свободная партия') + '</span><span>Играть →</span></div>' +
     '</a>';
   }).join('');
 
-  // Сразу рисуем полную Доску достижений на главном экране
-  K.syncAchBtn();
-
-  // Интерактивная архитектурная схема квартала (бьюти-завод «Роса» — двор — Рекламное агентство)
-  var ZONES = {
-    client: {
-      meta: 'Зона 1 из\u00A03 · Слева на\u00A0карте',
-      title: 'Бьюти-завод «Роса»',
-      text: 'Вы\u00A0играете за\u00A0Сашу. Лаборатория, склад, маркетинг и\u00A05\u00A0квестов про запуск зимней косметики перед 2027\u00A0годом.',
-      href: 'ofis/?side=client',
-      btn: 'Войти в\u00A0«Росу» →'
-    },
-    dvor: {
-      meta: 'Зона 2 из\u00A03 · Центр карты',
-      title: 'Общий зимний двор',
-      text: 'Проход между двумя зданиями, ёлка, 7\u00A0поручений, 6\u00A0мини-игр, Доска достижений и\u00A0мудрый охранник Альберт Михайлович на\u00A0вахте.',
-      href: 'ofis/?side=dvor',
-      btn: 'Выйти во\u00A0двор →'
-    },
-    agency: {
-      meta: 'Зона 3 из\u00A03 · Справа на\u00A0карте',
-      title: 'Рекламное агентство',
-      text: 'Вы\u00A0играете за\u00A0Женю. Креативная команда, съёмки, акты, ИИ-бот и\u00A05\u00A0квестов до\u00A0боя курантов.',
-      href: 'ofis/?side=agency',
-      btn: 'Войти в\u00A0агентство →'
-    }
-  };
-  var activeZone = 'dvor';
-  var capEl = document.getElementById('mapCaption');
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('.zone-tab'));
-
-  function setZone(id) {
-    if (!ZONES[id]) return;
-    activeZone = id;
-    var z = ZONES[id];
-    tabs.forEach(function (t) {
-      var on = t.getAttribute('data-zone') === id;
-      t.classList.toggle('active', on);
-      t.setAttribute('aria-selected', on ? 'true' : 'false');
-    });
-    capEl.innerHTML =
-      '<div class="map-caption-info"><div class="map-caption-meta">' + z.meta + '</div>' +
-      '<h3>' + z.title + '</h3><p>' + z.text + '</p></div>' +
-      '<a class="map-go" href="' + z.href + '">' + z.btn + '</a>';
+  // Подключаем свежие reveal-карточки (созданы через innerHTML)
+  if ('IntersectionObserver' in window && !K.reduced) {
+    var dynObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); dynObs.unobserve(en.target); }
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal:not(.in)').forEach(function (el) { dynObs.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
   }
-  tabs.forEach(function (t) {
-    t.addEventListener('click', function () { setZone(t.getAttribute('data-zone')); });
-  });
-  setZone('dvor');
-
-  // Отрисовка архитектурной панорамы зимнего квартала Челябинска
-  var cv = document.getElementById('heroCanvas');
-  var ctx = cv.getContext('2d');
-  var flakes = [];
-  for (var fi = 0; fi < 34; fi++) {
-    flakes.push({
-      x: Math.random(),
-      y: Math.random(),
-      r: 0.9 + Math.random() * 1.6,
-      sp: 0.018 + Math.random() * 0.032,
-      sw: (Math.random() - 0.5) * 0.015,
-      a: 0.25 + Math.random() * 0.48
-    });
-  }
-  var W = 500, H = 260, dpr = 1;
-  function resizeCanvas() {
-    var rect = cv.getBoundingClientRect();
-    W = Math.max(280, Math.round(rect.width));
-    H = Math.max(190, Math.round(rect.height));
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    cv.width = Math.round(W * dpr);
-    cv.height = Math.round(H * dpr);
-  }
-  function rr(x, y, w, h, r) {
-    ctx.beginPath();
-    if (ctx.roundRect) ctx.roundRect(x, y, w, h, r);
-    else ctx.rect(x, y, w, h);
-  }
-  function drawScene(t) {
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, W, H);
-
-    // Небо зимнего вечера у Миасса
-    var sky = ctx.createLinearGradient(0, 0, 0, H);
-    sky.addColorStop(0, '#2B0910');
-    sky.addColorStop(0.62, '#4A1219');
-    sky.addColorStop(1, '#5F1A1D');
-    ctx.fillStyle = sky;
-    ctx.fillRect(0, 0, W, H);
-
-    // Колесо обозрения на набережной Миасса на фоне
-    var wx = W * 0.5, wy = H * 0.44, wr = Math.min(W, H) * 0.21;
-    ctx.save();
-    ctx.strokeStyle = 'rgba(229,190,175,0.22)';
-    ctx.lineWidth = 1.4;
-    ctx.beginPath(); ctx.arc(wx, wy, wr, 0, Math.PI * 2); ctx.stroke();
-    ctx.beginPath(); ctx.arc(wx, wy, wr * 0.72, 0, Math.PI * 2); ctx.stroke();
-    for (var s = 0; s < 12; s++) {
-      var ang = t * 0.08 + s * (Math.PI * 2 / 12);
-      var lx = wx + Math.cos(ang) * wr, ly = wy + Math.sin(ang) * wr;
-      ctx.beginPath(); ctx.moveTo(wx, wy); ctx.lineTo(lx, ly); ctx.stroke();
-      ctx.fillStyle = s % 2 ? 'rgba(250,247,242,0.55)' : 'rgba(229,190,175,0.65)';
-      ctx.beginPath(); ctx.arc(lx, ly, 1.9, 0, Math.PI * 2); ctx.fill();
-    }
-    ctx.restore();
-
-    // Силуэт набережной и сугробы
-    var groundY = H * 0.76;
-    ctx.fillStyle = '#E8DFD5';
-    ctx.beginPath();
-    ctx.moveTo(0, groundY + 4);
-    ctx.quadraticCurveTo(W * 0.28, groundY - 4, W * 0.5, groundY + 2);
-    ctx.quadraticCurveTo(W * 0.72, groundY + 7, W, groundY - 2);
-    ctx.lineTo(W, H);
-    ctx.lineTo(0, H);
-    ctx.closePath();
-    ctx.fill();
-
-    // Утоптанная дорожка между двумя корпусами через двор
-    ctx.fillStyle = '#CFC1B5';
-    rr(W * 0.19, groundY + 12, W * 0.62, 10, 5);
-    ctx.fill();
-
-    // Координаты 3 зон
-    var bW = W * 0.27, bH = H * 0.44, bY = groundY - bH + 6;
-    var leftX = W * 0.055;
-    var rightX = W - W * 0.055 - bW;
-
-    function drawBrickBuilding(x, w, h, y, label, sub, isActive, arched) {
-      ctx.save();
-      if (isActive) {
-        ctx.shadowColor = 'rgba(250,247,242,0.45)';
-        ctx.shadowBlur = 20;
-      }
-      ctx.fillStyle = isActive ? '#8C241B' : '#6A1916';
-      rr(x, y, w, h, 6);
-      ctx.fill();
-      ctx.shadowBlur = 0;
-
-      // Снежный парапет на крыше
-      ctx.fillStyle = '#FAF7F2';
-      rr(x - 3, y - 5, w + 6, 9, 4.5);
-      ctx.fill();
-
-      // Окна с тёплым светом
-      var cols = 3, rows = 2;
-      var padX = w * 0.12, gapX = w * 0.08;
-      var winW = (w - padX * 2 - gapX * (cols - 1)) / cols;
-      var winH = h * 0.24;
-      for (var r = 0; r < rows; r++) {
-        for (var c = 0; c < cols; c++) {
-          var cx = x + padX + c * (winW + gapX);
-          var cy = y + h * 0.30 + r * (winH + h * 0.12);
-          var lit = isActive || (r + c) % 2 === 0;
-          ctx.fillStyle = lit ? (r === 0 ? '#FFE6C9' : '#F5D8BE') : 'rgba(56,12,19,0.55)';
-          if (arched && r === 0) {
-            ctx.beginPath();
-            ctx.arc(cx + winW / 2, cy + winW / 2, winW / 2, Math.PI, 0);
-            ctx.lineTo(cx + winW, cy + winH);
-            ctx.lineTo(cx, cy + winH);
-            ctx.closePath();
-            ctx.fill();
-          } else {
-            rr(cx, cy, winW, winH, 3);
-            ctx.fill();
-          }
-          // Снег на подоконнике
-          ctx.fillStyle = 'rgba(250,247,242,0.75)';
-          ctx.fillRect(cx - 1, cy + winH - 1, winW + 2, 2.5);
-        }
-      }
-
-      // Вывеска
-      ctx.fillStyle = isActive ? '#FAF7F2' : '#E5BEAF';
-      ctx.font = '700 ' + Math.max(9.5, Math.round(W * 0.02)) + 'px Onest, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(label, x + w / 2, y + h * 0.15);
-
-      // Подпись под зданием
-      ctx.fillStyle = isActive ? '#801E16' : '#5C534C';
-      ctx.font = '600 ' + Math.max(9.5, Math.round(W * 0.02)) + 'px Onest, sans-serif';
-      ctx.fillText(sub, x + w / 2, groundY + 34);
-
-      if (isActive) {
-        ctx.strokeStyle = '#FAF7F2';
-        ctx.lineWidth = 2;
-        rr(x - 1, y - 1, w + 2, h + 2, 7);
-        ctx.stroke();
-      }
-      ctx.restore();
-    }
-
-    // Двор: ограда, ёлка и будка вахты
-    var yardActive = activeZone === 'dvor';
-    ctx.save();
-    // Подсветка центрального двора
-    if (yardActive) {
-      var glow = ctx.createRadialGradient(W * 0.5, groundY - 26, 6, W * 0.5, groundY - 26, W * 0.19);
-      glow.addColorStop(0, 'rgba(250,247,242,0.22)');
-      glow.addColorStop(1, 'rgba(250,247,242,0)');
-      ctx.fillStyle = glow;
-      ctx.fillRect(W * 0.31, H * 0.25, W * 0.38, H * 0.55);
-    }
-
-    // Ёлка в центре двора
-    var tx = W * 0.5, ty = groundY + 6;
-    ctx.fillStyle = '#4A2B24';
-    ctx.fillRect(tx - 4, ty - 14, 8, 16);
-    var tiers = [
-      { y: ty - 12, w: 50, h: 30 },
-      { y: ty - 32, w: 38, h: 28 },
-      { y: ty - 50, w: 26, h: 26 }
-    ];
-    tiers.forEach(function (tr) {
-      ctx.fillStyle = yardActive ? '#245843' : '#1E4636';
-      ctx.beginPath();
-      ctx.moveTo(tx, tr.y - tr.h);
-      ctx.lineTo(tx - tr.w / 2, tr.y);
-      ctx.lineTo(tx + tr.w / 2, tr.y);
-      ctx.closePath();
-      ctx.fill();
-    });
-    // Огоньки на ёлке
-    var lights = [
-      [-10, -20], [8, -22], [0, -34], [-9, -38], [6, -44], [0, -58], [-5, -66], [4, -64]
-    ];
-    lights.forEach(function (pt, idx) {
-      var pulse = 0.65 + 0.35 * Math.sin(t * 2.2 + idx * 1.1);
-      ctx.fillStyle = 'rgba(250,240,224,' + pulse.toFixed(2) + ')';
-      ctx.beginPath(); ctx.arc(tx + pt[0], ty + pt[1], idx === 5 ? 2.8 : 2, 0, Math.PI * 2); ctx.fill();
-    });
-
-    // Звезда на макушке
-    ctx.fillStyle = '#FAF7F2';
-    ctx.beginPath(); ctx.arc(tx, ty - 79, 3.6, 0, Math.PI * 2); ctx.fill();
-
-    // Маленькая тёплая будка «ВАХТА» рядом с ёлкой
-    var vx = W * 0.365, vy = groundY - 26;
-    ctx.fillStyle = yardActive ? '#801E16' : '#5E1512';
-    rr(vx, vy, 34, 30, 3);
-    ctx.fill();
-    ctx.fillStyle = '#FAF7F2';
-    rr(vx - 3, vy - 4, 40, 6, 3);
-    ctx.fill();
-    ctx.fillStyle = '#FFE6C9';
-    rr(vx + 7, vy + 9, 20, 12, 2);
-    ctx.fill();
-
-    // Стрелки связи «↔» на дорожке
-    ctx.strokeStyle = 'rgba(128,30,22,0.72)';
-    ctx.lineWidth = 1.6;
-    ctx.setLineDash([4, 4]);
-    ctx.beginPath();
-    ctx.moveTo(leftX + bW + 4, groundY + 17);
-    ctx.lineTo(rightX - 4, groundY + 17);
-    ctx.stroke();
-    ctx.setLineDash([]);
-
-    ctx.fillStyle = yardActive ? '#801E16' : '#5C534C';
-    ctx.font = '600 ' + Math.max(9.5, Math.round(W * 0.02)) + 'px Onest, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('Общий двор', W * 0.5, groundY + 34);
-    ctx.restore();
-
-    // Левый и правый корпуса
-    drawBrickBuilding(leftX, bW, bH, bY, 'ROSA LAB', 'Завод «Роса»', activeZone === 'client', false);
-    drawBrickBuilding(rightX, bW, bH, bY, 'АГЕНТСТВО', 'Агентство', activeZone === 'agency', true);
-
-    // Снег внутри сцены
-    flakes.forEach(function (f) {
-      var fx = ((f.x + Math.sin(t * 0.6 + f.y * 8) * f.sw + 1) % 1) * W;
-      var fy = ((f.y + (K.reduced ? 0 : t * f.sp)) % 1) * H;
-      ctx.fillStyle = 'rgba(250,247,242,' + f.a.toFixed(2) + ')';
-      ctx.beginPath(); ctx.arc(fx, fy, f.r, 0, Math.PI * 2); ctx.fill();
-    });
-  }
-
-  cv.addEventListener('click', function (e) {
-    var rect = cv.getBoundingClientRect();
-    var rx = (e.clientX - rect.left) / rect.width;
-    if (rx < 0.34) setZone('client');
-    else if (rx > 0.66) setZone('agency');
-    else setZone('dvor');
-  });
-
-  resizeCanvas();
-  window.addEventListener('resize', function () { resizeCanvas(); drawScene(0); });
-  var t0 = performance.now();
-  function loop(now) {
-    drawScene((now - t0) / 1000);
-    if (!K.reduced) requestAnimationFrame(loop);
-  }
-  requestAnimationFrame(loop);
 })();
 </script>
 </body>

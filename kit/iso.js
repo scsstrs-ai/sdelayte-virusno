@@ -388,7 +388,7 @@
     var list = W.props.slice();
     if (W.flat) list = list.map(function (it) { if (it.ay == null) W.measure(it); return { k: it.k <= -100 || it.k >= 1e4 ? it.k : it.ay, d: it.d }; });
     W.npcs.forEach(function (n) { if (n.pose !== 'hidden') list.push({ k: (W.flat ? n.y : n.x + n.y) + (n.dk || 0), n: n }); });
-    list.push({ k: W.flat ? p.y : p.x + p.y, n: p });
+    if (p.pose !== 'hidden') list.push({ k: W.flat ? p.y : p.x + p.y, n: p });
     list.sort(function (a, b) { return a.k - b.k; });
     for (var i = 0; i < list.length; i++) {
       var it = list[i];
