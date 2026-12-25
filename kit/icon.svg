@@ -1,5 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="18" fill="#7B1515"/>
-  <ellipse cx="32" cy="32" rx="24" ry="13" fill="none" stroke="#FAF7F2" stroke-width="3"/>
-  <text x="32" y="37" text-anchor="middle" font-family="Onest, Arial, sans-serif" font-size="14" font-weight="700" fill="#FAF7F2">сёстры</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="15" fill="#801E16"/>
+  <ellipse cx="32" cy="32" rx="23" ry="11.5" fill="none" stroke="#FAF7F2" stroke-width="2.1"/>
+  <ellipse cx="32" cy="32" rx="19.5" ry="8.5" fill="none" stroke="#FAF7F2" stroke-width="1.2" opacity="0.72"/>
+  <circle cx="29" cy="24" r="2.2" fill="#FAF7F2"/>
+  <circle cx="35" cy="24" r="2.2" fill="#FAF7F2"/>
+  <path d="M36.3 29.8a5.6 5.6 0 1 0 0 5.4" fill="none" stroke="#FAF7F2" stroke-width="2.6" stroke-linecap="round"/>
 </svg>

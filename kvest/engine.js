@@ -393,7 +393,7 @@
       var isY = q.side === 'dvor';
       var href = '?side=' + q.side + '&q=' + q.id;
       K.card({
-        stamp: isY ? 'Поручение во\u00A0дворе' : (q.side === 'client' ? 'Завод «Роса»' : 'Студия «Сёстры»') + ' · ' + GRADES[q.grade - 1],
+        stamp: isY ? 'Поручение во\u00A0дворе' : (q.side === 'client' ? 'Завод «Роса»' : 'Рекламное агентство') + ' · ' + GRADES[q.grade - 1],
         title: q.title,
         text: esc(q.intro) + '<br><br>Задание выдаёт <b>' + esc(who(q.giver).name) + '</b>.',
         btns: [['Взяться', function () { if (isY) K.set('kv:active:dvor', q.id); location.href = href; }], ['Позже']]
@@ -537,7 +537,7 @@
       K.closeCard();
       var ov = el('div', 'kit-over kv-menu'); ov.id = 'kitOver';
       ov.innerHTML =
-        '<div class="kit-card wide"><div class="kit-stamp">Челябинск · До\u00A0курантов\u00A02027</div><h2>Квесты завода и\u00A0студии</h2>' +
+        '<div class="kit-card wide"><div class="kit-stamp">Челябинск · До\u00A0курантов\u00A02027</div><h2>Квесты завода и\u00A0агентства</h2>' +
         '<div class="kv-menu-cols">' + colHtml('client') + colHtml('agency') + '</div>' +
         '<p class="kv-note">Поручения во\u00A0дворе: ' + ydone + ' из\u00A0' + YQ.length + '. В\u00A0каждом квесте 10\u00A0решений — набирайте от\u00A060\u00A0очков, чтобы открыть следующий грейд. За\u00A0неочевидным советом заглядывайте к\u00A0Альберту Михайловичу на\u00A0вахту во\u00A0дворе.</p>' +
         '<div class="kit-card-btns"><button type="button" class="kit-btn" id="kvWalk">Гулять по\u00A0кварталу</button><button type="button" class="kit-btn gold" id="kvAch">Доска достижений</button><a class="kit-btn ghost" href="../">На\u00A0главную</a></div></div>';
@@ -554,8 +554,8 @@
     if (Q && Q.timer) stats.push(['timer', Q.timer.label || 'Осталось']);
 
     K.mount({
-      room: Q ? (Q.side === 'client' ? 'Завод «Роса» · Саша' : Q.side === 'agency' ? 'Студия «Сёстры» · Женя' : 'Зимний двор') : 'Челябинск · Квартал у\u00A0Миасса',
-      game: Q ? Q.title : '«Роса» · Двор · «Сёстры»',
+      room: Q ? (Q.side === 'client' ? 'Завод «Роса» · Саша' : Q.side === 'agency' ? 'Рекламное агентство · Женя' : 'Зимний двор') : 'Челябинск · Квартал у\u00A0Миасса',
+      game: Q ? Q.title : '«Роса» · Двор · Агентство',
       back: { href: '../', label: 'Главная' },
       stats: stats
     });
@@ -587,7 +587,7 @@
         K.card({
           stamp: 'Новогодний спецпроект «Сестёр»',
           title: 'Добро пожаловать в\u00A0Челябинск',
-          text: 'Слева бьюти-завод «Роса», в\u00A0центре снежный двор с\u00A0ёлкой, проходной Альберта Михайловича и\u00A0Доской достижений, справа студия «Сёстры». Ищите знак «!» над\u00A0коллегами или\u00A0откройте кнопку «Квесты».',
+          text: 'Слева бьюти-завод «Роса», в\u00A0центре снежный двор с\u00A0ёлкой, проходной Альберта Михайловича и\u00A0Доской достижений, справа рекламное агентство. Ищите знак «!» над\u00A0коллегами или\u00A0откройте кнопку «Квесты».',
           btns: [['Понятно'], ['К\u00A0списку квестов', function () { menu(); }, 'gold']]
         });
       }

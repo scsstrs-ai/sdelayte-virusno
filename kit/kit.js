@@ -35,8 +35,8 @@
   K.ACH_DEFS = [
     { id: 'first_step', ico: '🎄', t: 'Первый рабочий декабрь', d: 'Пройти любой новогодний квест' },
     { id: 'rosa_lead', ico: '💄', t: 'Директор по\u00A0красоте', d: 'Пройти все 5\u00A0уровней завода «Роса»' },
-    { id: 'sisters_lead', ico: '🧵', t: 'Свой в\u00A0«Сёстрах»', d: 'Пройти все 5\u00A0уровней студии «Сёстры»' },
-    { id: 'both_sides', ico: '🌉', t: 'По\u00A0обе стороны двора', d: 'Дойти до\u00A0лида на\u00A0заводе и\u00A0в\u00A0студии' },
+    { id: 'sisters_lead', ico: '🧵', t: 'Лид агентства', d: 'Пройти все 5\u00A0уровней рекламного агентства' },
+    { id: 'both_sides', ico: '🌉', t: 'По\u00A0обе стороны двора', d: 'Дойти до\u00A0лида на\u00A0заводе и\u00A0в\u00A0агентстве' },
     { id: 'master_hand', ico: '✨', t: 'Почерк мастера', d: 'Набрать 90+\u00A0% очков без\u00A0трёх рисков' },
     { id: 'clean_pin', ico: '🧹', t: 'Чистый закреп\u00A02027', d: 'Снять рекламные хвосты без\u00A0единого штрафа' },
     { id: 'no_logo', ico: '🖋️', t: 'Узнали без\u00A0логотипа', d: 'Сохранить почерк бренда в\u00A0текстах' },
@@ -48,7 +48,7 @@
     { id: 'lemon_drop', ico: '🍋', t: 'Лимонная долька мудрости', d: 'Заглянуть к\u00A0Альберту Михайловичу в\u00A05\u00A0квестах' },
     { id: 'pine_raf', ico: '☕', t: 'Пихтовый перерыв', d: 'Восстановить нервы кофе или\u00A0мандарином' },
     { id: 'boss_near', ico: '📉', t: 'Олег, ты\u00A0где?', d: 'Спрятать игру таблицей «Шеф рядом» (Esc)' },
-    { id: 'meme_hunter', ico: '🕵️', t: 'Мемолог Урала', d: 'Найти 8\u00A0пасхалок в\u00A0заводе и\u00A0студии' },
+    { id: 'meme_hunter', ico: '🕵️', t: 'Мемолог Урала', d: 'Найти 8\u00A0пасхалок на\u00A0заводе и\u00A0в\u00A0агентстве' },
     { id: 'yard_helper', ico: '⛄', t: 'Душа квартала', d: 'Выполнить все 7\u00A0поручений во\u00A0дворе' },
     { id: 'arcade_all', ico: '🎮', t: 'Чемпион перерыва', d: 'Сыграть во\u00A0все 6\u00A0мини-игр двора' }
   ];
@@ -84,45 +84,63 @@
     return total;
   };
   K.syncAchBtn = function () {
+    var cnt = K.achCount(), tot = K.ACH_DEFS.length, pts = K.totalPoints();
     var b = document.getElementById('kitAchBtn');
-    if (b) b.textContent = 'Достижения ' + K.achCount() + '/' + K.ACH_DEFS.length;
+    if (b) b.textContent = 'Достижения ' + cnt + '/' + tot;
     var hb = document.getElementById('homeAchBtn');
-    if (hb) hb.textContent = 'Доска достижений (' + K.achCount() + '/' + K.ACH_DEFS.length + ')';
+    if (hb) hb.textContent = 'Значки: ' + cnt + '/' + tot + ' · ' + pts + '\u00A0очк.';
+    var mount = document.getElementById('homeAchMount');
+    if (mount) K.renderAchievements(mount, { inline: true });
   };
-  K.showAchievements = function () {
-    K.closeCard();
+  K.renderAchievements = function (box, opts) {
+    if (!box) return;
+    opts = opts || {};
     var m = K.achMap(), cnt = Object.keys(m).length, pts = K.totalPoints();
     var memes = Object.keys(K.get('memes', {})).length;
-    var ov = document.createElement('div');
-    ov.className = 'kit-over'; ov.id = 'kitOver';
     var items = K.ACH_DEFS.map(function (a) {
       var on = !!m[a.id];
       return '<div class="ach-item' + (on ? ' on' : '') + '"><span class="ach-ico">' + (on ? a.ico : '▫️') + '</span><div><b>' + a.t + '</b><small>' + a.d + '</small></div></div>';
     }).join('');
-    ov.innerHTML =
-      '<div class="kit-card wide" role="dialog" aria-modal="true">' +
-      '<div class="ach-head"><div><div class="kit-stamp">Квартал у\u00A0Миасса · Доска достижений</div><h2>Ваши значки и\u00A0итоги\u00A02026</h2></div></div>' +
+    var head = opts.inline ? '' :
+      '<div class="ach-head"><div><div class="kit-stamp">Квартал у\u00A0Миасса · Доска достижений</div><h2>Ваши значки и\u00A0итоги\u00A02026</h2></div></div>';
+    var closeBtn = opts.inline ? '' : '<button type="button" class="kit-btn ghost" id="achClose">Закрыть</button>';
+    box.innerHTML =
+      head +
       '<div class="kit-nums">' +
       '<div class="kit-num"><span>Достижения</span><b>' + cnt + ' / ' + K.ACH_DEFS.length + '</b></div>' +
-      '<div class="kit-num"><span>Очки квестов</span><b>' + pts + ' / 1\u00A0000</b></div>' +
+      '<div class="kit-num"><span>Очки квестов</span><b>' + K.fmt(pts) + ' / 1\u00A0000</b></div>' +
       '<div class="kit-num"><span>Пасхалки</span><b>' + Math.min(memes, 8) + ' / 8</b></div>' +
       '</div>' +
       '<div class="ach-grid">' + items + '</div>' +
       '<div class="ach-cta"><b>Новогодний спецпроект агентства «Сёстры»</b><br>Гайд по\u00A0правилам соцсетей\u00A02027, кейсы и\u00A0новости\u00A0— в\u00A0<a href="https://t.me/sistersagency" target="_blank" rel="noopener">Telegram-канале «Сестёр»</a> и\u00A0на\u00A0<a href="https://sisters.team" target="_blank" rel="noopener">sisters.team</a>.</div>' +
       '<div class="kit-card-btns">' +
-      '<button type="button" class="kit-btn gold" id="achShare">Скопировать результат</button>' +
-      '<button type="button" class="kit-btn ghost" id="achClose">Закрыть</button>' +
-      '</div></div>';
-    var host = document.body;
-    host.appendChild(ov);
-    ov.querySelector('#achClose').addEventListener('click', function () { K.closeCard(); });
+      '<button type="button" class="kit-btn' + (opts.inline ? '' : ' gold') + '" id="' + (opts.inline ? 'achShareInline' : 'achShare') + '">Скопировать свой результат</button>' +
+      closeBtn +
+      '</div>';
+    var shareBtn = box.querySelector(opts.inline ? '#achShareInline' : '#achShare');
+    if (shareBtn) {
+      shareBtn.addEventListener('click', function () {
+        var txt = 'Я прошёл спецпроект агентства «Сёстры» — «Сделайте вирусно: до курантов» (Челябинск, декабрь 2026). Очки: ' + pts + '/1000, достижения: ' + cnt + '/' + K.ACH_DEFS.length + '. Попробовать: https://scsstrs-ai.github.io/sdelayte-virusno/';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(function () { K.toast('Результат скопирован — отправьте коллегам'); }, function () { K.toast('Скопируйте вручную из адресной строки'); });
+        } else K.toast('Очки: ' + pts + ', значки: ' + cnt + '/' + K.ACH_DEFS.length);
+      });
+    }
+    var cb = box.querySelector('#achClose');
+    if (cb) cb.addEventListener('click', function () { K.closeCard(); });
+  };
+  K.showAchievements = function () {
+    K.closeCard();
+    var ov = document.createElement('div');
+    ov.className = 'kit-over'; ov.id = 'kitOver';
+    var card = document.createElement('div');
+    card.className = 'kit-card wide';
+    card.setAttribute('role', 'dialog');
+    card.setAttribute('aria-modal', 'true');
+    K.renderAchievements(card, { inline: false });
+    ov.appendChild(card);
+    document.body.appendChild(ov);
     ov.addEventListener('click', function (e) { if (e.target === ov) K.closeCard(); });
-    ov.querySelector('#achShare').addEventListener('click', function () {
-      var txt = 'Я прошёл спецпроект агентства «Сёстры» — «Сделайте вирусно: до курантов» (Челябинск, декабрь 2026). Очки: ' + pts + '/1000, достижения: ' + cnt + '/' + K.ACH_DEFS.length + '. Попробовать: https://scsstrs-ai.github.io/sdelayte-virusno/';
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).then(function () { K.toast('Результат скопирован — отправьте коллегам'); }, function () { K.toast('Скопируйте вручную из адресной строки'); });
-      } else K.toast('Очки: ' + pts + ', значки: ' + cnt + '/' + K.ACH_DEFS.length);
-    });
   };
 
   // ——— Снег на фоне ———
@@ -146,8 +164,9 @@
   K.mount = function (o) {
     var top = document.getElementById('kitTop');
     var back = o.back || { href: '../ofis/?side=dvor', label: 'Во\u00A0двор' };
+    var assetBase = back.href.indexOf('../') === 0 ? '../' : '';
     top.innerHTML =
-      '<a class="kit-logo" href="' + back.href + '">сёстры</a>' +
+      '<a class="kit-logo" href="' + back.href + '" aria-label="Сёстры — на главную"><img src="' + assetBase + 'kit/assets/img/logo-oval-ivory.svg" alt="Сёстры"></a>' +
       '<div class="kit-room"><span>' + o.room + '</span><b>' + o.game + '</b></div>' +
       '<div class="kit-actions">' +
       '<button class="kit-btn gold" type="button" id="kitAchBtn">Достижения ' + K.achCount() + '/' + K.ACH_DEFS.length + '</button>' +
