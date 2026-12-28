@@ -8,7 +8,15 @@
 <link rel="icon" href="../kit/icon.svg">
 <link rel="stylesheet" href="../kit/kit.css">
 <link rel="stylesheet" href="quarter.css?v=dec26">
-<link rel="stylesheet" href="sasha.css?v=reply2">
+<script>
+  const query = new URLSearchParams(location.search);
+  const quick = ['client','agency'].includes(query.get('side')) &&
+    query.get('mode') !== 'story' && query.get('intro') !== '1';
+  const style = document.createElement('link');
+  style.rel = 'stylesheet';
+  style.href = quick ? 'quick.css?v=sprint1' : 'sasha.css?v=reply2';
+  document.head.append(style);
+</script>
 </head>
 <body>
 <main id="world">
@@ -43,12 +51,18 @@
 <script src="../kvest/office-client.js"></script><script src="../kvest/office-dvor.js"></script><script src="../kvest/office-agency.js?v=dec26"></script>
 <script src="../kvest/winter.js"></script>
 <script src="../kvest/quarter.js"></script>
-<script src="../kvest/q/dvor.js"></script>
-<script src="../kvest/chapters.js?v=dec26"></script>
-<script src="../kvest/sasha-script.js?v=dec26"></script>
-<script src="../kvest/sasha.js?v=dec26"></script>
 <script src="portraits.js?v=1"></script>
-<script src="sasha-ui.js?v=reply2"></script>
-<script src="adventure.js?v=dec26"></script>
+<script>
+  const scripts = quick ? ['quick.js?v=sprint1'] : [
+    '../kvest/q/dvor.js', '../kvest/chapters.js?v=dec26', '../kvest/sasha-script.js?v=dec26',
+    '../kvest/sasha.js?v=dec26', 'sasha-ui.js?v=reply2', 'adventure.js?v=sprint1'
+  ];
+  for (const src of scripts) {
+    const script = document.createElement('script');
+    script.async = false;
+    script.src = src;
+    document.body.append(script);
+  }
+</script>
 </body>
 </html>

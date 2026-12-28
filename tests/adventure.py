@@ -43,7 +43,7 @@ window.advance=()=>{
 
 
 def navigate(page, role):
-    page.goto(ORIGIN + 'ofis/?side=' + role)
+    page.goto(ORIGIN + 'ofis/?side=' + role + '&mode=story')
     page.wait_for_function('!!window.world')
     failures = page.evaluate("""()=>{
       const w=world, fail=[];

@@ -420,14 +420,14 @@
   }
   // Возврат с карты в том же браузере не должен сбрасывать выбор роли.
   function showSaves(){
-    const last=Kit.get('dec:1:last',null);
+    const last=Kit.get('quick:1:last',null);
     const play=$('.cover .primary');
     play.firstChild.textContent='Начать игру ';
     play.dataset.go='5';
     play.removeAttribute('title');
     play.querySelector('.resume-details')?.remove();
     for(const [side,cls,hero] of [['client','factory','Саша'],['agency','agency','Женя']]){
-      const save=Kit.get('dec:1:'+side,null);
+      const save=Kit.get('quick:1:'+side,null);
       if(!save?.summary)continue;
       const pin=$('.pin.'+cls);
       pin.querySelector('small').textContent=hero+' · '+save.summary;

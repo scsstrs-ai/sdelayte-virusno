@@ -445,7 +445,7 @@ function epilogue(){
     ['Женя','Мам, я тебе про эту работу семь лет рассказываю.'],['Мама Жени','Я знаю. Я всем подругам уже разослала.']]),[['С Новым годом!',close]]);
 }
 function another(s){
-  store();location.href='?side='+s;
+  store();location.href='?side='+s+(story||params.get('mode')==='story'?'&mode=story':'');
 }
 function recap(){
   const end=state.end;
@@ -547,7 +547,7 @@ function profile(){
 }
 function restart(){
   open('Начать сначала?',hero,paras('Текущие решения этой героини будут сброшены. Вторая история, двор и достижения останутся.'),
-    [['Продолжить игру',close],['Сбросить эту историю',()=>{leaving=true;K.del(key+role);location.replace('?side='+role)},'quiet']]);
+    [['Продолжить игру',close],['Сбросить эту историю',()=>{leaving=true;K.del(key+role);location.replace('?side='+role+'&mode=story')},'quiet']]);
 }
 function tasks(){
   if(!story)return yardMenu();
