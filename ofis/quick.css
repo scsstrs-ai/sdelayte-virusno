@@ -2,7 +2,7 @@
 #world header{gap:18px}
 #places,#guide,.tools{display:none}
 #identity{cursor:pointer}
-#identity canvas,#report canvas,.last canvas,.who canvas{object-fit:cover;border-radius:50%;background:var(--apricot);flex:none}
+#identity canvas,#report canvas,.who canvas{object-fit:cover;border-radius:50%;background:var(--apricot);flex:none}
 #scoreboard{display:flex;align-items:center;gap:18px;margin:auto;line-height:1.2}
 #scoreboard strong{font-size:21px;font-variant-numeric:tabular-nums}
 #scoreboard small,#objective small{display:block;margin-top:2px;font-size:12px}
@@ -10,19 +10,19 @@
 #meter{display:flex;gap:6px}
 #meter i{width:22px;height:22px;background:#3b05115c;border:1px solid #ffebc459;border-radius:50%;display:grid;place-items:center}
 #meter [data-gain]{background:var(--apricot);color:var(--plum);font:700 15px/1 Arial}
-#meter [data-gain="20"]:after{content:"★"}
-#meter [data-gain="10"]:after{content:"◐"}
-#meter [data-gain="0"]:after{content:"×"}
+
+
+
 #tools{top:14px;right:12px}
 #pins i{font-size:21px;font-style:normal;font-weight:800}
 #pins .beacon{font-size:15px}
 #world footer{align-items:center;gap:20px;min-height:103px}
-#report,.last,.who{display:flex;align-items:center;gap:14px}
+#report,.who{display:flex;align-items:center;gap:14px}
 #report{flex:1;max-width:570px;font-weight:500}
-#report small,.last small,.who small{display:block;margin-bottom:4px;color:var(--apricot);font-size:13px}
-#report small b,.last small b{display:inline-block;background:var(--apricot);color:var(--plum);padding:2px 8px;border-radius:8px;margin-right:4px;font-variant-numeric:tabular-nums}
-#report span,.last span{display:block;font-size:16px;line-height:1.33;text-wrap:pretty}
-#report canvas,.last canvas{width:54px;height:54px}
+#report small,.who small{display:block;margin-bottom:4px;color:var(--apricot);font-size:13px}
+#report small b{display:inline-block;background:var(--apricot);color:var(--plum);padding:2px 8px;border-radius:8px;margin-right:4px;font-variant-numeric:tabular-nums}
+#report span{display:block;font-size:16px;line-height:1.33;text-wrap:pretty}
+#report canvas{width:54px;height:54px}
 #objective{flex:0 0 auto;justify-content:space-between;min-width:205px;min-height:68px;padding:12px 22px;gap:16px;border-radius:20px;background:var(--apricot)}
 #objective small{margin:0 0 3px}
 #objective b{font-size:17px}
@@ -36,9 +36,9 @@ body:has(#layer:not([hidden])) #tools{visibility:hidden}
 .who{padding-right:40px}
 .who canvas{width:64px;height:64px}
 .who strong{font-size:18px}
-.who small,.last small{margin:3px 0;color:#8c3926}
+.who small{margin:3px 0;color:#8c3926}
 #layer.question #title{font:600 clamp(19px,1.65vw,24px)/1.24 "Onest Local",Arial,sans-serif;letter-spacing:-.025em;text-wrap:pretty;color:var(--plum);margin:18px 0 13px}
-.evidence{background:#f2e6d5;color:#5e3021;font-size:15px;line-height:1.38;border-radius:14px;padding:12px 15px;margin-bottom:18px}
+
 .answers,.menu nav{display:grid;gap:8px}
 #panel :is(.answers button,nav a,nav button,.share button,.again button,.again a){min-height:50px;padding:11px 15px;border-radius:16px;display:flex;align-items:center;gap:12px;background:#ffdfb3;color:var(--plum);font-weight:600;text-align:left;font-size:16px;line-height:1.28;text-decoration:none}
 .answers i{display:grid;place-items:center;flex:none;font:600 14px 'Onest Local',Arial;background:#fff7eab3;border-radius:50%;width:28px;height:28px;color:var(--wine)}
@@ -46,9 +46,9 @@ body:has(#layer:not([hidden])) #tools{visibility:hidden}
 #layer.menu #title{font-size:48px;margin:4px 0 20px}
 #layer.result #panel{width:min(448px,100%);padding:18px;border-radius:26px}
 #panel .sr{position:absolute;clip-path:inset(50%);height:1px;width:1px;margin:0;overflow:hidden}
-.last{margin:0 38px 15px 0;gap:10px}
-.last span{font-size:14px}
-.last canvas{width:46px;height:46px}
+
+
+
 #card{display:block;width:min(100%,58dvh);height:auto;border-radius:18px;margin:auto}
 #status:not(:empty){padding-top:10px;font-size:14px;text-align:center}
 #status textarea{display:block;width:100%;min-height:84px}
@@ -95,7 +95,7 @@ body:has(#layer:not([hidden])) #tools{visibility:hidden}
  .who small{font-size:12px}
  .who canvas{width:52px;height:52px}
  #layer.question #title{font-size:19px;margin:14px 0 12px}
- .evidence{padding:11px 12px;font-size:14px;margin-bottom:14px}
+
  #panel :is(.answers button,nav a,nav button){font-size:15px;padding:10px 12px;gap:10px}
  #layer.result{align-items:center;padding:calc(62px + env(safe-area-inset-top)) 10px max(8px,env(safe-area-inset-bottom))}
  #layer.result #panel{padding:14px}
@@ -119,7 +119,7 @@ body:has(#layer:not([hidden])) #tools{visibility:hidden}
  #meter i{width:15px;height:10px}
  #world header{min-height:58px;padding:6px}
  #report canvas{display:none}
- .last canvas{display:none}
+
 }
 @media(max-height:560px) and (orientation:landscape){
  #world header{padding:4px 10px;min-height:48px}
@@ -134,19 +134,19 @@ body:has(#layer:not([hidden])) #tools{visibility:hidden}
  #layer #dialogBoss{left:5px;right:auto;font-size:11px;padding:6px}
  #layer.question #title{margin:8px 0;font-size:17px}
  .who canvas{width:40px;height:40px}
- .evidence{margin-bottom:8px;font-size:13px;padding:6px 12px}
+
  #panel .answers button{min-height:41px;padding:6px 9px;font-size:14px}
  .answers{gap:5px}
 }
 
-/* Завод «Роса». Короткий пролог, разговор и последствия одного ответа. */
-.sasha #meter [data-gain="10"]:after{content:"★"}
-.sasha #meter [data-gain="-10"]{background:#ffeedc}
-.sasha #meter [data-gain="-10"]:after{content:"−"}
-.sasha #pins .beacon[data-target=desk_phone] i{font-size:0}
-.sasha #pins .beacon[data-target=desk_phone] i:after{content:"☎";font:20px Arial}
+/* Пролог и разговоры в обеих ролях. */
+#meter [data-gain="10"]:after{content:"★"}
+#meter [data-gain="-10"]{background:#ffeedc}
+#meter [data-gain="-10"]:after{content:"−"}
+#pins .beacon[data-target=desk_phone] i{font-size:0}
+#pins .beacon[data-target=desk_phone] i:after{content:"☎";font:20px Arial}
 .opening #world header,.opening #world footer{display:none}
-.sasha:has(#layer:is(.decision,.response):not([hidden])) #world footer{display:none}
+body:has(#layer:is(.decision,.response):not([hidden])) #world footer{display:none}
 #layer #readFurther{left:12px;right:auto;top:calc(64px + env(safe-area-inset-top));padding:9px 10px}
 @media(max-width:760px) and (orientation:portrait){
  #layer #readFurther{left:7px;right:auto;top:calc(8px + env(safe-area-inset-top));font-size:12px}
@@ -178,6 +178,7 @@ body:has(#layer:not([hidden])) #tools{visibility:hidden}
 #panel .bridge p{font-size:15px}
 #panel .bridge p:last-child{margin-bottom:0}
 .epilogue{font-size:13px;font-weight:600;margin-bottom:10px;text-transform:uppercase;letter-spacing:.04em;color:#993f20}
+
 .cardCaption{font:400 38px/1.1 var(--font-display);color:var(--wine);padding:2px 48px 14px 3px}
 @media(hover:hover){
  #continue:hover{background:var(--plum)}
@@ -193,8 +194,8 @@ body:has(#layer:not([hidden])) #tools{visibility:hidden}
  #panel p.prompt{font-size:16px;margin-bottom:13px}
  .step{margin-top:14px}
  .step button{min-height:49px;font-size:15px}
- .sasha #objective small{font-size:12px;margin-right:9px}
- .sasha #objective b{font-size:14px}
+ #objective small{font-size:12px;margin-right:9px}
+ #objective b{font-size:14px}
 }
 @media(max-height:720px),(max-width:360px){
  #layer:is(.decision,.response,.intro) #panel{padding:15px 16px max(16px,env(safe-area-inset-bottom))}
@@ -213,11 +214,12 @@ body:has(#layer:not([hidden])) #tools{visibility:hidden}
  .step{margin-top:11px}
  .step button{min-height:44px}
  #introAlt{margin-top:0}
- .cardCaption{font-size:31px;padding-bottom:11px}
+
+.cardCaption{font-size:31px;padding-bottom:11px}
 }
 @media(max-width:375px){
- .sasha #objective small{display:none}
- .sasha #objective b{font-size:15px}
+ #objective small{display:none}
+ #objective b{font-size:15px}
  #panel .note{font-size:11px;margin-top:8px}
 }
 @media(max-height:560px) and (orientation:landscape){

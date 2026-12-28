@@ -427,7 +427,7 @@
     play.removeAttribute('title');
     play.querySelector('.resume-details')?.remove();
     for(const [side,cls,hero] of [['client','factory','Саша'],['agency','agency','Женя']]){
-      const save=Kit.get(side==='client'?'quick:2:client':'quick:1:agency',null);
+      const save=Kit.get('quick:2:'+side,null);
       if(!save?.summary)continue;
       const pin=$('.pin.'+cls);
       pin.querySelector('small').textContent=hero+' · '+save.summary;

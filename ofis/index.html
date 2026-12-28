@@ -14,7 +14,7 @@
     query.get('mode') !== 'story' && query.get('intro') !== '1';
   const style = document.createElement('link');
   style.rel = 'stylesheet';
-  style.href = quick ? 'quick.css?v=decisions1' : 'sasha.css?v=reply2';
+  style.href = quick ? 'quick.css?v=duo2' : 'sasha.css?v=reply2';
   document.head.append(style);
 </script>
 </head>
@@ -54,8 +54,8 @@
 <script src="portraits.js?v=1"></script>
 <script>
   const scripts = quick ? [
-    ...(query.get('side') === 'client' ? ['quick-sasha.js?v=decisions1'] : []),
-    'quick.js?v=decisions1'
+    query.get('side') === 'client' ? 'quick-sasha.js?v=decisions1' : 'quick-zhenya.js?v=duo2',
+    'quick.js?v=duo2'
   ] : [
     '../kvest/q/dvor.js', '../kvest/chapters.js?v=dec26', '../kvest/sasha-script.js?v=dec26',
     '../kvest/sasha.js?v=dec26', 'sasha-ui.js?v=reply2', 'adventure.js?v=sprint1'
