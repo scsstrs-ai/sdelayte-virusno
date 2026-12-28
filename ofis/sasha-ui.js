@@ -190,7 +190,28 @@ KV.sashaUI=function({W,K,state,looks,npcs,things,open,store,paintFace,finishScen
   function mailbox(s,t,back){
     const active=!!s?.inbox&&!f.reply;
     const tabs=['Почта','Календарь','Документы','Чаты'];
-    let sent=false;
+    let sent=false,selectedReply=null;
+    // Сравнение ответов ничего не записывает в историю. Только отправка меняет ветку.
+    function compose(){
+      const context='В январе рекламу в Telegram и на YouTube размещать нельзя. Под вопросом обзор Леры и ролик Кости. У Ани публикация во ВКонтакте.';
+      const options=s.actions.map((a,i)=>
+        '<label class="reply-card"><input type="radio" name="nika-reply" value="'+i+'"'+(selectedReply===a?' checked':'')+'>'+
+        '<span><strong>'+esc(mail[a.value].subject)+'</strong>'+esc(a.label)+'</span></label>'
+      ).join('');
+      const body=paras(context)+'<fieldset class="replies"><legend>Выбери ответ Саши</legend>'+options+'</fieldset>';
+      open('Что делаем с рекламой в январе?','Кому — Ника из «Родных»',body,[
+        ['← К письму',()=>show(0,'letter','nika'),'quiet'],
+        ['Отправить Нике',()=>{if(selectedReply&&!f.reply)finishScene(s,selectedReply)}]
+      ],t,'mail workstation composing');
+      panel.dataset.scene='reply';panel.dataset.view='reply';person('nika');
+      const send=$('choices').querySelector('.action');
+      send.disabled=!selectedReply;
+      panel.querySelector('.replies').onchange=e=>{
+        selectedReply=s.actions[Number(e.target.value)];
+        send.disabled=!selectedReply;
+      };
+      if(selectedReply)panel.querySelector('.reply-card:has(:checked)').scrollIntoView({block:'nearest'});
+    }
     function show(tab=0,page='list',id='nika'){
       let title='',body='',buttons=[],face='';
       const list=sent?outbox():inbox();
@@ -212,7 +233,7 @@ KV.sashaUI=function({W,K,state,looks,npcs,things,open,store,paintFace,finishScen
         body=letter(id,id!=='nika');
         if(id==='nika'){
           body+=nikaFiles;
-          if(active)buttons.push(['Ответить Нике →',go('reply')]);
+          if(active)buttons.push([selectedReply?'Вернуться к ответу →':'Выбрать ответ Нике →',compose]);
           else if(f.reply)body+=details('Мой ответ',letter(f.reply));
         }else if(id==='menu'){
           if(f.meal)body+=bubbles([...B.askIgor,...B.toTamara]);
@@ -240,14 +261,6 @@ KV.sashaUI=function({W,K,state,looks,npcs,things,open,store,paintFace,finishScen
           if(entry)body+=slip(entry.rows);
         }
         buttons.push(home);
-      }else if(page==='reply'){
-        title='Что ответим Нике?';face='nika';
-        body=notice('Открой черновик. Перед отправкой ответ можно изменить.');
-        buttons=s.actions.map(a=>[mail[a.value].subject,go('draft',a.value)]);
-        buttons.push(['← Вернуться к письму',go('letter','nika'),'quiet']);
-      }else if(page==='draft'){
-        title=mail[id].subject;body=letter(id);face='client';
-        buttons=[['Отправить',()=>finishScene(s,s.actions.find(a=>a.value===id))],['Изменить ответ',go('reply','nika'),'quiet']];
       }else if(files){
         title=page==='fas'?'Разъяснения ФАС':'Медиаплан января';body=attachment(page);
         buttons=[['← Вернуться к письму',go('letter','nika')]];
@@ -268,7 +281,7 @@ KV.sashaUI=function({W,K,state,looks,npcs,things,open,store,paintFace,finishScen
       }
       if(back)buttons.push(['К текущей задаче',back]);
       const nav='<nav class="desktop">'+tabs.map((txt,i)=>'<button data-tab="'+i+'" aria-pressed="'+(i===tab)+'">'+txt+'</button>').join('')+'</nav>';
-      open(title,'Роса / Саша Миронова',nav+body,buttons,t,'mail workstation'+(page==='reply'?' options':''));
+      open(title,face==='nika'?'От Ники · агентство «Родные»':'Роса / Саша Миронова',nav+body,buttons,t,'mail workstation');
       panel.dataset.scene=active?'reply':'desk';panel.dataset.view=page;
       if(face)person(face);
       for(const el of panel.querySelectorAll('[data-mail]'))el.onclick=go('letter',el.dataset.id);

@@ -111,10 +111,19 @@ STEP = """variant=>{
     }
     $('#choices button').click();
   }
-  if(key==='reply' && $('#panel').dataset.view==='draft'){
-    if(!$('.envelope')?.innerText.includes('Ник,'))throw Error('Missing reply preview');
-    if(Kit.get('dec:1:client').f.reply)throw Error('Draft sent without confirmation');
-    $('#choices button').click();
+  if(key==='reply' && $('#panel').dataset.view==='reply'){
+    const cards=[...document.querySelectorAll('.reply-card')];
+    if(cards.length!==3||cards.some(c=>!c.innerText.includes('Ник,')))throw Error('Missing full replies');
+    if(!$('#choices .action').disabled)throw Error('No reply selected');
+    cards[0].click();
+    $('#choices .quiet').click();
+    if(!$('.envelope').innerText.includes('Саш, привет'))throw Error('Could not reread letter');
+    $('#choices .action').click();
+    if(!$('.reply-card input').checked)throw Error('Lost reply while rereading letter');
+    document.querySelectorAll('.reply-card')[[1,0,2,2][variant]].click();
+    if(Kit.get('dec:1:client').f.reply)throw Error('Reply sent without confirmation');
+    $('#choices .action').click();
+    if(!Kit.get('dec:1:client').f.reply)throw Error('Reply was not sent');
     return null;
   }
   if($('#choices button')?.innerText.startsWith('Дальше')){
@@ -163,7 +172,7 @@ STEP = """variant=>{
   if(opts.some(b=>b.innerText.includes('Играть за')))return title;
   if(key){
     const actions={
-      reply:[1,0,2,2],apology:[0,0,0,1],replacement:[0,1,0,1],
+      apology:[0,0,0,1],replacement:[0,1,0,1],
       lera:[0,1,0,2],kostya:[1,0,2,0],gift:[0,2,1,0],mark:[2,0,1,0],
       report:[0,0,0,1],route:[0,1,2,3],result:[0,1,0,1],
       promise:[0,1,0,1],pitch:[0,0,0,1]
