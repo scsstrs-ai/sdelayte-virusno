@@ -30,7 +30,7 @@ kbd{font:inherit;font-size:11px;border:1px solid #75221445;padding:2px 5px;margi
 #pins{position:absolute;inset:0;pointer-events:none}
 #pins .beacon{position:absolute;display:flex;align-items:center;gap:8px;pointer-events:auto;background:var(--wine);color:var(--cream);border:2px solid var(--cream);border-radius:28px;padding:4px 14px 4px 5px;box-shadow:0 2px 6px #23041970,0 0 0 5px #fff5d237;min-height:44px;max-width:min(260px,70vw);top:0;left:0;text-align:left;white-space:nowrap}
 #pins i{display:grid;place-items:center;width:31px;height:31px;background:var(--apricot);color:var(--wine);border-radius:50%;flex:none}
-#pins span{overflow:hidden;text-overflow:ellipsis}
+#pins span{min-width:0;white-space:normal;overflow-wrap:anywhere;text-wrap:balance;line-height:1.22}
 #pins em{display:none}
 #pins .edge em{display:flex;transform:rotate(var(--angle));color:var(--apricot)}
 #pins .beacon:not(.edge):after{content:"";position:absolute;top:calc(100% - 5px);left:calc(50% - 6px);width:12px;height:12px;border-right:2px solid;border-bottom:2px solid;rotate:45deg;background:inherit}
@@ -155,3 +155,27 @@ body:has(#layer:not([hidden])) .kit-toasts,body:has(#layer:not([hidden])) #guide
 #pins .beacon.searching i{background:var(--cream);font-style:normal}
 #pins .beacon.searching i:before{content:'?';font-size:17px}
 #pins .beacon.searching i svg{display:none}
+
+/* Подсказка остаётся за пределами текста, даже если он занимает всю панель. */
+#panel :is(.copy,#title,#choices,.byline){overflow-wrap:anywhere}
+#readFurther{position:absolute;z-index:1;bottom:calc(100% + 6px);right:14px;border-radius:30px;padding:9px 15px;min-height:38px;color:var(--plum);font-size:13px;background:var(--apricot);box-shadow:var(--lift)}
+#layer #readFurther{top:calc(10px + env(safe-area-inset-top));bottom:auto;left:150px;right:auto}
+@media(max-width:760px) and (min-height:521px){
+ #panel{max-height:min(85dvh,calc(100dvh - 74px - env(safe-area-inset-top)))}
+}
+@media(max-width:900px) and (min-height:521px){
+ #layer #readFurther{left:12px;top:68px}
+}
+@media(max-width:760px) and (min-height:521px){
+ #layer #readFurther{left:auto;right:14px;top:max(12px,env(safe-area-inset-top));min-height:44px}
+}
+@media(max-height:520px){
+ #layer #readFurther{left:10px;top:66px}
+ #layer #dialogBoss{left:10px;font-size:13px}
+ #layer #panel,#layer #panel.workstation{width:min(480px,65vw,calc(100vw - 135px))}
+}
+
+#panel .byline canvas[data-person]{width:clamp(48px,8vh,72px);height:auto;aspect-ratio:1}
+#panel.profile .byline canvas[data-person]{width:clamp(66px,14vh,124px)}
+#choices .contact{display:flex;align-items:center;text-align:left;gap:12px}
+#choices .contact canvas{width:40px;height:40px;border-radius:50%;flex:none}

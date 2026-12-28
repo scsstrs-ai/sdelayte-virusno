@@ -507,6 +507,7 @@
       tx = Math.max(b.x0+hw,Math.min(b.x1-hw,W.pan.x));
       ty = hh*2 > b.y1-b.y0 ? (b.y1+b.y0)/2 : Math.max(b.y0+hh,Math.min(b.y1-hh,W.pan.y));
     }
+    if(W.o.cameraCue){W.o.cameraCue(dt);W.camInit=true;return;}
     if (W.camInit) { var q = W.o.reduced ? 1 : 1-Math.exp(-dt*(W.pan ? 22 : 6)); W.cam.x += (tx - W.cam.x) * q; W.cam.y += (ty - W.cam.y) * q; }
     else { W.cam.x = tx; W.cam.y = ty; W.camInit = true; }
   };
@@ -517,7 +518,7 @@
     c.setTransform(z * d, 0, 0, z * d, (W.vw / 2 - W.cam.x * z) * d, (W.vh / 2 - W.cam.y * z) * d);
     if (W.ground) c.drawImage(W.ground, W.gx, W.gy, W.gw, W.gh);
     W.spots.forEach(function (s) {
-      if (s.off || s.hideRing) return;
+      if (s.off || s.hideRing || W.o.cameraCue) return;
       var q = (W.t * 0.8 + (s.seed || 0)) % 1, hot = s === W.near || s === W.hoverSpot;
       W.ell(s.x, s.y, 0, 0.35 + q * 0.35, null, 'rgba(255,255,255,' + (hot ? 0.9 : 0.55) * (1 - q) + ')', 2);
       W.ell(s.x, s.y, 0, 0.28, hot ? 'rgba(123,21,21,.35)' : 'rgba(255,255,255,.22)');
@@ -585,6 +586,7 @@
         }
       }
       c.restore();
+      if(W.o.cameraCue)return;
       var spot = W.iso(p.x,p.y,0), player = W.toScreen(spot[0],spot[1]);
       c.beginPath(); c.ellipse(player[0],player[1],16*z,8*z,0,0,Math.PI*2);
       c.strokeStyle='#fff2cd'; c.lineWidth=2; c.stroke();
@@ -810,7 +812,7 @@
     var W = this, last = performance.now();
     function f(now) {
       // За разговором карта остаётся живой, но рисовать её в 60 кадров не нужно.
-      if (W.o.winter && W.o.blocked() && now-last < (W.o.reduced ? 240 : W.speaker ? 28 : 65)) {
+      if (W.o.winter && W.o.blocked() && !W.o.cameraCue && now-last < (W.o.reduced ? 240 : W.speaker ? 28 : 65)) {
         requestAnimationFrame(f);return;
       }
       var dt = Math.min(.12, Math.max(0,(now - last) / 1000)); last = now;

@@ -67,6 +67,17 @@ def navigate(page, role):
 # Specify expected pairings independently from the scene data.
 STEP = """variant=>{
   const $=x=>document.querySelector(x);
+  if($('#prologue')){
+    if(variant)$('#skip').click();
+    else {
+      const count=document.querySelectorAll('#dots i').length;
+      for(let i=0;i<count;i++){
+        if(i===1&&!$('#frameCopy').textContent.includes('Хотя насчёт последнего я до сих пор не помню, когда успела согласиться.'))throw Error('Missing Sasha introduction');
+        $('#nextFrame').click();
+      }
+      if($('#prologue'))throw Error('Prologue did not finish');
+    }
+  }
   if($('#layer').hidden){
     const all=[...document.querySelectorAll('#pins button')];
     const pin=all[all.length>1 && variant ? 1 : 0];
@@ -76,10 +87,67 @@ STEP = """variant=>{
     if($('#layer').hidden)throw Error('Unreachable target '+pin?.dataset.target);
   }
   const title=$('#title').textContent;
-  if($('#snap'))$('#snap').click();
+  const key=$('#panel').dataset.scene;
+  if(key==='reply' && $('#panel').dataset.view==='list'){
+    $('[data-tab="1"]').click();
+    if($('#panel').innerText.includes('12:00'))throw Error('Meeting before Sasha replies');
+    $('[data-tab="0"]').click();
+    if(document.querySelectorAll('[data-mail]').length!==4)throw Error('Missing morning mail');
+    $('[data-id="menu"]').click();
+    if(!$('.envelope').textContent.includes('Дед Мороз'))throw Error('Missing guest list');
+    $('#choices .quiet').click();
+    $('[data-id="finance"]').click();
+    $('#choices .action').click();
+    if(!$('.envelope').textContent.includes('Космос'))throw Error('Missing receipt');
+    $('#choices .quiet').click();
+    $('[data-id="prize"]').click();
+    $('#choices .action').click();
+    if(!$('#panel').textContent.includes('мышка'))throw Error('Missing IT response');
+    $('#choices .quiet').click();
+    $('[data-mail="0"]').click();
+    for(const file of ['fas','sheet']){
+      $('[data-file="'+file+'"]').click();
+      $('#choices button').click();
+    }
+    $('#choices button').click();
+  }
+  if(key==='reply' && $('#panel').dataset.view==='draft'){
+    if(!$('.envelope')?.innerText.includes('Ник,'))throw Error('Missing reply preview');
+    if(Kit.get('dec:1:client').f.reply)throw Error('Draft sent without confirmation');
+    $('#choices button').click();
+    return null;
+  }
+  if($('#choices button')?.innerText.startsWith('Дальше')){
+    $('#choices button').click();
+    return null;
+  }
+  if(key==='law'){
+    const qs=document.querySelectorAll('.faq summary');
+    qs[3].click();qs[2].click();
+    return null;
+  }
+  if($('.checklist')){
+    const expected={
+      contracts:[0],payments:[0,2],msend:[0,2],mproof:[1],fixsend:[0,2],fixproof:[1],
+      recipients:[1],print:[1],archive:[2,3],test:[variant===1?1:2],
+      compare:[variant===1||variant===2?0:1],metric:[variant]
+    }[key];
+    if(!expected)throw Error('No answer for '+key);
+    if(key==='payments'){
+      $('[data-check="4"]').click();$('#choices button').click();
+      if(!$('.checklist [role=status]').textContent)throw Error('Accepted karaoke expense');
+      $('[data-check="4"]').click();
+    }
+    for(const i of expected)$('[data-check="'+i+'"]').click();
+    $('#choices button').click();
+    if($('.checklist [role=status]')?.textContent)throw Error('Wrong answer '+key);
+    return null;
+  }
+  if($('#snap')){ $('#snap').click(); if(!$('#snap').hidden)$('#snap').click() }
   if($('#work')){
     const text=$('#work').innerText;
     let answers=[0,1];
+    if(key==='mila')answers=[2,1,0];
     if(text.includes('Деньги'))answers=[1,0];
     if(text.includes('Повтор акции')&&text.includes('Исходник'))answers=[2,0];
     if(text.includes('Коза'))answers=[2,1];
@@ -93,6 +161,19 @@ STEP = """variant=>{
   }
   const opts=[...document.querySelectorAll('#choices button')];
   if(opts.some(b=>b.innerText.includes('Играть за')))return title;
+  if(key){
+    const actions={
+      reply:[1,0,2,2],apology:[0,0,0,1],replacement:[0,1,0,1],
+      lera:[0,1,0,2],kostya:[1,0,2,0],gift:[0,2,1,0],mark:[2,0,1,0],
+      report:[0,0,0,1],route:[0,1,2,3],result:[0,1,0,1],
+      promise:[0,1,0,1],pitch:[0,0,0,1]
+    };
+    const index=key==='plan'&&variant>=2?opts.length-1:actions[key]?.[variant]??0;
+    if(!opts[index]||opts[index].disabled)throw Error('No action '+key+' '+index);
+    opts[index].click();
+    if($('#work')&&$('[role=status]').textContent)throw Error('Puzzle '+key);
+    return null;
+  }
   const second=opts[1]?.classList.contains('action')&&!opts[1]?.disabled;
   if(title==='Что защищаем?'&&variant>=2)opts[2].click();
   else if(title==='Как там наш январь?'&&variant===3)opts[2].click();
@@ -111,12 +192,28 @@ def story(page, role, variant):
         with page.expect_navigation():
             page.get_by_text('Сбросить эту историю').click()
         page.wait_for_function('!!window.world')
-    for turn in range(60):
+    for turn in range(160):
+        if page.locator('#panel[data-scene="law"] .faq').count():
+            page.locator('.faq summary').nth(3).evaluate('b=>b.click()')
+            page.locator('.faq summary').nth(2).evaluate('b=>b.click()')
+            page.wait_for_function("!document.querySelector('#choices button').disabled")
+            page.locator('#choices button').evaluate('b=>b.click()')
+            continue
         ending = page.evaluate(STEP, variant)
         if ending:
             expected = ['Маркетинговый гений', 'Карьерный успех', 'Любимчик команды', 'Декабрь победил']
             assert ending == expected[variant], (role, variant, ending)
             assert page.evaluate("s=>Kit.get('dec:1:'+s).history.length", role) == 5
+            if role == 'client':
+                f = page.evaluate("Kit.get('dec:1:client').f")
+                assert page.evaluate("Object.keys(KV.sashaScript.mail).length") == 28
+                assert f['toBoss'] and f['shelf'] and f['contracts']
+                assert f['route'] == ['film','cafe','vk','club'][variant]
+                assert f['reply'] == ['meet','wait','cancel','cancel'][variant]
+                assert f.get('mproof') or f.get('fixproof')
+                assert ('replacement' in f) == (variant==1)
+                assert ('apology' in f) == (variant>=2)
+                assert page.evaluate("KV.sasha.ledger(Kit.get('dec:1:client').f).remaining>=0")
             print(role, ending, flush=True)
             return
         if turn == 4:

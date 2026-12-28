@@ -143,6 +143,22 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;background:lin
 @media(max-width:380px){.kit-actions .kit-btn{font-size:11px;padding:8px}.kit-logo img{height:19px}.kit-stats{gap:5px 8px}.travel button{font-size:10px}#arcades{padding:11px 7px;font-size:10px}.kit-stat b,.arcade .kit-stat b{font-size:12px}.kit-stats .kit-btn{padding:8px 10px;font-size:11px}.arcade .kit-stat+.kit-stat{padding-left:6px}}
 @media(max-height:560px){.kit-wrap.fill{gap:6px;padding-block:6px}.kit-hint,.kit-room span{display:none}.kit-stage{min-height:250px}.arcade .kit-stage{min-height:370px}.kit-stats{min-height:30px}.poster:before{display:none}.poster .kit-card{width:90%;margin-inline:auto}.poster h2{font-size:36px}.poster p{font-size:14px}.kit-card{max-height:100%}.kv-dlg{justify-content:center}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
+/* Длинные отзывы в «Комментариях» читаются целиком. */
+#km .ptxt,#km .cap{display:block;overflow:visible;-webkit-line-clamp:unset;overflow-wrap:anywhere}
+#km .bar{flex-wrap:wrap}
+#km .cap{flex:1 0 min(100%,180px)}
+@media(max-width:440px),(max-height:560px){
+ #km .bar{justify-content:center;row-gap:5px}
+ #km .cap{flex-basis:100%;text-align:center}
+ .arcade .kit-stage:has(#km){min-height:390px}
+ .arcade:has(#km) .kit-stats{flex-shrink:0}
+}
+@media(max-height:560px){
+ .arcade .kit-wrap.fill,.kit-wrap.fill.arcade{height:auto;min-height:100dvh}
+ .arcade .kit-stats{flex-shrink:0}
+ .arcade .kit-stage:has(#pv){min-height:475px}
+ .arcade .kit-stage:has(#km){min-height:408px}
+}
 
 .to-map{font:500 12px var(--font);color:var(--fg);border:1px solid var(--rim);background:none;border-radius:24px;padding:8px 12px;cursor:pointer;white-space:nowrap}
 .to-map:hover{background:var(--veil)}
