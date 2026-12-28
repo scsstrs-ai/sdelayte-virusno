@@ -418,6 +418,34 @@
     film.classList.add('play-in');
     tilt=-7;
   }
+  // Возврат с карты в том же браузере не должен сбрасывать выбор роли.
+  function showSaves(){
+    const last=Kit.get('dec:1:last',null);
+    const play=$('.cover .primary');
+    play.firstChild.textContent='Начать игру ';
+    play.dataset.go='5';
+    play.removeAttribute('title');
+    play.querySelector('.resume-details')?.remove();
+    for(const [side,cls,hero] of [['client','factory','Саша'],['agency','agency','Женя']]){
+      const save=Kit.get('dec:1:'+side,null);
+      if(!save?.summary)continue;
+      const pin=$('.pin.'+cls);
+      pin.querySelector('small').textContent=hero+' · '+save.summary;
+      pin.title=save.task;
+      if(side===last&&!save.end){
+        play.firstChild.textContent='Продолжить · '+hero+' ';
+        const detail=document.createElement('small');
+        detail.className='resume-details';
+        detail.textContent=save.summary+' — '+save.task;
+        play.append(detail);
+        play.href='ofis/?side='+side;
+        play.removeAttribute('data-go');
+        play.title=save.task;
+      }
+    }
+  }
+  showSaves();
+  window.addEventListener('pageshow',showSaves);
   measure();
   paint(progress);
   document.fonts.ready.then(measure);

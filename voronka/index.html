@@ -1,21 +1,18 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Воронка · Сделайте вирусно</title>
 <meta name="description" content="Бросайте показы в воронку продаж: два одинаковых шага сливаются в следующий, и так до клиента на годы.">
-<meta name="theme-color" content="#7B1515">
+<meta name="theme-color" content="#861624">
 <link rel="icon" href="../kit/icon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800&display=swap">
 <link rel="stylesheet" href="../kit/kit.css">
 <style>
 .vr{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
 .vr-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:32px;max-width:100%}
 .vr-next{display:flex;align-items:center;gap:7px;background:var(--cell);color:var(--panel-ink);border-radius:99px;padding:4px 13px 4px 5px;font-size:13.5px;font-weight:800;white-space:nowrap;min-width:0}
-.vr-next i{width:22px;height:22px;border-radius:50%;background:var(--c,#8A94A6);flex:none;transition:background .2s}
+.vr-next i{width:22px;height:22px;border-radius:50%;background:var(--c,#80585a);flex:none;transition:background .2s}
 .vr-next span{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .vr-chain{display:flex;align-items:center;gap:3px;flex:none}
 .vr-chain i{display:block;border-radius:50%;opacity:.22;transition:opacity .3s,transform .3s}
@@ -24,8 +21,9 @@
 #cv{flex:none;cursor:crosshair}
 @media (max-width:560px){.vr-next{font-size:12.5px;padding-right:10px}.vr-next span{font-size:9.5px}}
 </style>
+<link rel="stylesheet" href="../kit/december.css">
 </head>
-<body>
+<body class="arcade">
 <div class="kit-wrap fill">
   <header class="kit-top" id="kitTop"></header>
   <div class="kit-stats" id="kitStats"></div>
@@ -38,7 +36,7 @@
       <canvas id="cv" aria-label="Воронка продаж"></canvas>
     </div>
   </main>
-  <p class="kit-hint">Ведите мышью или пальцем и отпустите, чтобы бросить. Стрелки двигают, <kbd>Пробел</kbd> бросает. <kbd>Esc</kbd> прячет игру.</p>
+  <p class="kit-hint">Прицельтесь мышью или пальцем и отпустите шар. На клавиатуре цельтесь стрелками, бросайте клавишей <kbd>Пробел</kbd>. <kbd>Esc</kbd> прячет игру.</p>
 </div>
 <script src="../kit/kit.js"></script>
 <script>
@@ -49,16 +47,16 @@
 
   // шаги воронки: имя, цвет, варианты подписи (от полной к короткой)
   var ST = [
-    { n: 'Показ', c: '#8A94A6', o: [['Показ']], icon: 'eye' },
-    { n: 'Клик', c: '#14A3A8', o: [['Клик']] },
-    { n: 'Заявка', c: '#2E7FE0', o: [['Заявка'], ['заяв']] },
-    { n: 'Лид', c: '#4A4FD6', o: [['Лид']] },
-    { n: 'Квал. лид', c: '#8248D8', o: [['Квал. лид'], ['Квал.', 'лид'], ['квал']] },
-    { n: 'Встреча', c: '#B83CC2', o: [['Встреча'], ['встр']] },
-    { n: 'КП', c: '#DE2F78', o: [['КП']] },
-    { n: 'Сделка', c: '#F06A1A', o: [['Сделка']] },
-    { n: 'Повторная продажа', c: '#1E9E62', o: [['Повторная', 'продажа'], ['Повтор']] },
-    { n: 'Клиент на годы', c: '#7B1515', o: [['Клиент', 'на годы'], ['Клиент']] }
+    { n: 'Показ', c: '#80585a', o: [['Показ']], icon: 'eye' },
+    { n: 'Клик', c: '#1a837f', o: [['Клик']] },
+    { n: 'Заявка', c: '#3d6492', o: [['Заявка'], ['заяв']] },
+    { n: 'Лид', c: '#573d88', o: [['Лид']] },
+    { n: 'Квал. лид', c: '#913960', o: [['Квал. лид'], ['Квал.', 'лид'], ['квал']] },
+    { n: 'Встреча', c: '#ad493d', o: [['Встреча'], ['встр']] },
+    { n: 'КП', c: '#cf3054', o: [['КП']] },
+    { n: 'Сделка', c: '#b2610c', o: [['Сделка']] },
+    { n: 'Повторная продажа', c: '#266652', o: [['Повторная', 'продажа'], ['Повтор']] },
+    { n: 'Клиент на годы', c: '#861624', o: [['Клиент', 'на годы'], ['Клиент']] }
   ];
   var R = [15, 19.5, 25, 31, 38, 45, 52, 60, 68, 77];
   var LAST = ST.length - 1, BONUS = 500;
@@ -66,11 +64,11 @@
 
   var SAY = {
     4: ['Лид квалифицирован. У него даже есть бюджет', 'Квал. лид: берёт трубку и не просит прислать всё на почту'],
-    5: ['Встреча назначена. Клиент обещал включить камеру', 'Встреча! Продажник уже погладил рубашку'],
+    5: ['Встреча назначена. Клиент обещал включить камеру', 'Встреча! Олег успел погладить рубашку. Спереди'],
     6: ['КП отправлено, клиент читает', 'КП ушло. Сорок слайдов, цена на последнем'],
-    7: ['Сделка! Руслан даже улыбнулся', 'Сделка закрыта. Отдел продаж уже забрал всю славу себе'],
-    8: ['Повторная продажа. Клиент вернулся сам, никто не верит', 'Клиент купил ещё раз. Маркетинг тихо празднует в углу'],
-    9: ['Клиент на годы! Инна повесила отзыв в переговорке', 'Клиент на годы. Хорошая работа до курантов']
+    7: ['Сделка! Руслан даже улыбнулся', 'Сделка закрыта. Олег звонит маме'],
+    8: ['Клиент вернулся. За таким же, только для сестры', 'Второй заказ. Маркетинг тихо открывает мандарины'],
+    9: ['Клиент на годы! Инна повесила отзыв в переговорке', 'Клиент на годы. В кофейне уже знают, что ему как обычно']
   };
   var PAIR = ['Два клиента на годы ушли в VIP-поддержку. Вам премия +500', 'Два клиента на годы! Команда дарит вам кедровый раф и +500 очков'];
   var LOSE = [
@@ -459,7 +457,7 @@
     aim = null; keys.L = keys.R = false;
     if (!S || S.over || K.cardOpen()) return;
     paused = true;
-    K.card({ stamp: 'Пауза', title: 'Воронка ждёт', text: 'Лиды подождут. Они привыкли, что им перезванивают через неделю.',
+    K.card({ stamp: 'Пауза', title: 'Воронка ждёт', text: 'Олег придержит воронку, пока вы пьёте кофе.',
       btns: [['Продолжить', function () { paused = false; }]] });
   };
   K.onTheme(readTok); readTok();
@@ -468,7 +466,7 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { labScale = 0; });
   requestAnimationFrame(frame);
   if (!K.get('seen:' + KEY, false)) {
-    K.card({ stamp: 'Отдел продаж', title: 'Воронка', text: 'Маркетинг льёт трафик, продажи ждут клиентов. Бросайте шаги воронки сверху. Два одинаковых при касании сливаются в следующий: из двух показов выходит клик, из двух кликов заявка, и так до клиента на годы. Если шар дольше двух секунд торчит над красной линией, воронка переполнена.',
+    K.card({ stamp: 'Отдел продаж', title: 'Воронка', text: 'Олег заказал раф и обещал вернуться с клиентом. Помогите ему. Бросайте шары так, чтобы одинаковые соприкасались. Два показа дадут клик, два клика — заявку. Дальше дело за вами. Если шар пробудет над красной линией дольше двух секунд, партия закончится.',
       btns: [['Открыть воронку', function () { K.set('seen:' + KEY, true); }]] });
   }
 

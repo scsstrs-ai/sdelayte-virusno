@@ -1,48 +1,49 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Квартал у Миасса · Сделайте вирусно: до курантов</title>
-<meta name="description" content="Новогодний спецпроект агентства «Сёстры»: бьюти-завод «Роса», зимний двор Челябинска и рекламное агентство на одной карте.">
-<meta name="theme-color" content="#801E16">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#580b16">
+<title>Сделайте вирусно! До курантов</title>
 <link rel="icon" href="../kit/icon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800&display=swap">
 <link rel="stylesheet" href="../kit/kit.css">
-<link rel="stylesheet" href="../kvest/kvest.css">
+<link rel="stylesheet" href="quarter.css">
 </head>
 <body>
-<div class="kit-wrap fill">
-  <header class="kit-top" id="kitTop"></header>
-  <div class="kit-stats" id="kitStats"></div>
-  <main class="kit-stage iso" id="stage">
-    <canvas id="cv" aria-label="Карта квартала: слева завод Роса, в центре зимний двор, справа рекламное агентство"></canvas>
-    <div class="kv-legend"><span>← Завод «Роса»</span><span>❄ Зимний двор</span><span>Рекламное агентство →</span></div>
-    <button type="button" class="act" id="act" hidden></button>
-  </main>
-  <p class="kit-hint">Слева бьюти-завод «Роса», в&nbsp;центре зимний двор с&nbsp;ёлкой, проходной Альберта Михайловича и&nbsp;Доской достижений, справа рекламное агентство. Нажмите на&nbsp;человека или&nbsp;предмет&nbsp;— герой дойдёт сам. Стрелки двигают, <kbd>E</kbd>&nbsp;говорит, цифры&nbsp;1–4 выбирают ответ, <kbd>Esc</kbd>&nbsp;прячет игру.</p>
-</div>
-<script src="../kit/kit.js"></script>
-<script src="../kit/iso.js"></script>
+<main id="world">
+  <header>
+    <a class="brand" href="../" aria-label="На главную"><img src="../kit/assets/img/logo-oval-ivory.svg" alt="Сёстры"></a>
+    <button id="identity" aria-label="Героиня и прогресс"><canvas width="84" height="84"></canvas><span></span></button>
+    <nav id="places" aria-label="Куда пойти">
+      <button data-area="client">Завод</button><button data-area="dvor">Двор</button><button data-area="agency">Агентство</button>
+    </nav>
+    <button id="guide" aria-label="Как играть" title="Как играть">?</button>
+    <button id="hideGame">Шеф рядом <kbd>Esc</kbd></button>
+  </header>
+  <section id="stage" aria-label="Квартал">
+    <canvas id="cv" tabindex="0" aria-label="Выберите место или идите стрелками. Enter — взаимодействовать"></canvas>
+    <div id="pins"></div>
+    <div id="tools">
+      <button id="zoomIn" aria-label="Приблизить">+</button><button id="zoomOut" aria-label="Отдалить">−</button>
+      <button id="follow" aria-label="Вернуться к героине" title="К героине"></button>
+    </div>
+    <button id="use" hidden></button>
+  </section>
+  <footer>
+    <button id="objective" title="Задачи и подсказки"><span id="seal"></span><span id="mission" aria-live="polite"></span><span class="chev">›</span></button>
+    <div class="tools"><button id="phone">Телефон</button><button id="bag">Сумка</button></div>
+  </footer>
+</main>
+<aside id="layer" hidden><button id="dialogBoss" onclick="Kit.boss(true)">Шеф рядом</button><section role="dialog" aria-modal="true" aria-labelledby="title" id="panel" tabindex="-1"></section></aside>
+<div id="arcade" hidden></div>
+<script src="../kit/kit.js?v=story1"></script>
+<script src="../kit/iso.js?v=story1"></script>
 <script src="../kvest/furniture.js"></script>
-<script src="../kvest/office-dvor.js"></script>
-<script src="../kvest/office-client.js"></script>
-<script src="../kvest/office-agency.js"></script>
-<script src="../kvest/engine.js"></script>
-<script src="../kvest/sides.js"></script>
-<script src="../kvest/q/k1.js"></script>
-<script src="../kvest/q/k2.js"></script>
-<script src="../kvest/q/k3.js"></script>
-<script src="../kvest/q/k4.js"></script>
-<script src="../kvest/q/k5.js"></script>
-<script src="../kvest/q/a1.js"></script>
-<script src="../kvest/q/a2.js"></script>
-<script src="../kvest/q/a3.js"></script>
-<script src="../kvest/q/a4.js"></script>
-<script src="../kvest/q/a5.js"></script>
+<script src="../kvest/office-client.js"></script><script src="../kvest/office-dvor.js"></script><script src="../kvest/office-agency.js"></script>
+<script src="../kvest/winter.js"></script>
+<script src="../kvest/quarter.js"></script>
 <script src="../kvest/q/dvor.js"></script>
-<script>KV.boot();</script>
+<script src="../kvest/chapters.js"></script>
+<script src="adventure.js"></script>
 </body>
 </html>

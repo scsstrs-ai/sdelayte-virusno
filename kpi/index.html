@@ -1,15 +1,12 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Три KPI в ряд · Сделайте вирусно</title>
 <meta name="description" content="Три в ряд из маркетинговых показателей: закройте декабрьский отчёт до боя курантов.">
-<meta name="theme-color" content="#7B1515">
+<meta name="theme-color" content="#861624">
 <link rel="icon" href="../kit/icon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800&display=swap">
 <link rel="stylesheet" href="../kit/kit.css">
 <style>
 .kp{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;gap:10px}
@@ -23,8 +20,9 @@
 .cap{font-size:13px;color:var(--muted);text-align:center;min-height:1.3em;margin:0}
 #cv{flex:none}
 </style>
+<link rel="stylesheet" href="../kit/december.css">
 </head>
-<body>
+<body class="arcade">
 <div class="kit-wrap fill">
   <header class="kit-top" id="kitTop"></header>
   <div class="kit-stats" id="kitStats"></div>
@@ -35,7 +33,7 @@
       <p class="cap" id="cap">Поменяйте местами два соседних показателя, чтобы собрать три в ряд.</p>
     </div>
   </main>
-  <p class="kit-hint">Проведите по показателю в сторону соседа или нажмите на два соседних. Четыре в ряд дают премию: она сносит свою строку и столбец. <kbd>Esc</kbd> прячет игру.</p>
+  <p class="kit-hint">Смахните фишку в сторону соседней или нажмите на обе по очереди. Четыре в ряд дают премию, которая очищает строку и столбец. <kbd>Esc</kbd> прячет игру.</p>
 </div>
 <script src="../kit/kit.js"></script>
 <script>
@@ -44,22 +42,22 @@
   var K = window.Kit;
   var KEY = 'kpi', N = 7;
   var KP = [
-    { n: 'CTR',  c: '#2F5BD3' },
-    { n: 'ER',   c: '#D6336C' },
-    { n: 'CPL',  c: '#1E9E62' },
-    { n: 'ROMI', c: '#D99A00' },
-    { n: 'NPS',  c: '#16A3B8' },
-    { n: 'ЛИДЫ', c: '#7B1515' }
+    { n: 'CTR',  c: '#405585' },
+    { n: 'ER',   c: '#bc425e' },
+    { n: 'CPL',  c: '#266652' },
+    { n: 'ROMI', c: '#ac641c' },
+    { n: 'NPS',  c: '#238488' },
+    { n: 'ЛИДЫ', c: '#861624' }
   ];
   var WIN = [
     'Ира: «Отлично. Цифры честные, без накруток».',
-    'Инна: «Хорошо! В январе спокойно выходим без штрафов».',
+    'Инна: «Сошлось! Распечатаю и повешу на холодильник».',
     'Отчёт закрыт до курантов. Можно наконец выключить ноутбук.'
   ];
   var LOSE = [
-    'Инна: «Планы были смелые, попробуем ещё раз до праздников».',
+    'Инна: «Попробуем ещё раз? Я пока нарежу пирог».',
     'Руслан: «Без паники, в январе пересчитаем KPI».',
-    'Ира: «Нужен ещё один заход — без суеты и с холодным расчётом».'
+    'Ира: «Зато посмотри, какой красивый каскад получился».'
   ];
   var CASCADE = ['Само выросло, никто не понял почему', 'Органика пошла', 'Алгоритмы вас заметили', 'Сарафанное радио работает'];
   function spec(L) {
@@ -238,7 +236,8 @@
   function lose() {
     S.over = true;
     K.del(KEY + ':state');
-    K.card({ stamp: 'Квартал провален', title: 'KPI не выполнены', text: K.rand(LOSE),
+    K.played(KEY,0);
+    K.card({ stamp: 'Почти получилось', title: 'KPI не выполнены', text: K.rand(LOSE),
       nums: S.goals.map(function (g) { return [KP[g.k].n, g.have + ' из ' + g.need]; }),
       btns: [['Переиграть квартал', function () { start(S.level); }], ['С первого квартала', function () { start(1); }]] });
   }
@@ -364,7 +363,7 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { dirty = true; });
   requestAnimationFrame(loop);
   if (!K.get('seen:' + KEY, false)) {
-    K.card({ stamp: 'Спортплощадка', title: 'Три KPI в ряд', text: 'Нужно закрыть декабрьские показатели до боя курантов. Меняйте местами соседние плитки и собирайте по три одинаковых в ряд. В третьем квартале Инна уходит на летучку, и KPI могут поменяться.',
+    K.card({ stamp: 'Спортплощадка', title: 'Три KPI в ряд', text: 'У Димы на льду целый годовой план. Помогите собрать нужные показатели за отведённые ходы. Меняйте соседние фишки местами, чтобы получить ряд из трёх одинаковых. В третьем квартале следите за планом. Инна может изменить его прямо во время игры.',
       btns: [['Начать квартал', function () { K.set('seen:' + KEY, true); }]] });
   }
   window.__g = { get S() { return S; }, get grid() { return grid; }, start: start, swap: trySwap, validSwaps: validSwaps, findRuns: findRuns, setFast: function (v) { fast = v; }, get phase() { return phase; } };

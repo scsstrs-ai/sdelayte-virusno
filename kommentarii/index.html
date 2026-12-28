@@ -1,19 +1,16 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Комментарии · Сделайте вирусно</title>
-<meta name="description" content="Сапёр про модерацию: разворачивайте комментарии под постом бренда и прячьте хейтеров, пока скриншот не ушёл генеральному.">
-<meta name="theme-color" content="#7B1515">
+<meta name="description" content="Зимний сапёр. Откройте отзывы покупателей и спрячьте спам под постом «Росы».">
+<meta name="theme-color" content="#861624">
 <link rel="icon" href="../kit/icon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800&display=swap">
 <link rel="stylesheet" href="../kit/kit.css">
 <style>
-:root{--km-closed:#EBDDD9;--km-edge:#D3BEB9;--km-hov:#F3E8E5;--km-skel:rgba(28,19,19,.16);--km-open:#FFFBFA;--km-oline:#EEE0DC;--km-flag:#F5E2DD;--km-flag-ink:#7B1515;
-  --n1:#2F5BD3;--n2:#1E9E62;--n3:#7B1515;--n4:#8E44D8;--n5:#C2410C;--n6:#0E8FA3;--n7:#261717;--n8:#6E5A56}
+:root{--km-closed:#EBDDD9;--km-edge:#D3BEB9;--km-hov:#F3E8E5;--km-skel:rgba(28,19,19,.16);--km-open:#FFFBFA;--km-oline:#EEE0DC;--km-flag:#F5E2DD;--km-flag-ink:#861624;
+  --n1:#405585;--n2:#266652;--n3:#861624;--n4:#764470;--n5:#C2410C;--n6:#0E8FA3;--n7:#261717;--n8:#6E5A56}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--km-closed:#47332F;--km-edge:#2A1C1A;--km-hov:#553E3A;--km-skel:rgba(246,235,233,.2);--km-open:#2C2120;--km-oline:#3D2C2A;--km-flag:#5C2622;--km-flag-ink:#FF8A7E;
   --n1:#88A8FF;--n2:#5BD69A;--n3:#FF7A70;--n4:#C99BFF;--n5:#FFA25E;--n6:#5CD6E8;--n7:#F6EBE9;--n8:#BFA7A3}}
 :root[data-theme="dark"]{--km-closed:#47332F;--km-edge:#2A1C1A;--km-hov:#553E3A;--km-skel:rgba(246,235,233,.2);--km-open:#2C2120;--km-oline:#3D2C2A;--km-flag:#5C2622;--km-flag-ink:#FF8A7E;
@@ -88,8 +85,9 @@
 }
 @media (prefers-reduced-motion: reduce){.k.wv,.k.mv,.k.boom,.k.hold{animation:none}.field{transition:none}}
 </style>
+<link rel="stylesheet" href="../kit/december.css">
 </head>
-<body>
+<body class="arcade">
 <div class="kit-wrap fill">
   <header class="kit-top" id="kitTop"></header>
   <div class="kit-stats" id="kitStats"></div>
@@ -120,41 +118,41 @@
   var KEY = 'kommentarii';
   var LV = [
     { id: 'pyatnica', name: 'Зимний дроп', C: 8, R: 8, N: 10, when: '28 декабря, 17:55',
-      text: 'Выпустили зимнюю сыворотку «Уральская слюда». Расскажите, как спасаете кожу от мороза.' },
+      text: 'Выпустили зимний бальзам «Уральская слюда». Расскажите, как спасаете кожу от мороза.' },
     { id: 'rozygrysh', name: 'Подарочные наборы', C: 9, R: 12, N: 18, when: '29 декабря, 12:00',
-      text: 'Собираем новогодние коробки на фабрике. Привезём по Челябинску до 31 декабря.' },
+      text: 'Разыгрываем три подарочных набора. Расскажите, кому хотите подарить второй бальзам.' },
     { id: 'ceny', name: 'Уход в −20 °C', C: 10, R: 14, N: 28, when: '30 декабря, 21:58',
-      text: 'Коллеги спорят в комментариях: наносить крем перед выходом или за полчаса? Разберёмся вместе.' }
+      text: 'У кого ещё в каждом кармане по бальзаму? Делитесь своими зимними привычками!' }
   ];
   var AUTH = ['Ксюша из Центра', 'Ирина К.', 'Валентина П.', 'Дима С.', 'Оля у парка', 'Бухгалтерия', 'Витя-дизайнер', 'Анатолий', 'Мама Дани', 'Настя ЧТЗ'];
   var TXT = {
     all: ['Где забрать в Челябинске?', 'А на Северок доставите?', 'Беру уже третью банку', 'Классный аромат!', 'Крем реально спасает', 'До Екатеринбурга дойдёт?', 'Подруге на Новый год взяла', 'Лайк не глядя', 'Это реклама?', 'Отметила сестру', '+', 'Ждём рилс с производства', 'Очень красивый флакон', 'Подскажите состав', 'Мама, я в комментариях!', 'На −25 подойдёт?'],
     pyatnica: ['С наступающим!', 'Хочу попробовать «Слюду»', 'Стекло красивое'],
     rozygrysh: ['Участвую!', 'Муж, это намёк', 'Когда итоги?', 'Успею до 31-го?'],
-    ceny: ['За полчаса всегда наношу', 'Полезно, спасибо!', 'Сохранила себе']
+    ceny: ['Один дома, второй в рюкзаке', 'Полезно, спасибо!', 'Сохранила себе']
   };
-  var TROLL = ['Правдоруб', 'Гость 4815', 'Знаток', 'Эксперт'];
+  var TROLL = ['Гаражи 24', 'Бот 4815', 'Снежный опт', 'Миллион лайков'];
   var HATE = {
-    all: ['Отписка.', 'Админ, ты бот?', 'В аптеке дешевле', 'Обычный крем, ничего нового', 'Опять реклама', 'Дорого!!!'],
-    pyatnica: ['Очередная банка к празднику'],
-    rozygrysh: ['Всё куплено, все знают', 'Выиграет племянница директора'],
-    ceny: ['У меня всё равно замёрзло', 'Учитесь у дерматологов!']
+    all: ['Продаю гараж! Смотрите профиль!', 'Два гаража по цене одного!!!', 'Лайки оптом, пишите мне!', 'Заработок на сугробах! Жми!', 'Раскручу канал за минуту!', 'Сдаю гараж! Всем в личку!'],
+    pyatnica: ['Снег оптом! Прайс в профиле!'],
+    rozygrysh: ['Продам победу в розыгрыше!', 'Накрутка голосов за час!'],
+    ceny: ['Мороз оптом! Ссылка в профиле!', 'Скидка на гараж! Срочно!']
   };
   var WIN = {
     all: ['Пост набрал тёплые отклики. Руслан даже выдохнул.', 'Инна спросила, кто писал такие вежливые ответы. Всё чисто.'],
     pyatnica: ['Три лайка от коллег и один от мамы Дани. Можно идти к ёлке.'],
-    rozygrysh: ['Набор уехал к настоящему человеку. Даже не к боту.'],
+    rozygrysh: ['Набор поедет к маме. У неё сегодня день рождения.'],
     ceny: ['В комментариях тишина и два «спасибо за совет». Спокойно.']
   };
   var LOSE = {
-    all: ['Скриншот уже у Инны.', 'Хейтер собрал больше лайков, чем сам пост. Руслан зовёт «на минутку».'],
-    pyatnica: ['Хейтер ушёл в топ под зимним дропом. Инна прислала скрин.'],
-    rozygrysh: ['Комментарий про «подкрученные итоги» в топе. Скриншот уже у Инны.'],
-    ceny: ['Спор о морозе собрал двести лайков. Руслан просит объяснительную.']
+    all: ['Ой. Под бальзамом опять продают гараж.', 'За пять минут у гаража больше лайков, чем у поста. Даже Руслан спросил адрес.'],
+    pyatnica: ['Наверху объявление о продаже снега. В Челябинске. В декабре.'],
+    rozygrysh: ['Кто-то продаёт победу в розыгрыше. А можно было просто написать про маму.'],
+    ceny: ['Открыли объявление о продаже мороза оптом. С доставкой до двери.']
   };
-  var HIDE = ['Скрыто. Автор пока не заметил.', 'Скрыто. Видит только сам автор.', 'Скрыли. Пусть пишет в пустоту.'];
-  var UNHIDE = 'Снова на виду. Надеемся, это не хейтер.';
-  var PAUSE = ['Время стоит. Хейтеры терпеливо ждут.', 'Комментарии подождут. Чай с лимоном стынет.'];
+  var HIDE = ['Спрятали под снег.', 'Пометили. Если что, можно вернуть.', 'Минус одна загадка. Надеюсь.'];
+  var UNHIDE = 'Вернули на место. Ещё раз сверимся с цифрами.';
+  var PAUSE = ['Время стоит. Боты терпеливо ждут.', 'Комментарии подождут. Чай с лимоном стынет.'];
 
   var ICON_HIDE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/><path class="g" d="M4.6 4.6l14.8 14.8"/><path d="M4.6 4.6l14.8 14.8"/></svg>';
   var ICON_HATER = '<svg viewBox="4 5 16 16" aria-hidden="true"><path d="M5.6 7.4l4.6 2.4M18.4 7.4l-4.6 2.4"/><circle class="d" cx="8.6" cy="12.7" r="1.6"/><circle class="d" cx="15.4" cy="12.7" r="1.6"/><path d="M8 18.3c2.4-2.4 5.6-2.4 8 0"/></svg>';
@@ -203,7 +201,7 @@
     K.closeCard(); field.classList.remove('blur');
     document.getElementById('ptext').textContent = lv.text;
     document.getElementById('pwhen').textContent = lv.when;
-    setCap('Первый комментарий всегда нормальный.');
+    setCap('Первый комментарий можно открывать смело.');
     hud(); layout();
   }
 
@@ -224,9 +222,9 @@
     if (S.open[i]) {
       var n = S.cnt[i];
       cls += ' o' + (n ? ' n' + n : ''); html = n ? String(n) : '';
-      lab = n ? 'Нормальный комментарий, хейтеров рядом: ' + n : 'Нормальный комментарий, рядом хейтеров нет';
-    } else if (lost && S.mine[i] && !S.flag[i]) { cls += ' m' + (i === S.boom ? ' boom' : ''); html = ICON_HATER; lab = 'Хейтер'; }
-    else if (lost && S.flag[i] && !S.mine[i]) { cls += ' x'; html = ICON_HIDE; lab = 'Скрыт зря, это был нормальный комментарий'; }
+      lab = n ? 'Отзыв читателя, ботов рядом: ' + n : 'Отзыв читателя, рядом ботов нет';
+    } else if (lost && S.mine[i] && !S.flag[i]) { cls += ' m' + (i === S.boom ? ' boom' : ''); html = ICON_HATER; lab = 'Бот'; }
+    else if (lost && S.flag[i] && !S.mine[i]) { cls += ' x'; html = ICON_HIDE; lab = 'Это был отзыв читателя. Его можно было открыть'; }
     else if (S.flag[i]) { cls += ' f'; html = ICON_HIDE; lab = 'Скрытый комментарий'; }
     else { cls += ' c'; lab = 'Свёрнутый комментарий'; }
     el.className = cls; el.innerHTML = html; el.setAttribute('aria-label', lab);
@@ -268,7 +266,7 @@
     if (fl !== S.cnt[i]) {
       tgt.forEach(function (j) { if (els[j]) els[j].classList.add('peek'); });
       setTimeout(function () { tgt.forEach(function (j) { if (els[j]) els[j].classList.remove('peek'); }); }, 220);
-      setCap('Рядом ' + S.cnt[i] + ' ' + pl(S.cnt[i], 'хейтер', 'хейтера', 'хейтеров') + '. Скрыто пока ' + fl + '.');
+      setCap('Рядом ' + S.cnt[i] + ' ' + pl(S.cnt[i], 'бот', 'бота', 'ботов') + '. Скрыто пока ' + fl + '.');
       return;
     }
     for (var k = 0; k < tgt.length; k++) if (S.mine[tgt[k]]) { lose(tgt[k]); return; }
@@ -295,17 +293,19 @@
     S.flags = S.N;
     mines.forEach(function (j, n) { view(j); anim(j, 'mv', n * 40); });
     var r = K.record(KEY + '-' + lv.id, secs, lv.name + ': ' + fmtT(secs), true);
+    K.played(KEY,secs);
     K.set('label:' + KEY, lv.name + ': ' + fmtT(r.best));
     hud();
     setCap('<b>Руслан:</b> «Чисто! Даже не страшно Инне показать».');
     setTimeout(function () {
       if (!S || S.gid !== g || K.cardOpen()) return;
-      K.card({ stamp: r.isNew ? 'Новый рекорд' : lv.name, title: 'Все хейтеры скрыты', text: K.rand(pool(WIN, lv.id)),
+      K.card({ stamp: r.isNew ? 'Новый рекорд' : lv.name, title: 'Все боты скрыты', text: K.rand(pool(WIN, lv.id)),
         nums: [['Время', fmtT(secs)], ['Рекорд', fmtT(r.best)]],
         btns: [['Ещё раз', function () { start(lv.id); }], ['Другой пост', picker]] });
     }, K.reduced ? 150 : 550);
   }
   function lose(i) {
+    K.played(KEY,0);
     S.over = true; S.boom = i; stopTimer();
     var C = S.C, br = (i / C) | 0, bc = i % C, g = S.gid, lv = S.lv;
     var secs = Math.floor(S.acc / 1000), ok = 0;
@@ -320,8 +320,8 @@
     hud();
     setTimeout(function () {
       if (!S || S.gid !== g || K.cardOpen()) return;
-      K.card({ stamp: 'Скриншот у Инны', title: 'Хейтер в топе комментариев', text: K.rand(pool(LOSE, lv.id)),
-        nums: [['Развёрнуто', S.opened + ' из ' + (S.R * S.C - S.N)], ['Скрыто хейтеров', ok + ' из ' + S.N]],
+      K.card({ stamp: 'Модерация', title: 'В комментарии пробрался спам', text: K.rand(pool(LOSE, lv.id)),
+        nums: [['Развёрнуто', S.opened + ' из ' + (S.R * S.C - S.N)], ['Скрыто ботов', ok + ' из ' + S.N]],
         btns: [['Ещё раз', function () { start(lv.id); }], ['Другой пост', picker], ['Посмотреть поле', viewBoard]] });
     }, K.reduced ? 300 : 1100);
   }
@@ -347,10 +347,10 @@
     pauseGame();
     var btns = LV.map(function (lv) {
       var n = lv.R * lv.C, b = K.best(KEY + '-' + lv.id);
-      var sub = '<small>' + lv.N + ' хейтеров на ' + n + ' ' + pl(n, 'комментарий', 'комментария', 'комментариев') + '</small>' + (b == null ? '' : '<small>Рекорд ' + fmtT(b) + '</small>');
+      var sub = '<small>' + lv.N + ' ботов на ' + n + ' ' + pl(n, 'комментарий', 'комментария', 'комментариев') + '</small>' + (b == null ? '' : '<small>Рекорд ' + fmtT(b) + '</small>');
       return [lv.name + sub, function () { start(lv.id); }];
     });
-    K.card({ stamp: 'Модераторская', title: 'Какой пост модерируем?', text: 'Чем горячее пост, тем больше хейтеров в комментариях.',
+    K.card({ stamp: 'Модераторская', title: 'Какой пост модерируем?', text: 'Начните с короткой ленты или сразу беритесь за большой пост.',
       btns: btns.concat([['Вернуться', resumeGame]]) });
     var box = document.querySelector('#kitOver .kit-card-btns');
     if (box) {
@@ -477,16 +477,16 @@
 
   var coarse = window.matchMedia && matchMedia('(pointer: coarse)').matches;
   hintEl.innerHTML = coarse
-    ? 'Нажатие разворачивает комментарий, долгое нажатие скрывает. Нажмите на цифру, когда вокруг скрыто столько же хейтеров, и остальные развернутся сами.'
-    : 'Левая кнопка разворачивает комментарий, правая скрывает. Нажмите на цифру, когда вокруг скрыто столько же хейтеров, и остальные развернутся сами. <kbd>Esc</kbd> прячет игру.';
+    ? 'Нажатие разворачивает комментарий, долгое нажатие скрывает. Нажмите на цифру, когда вокруг скрыто столько же ботов, и остальные развернутся сами.'
+    : 'Левая кнопка разворачивает комментарий, правая скрывает. Нажмите на цифру, когда вокруг скрыто столько же ботов, и остальные развернутся сами. <kbd>Esc</kbd> прячет игру.';
 
-  K.mount({ room: 'Двор · Скамья у ёлки', game: 'Комментарии', stats: [['left', 'Хейтеров не скрыто'], ['time', 'Время', '0:00'], ['best', 'Рекорд']] });
+  K.mount({ room: 'Двор · Скамья у ёлки', game: 'Комментарии', stats: [['left', 'Осталось скрыть'], ['time', 'Время', '0:00'], ['best', 'Рекорд']] });
   start(K.get(KEY + ':lv', 'pyatnica'));
   if (window.ResizeObserver) new ResizeObserver(layout).observe(stage); else window.addEventListener('resize', layout);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
   if (!K.get('seen:' + KEY, false)) {
     K.card({ stamp: 'Модераторская', title: 'Комментарии',
-      text: 'Под постом бренда «Роса» набежали комментарии, и среди них прячутся хейтеры. Разворачивайте нормальные: цифра показывает, сколько хейтеров рядом. Где хейтер точно есть, скройте его. Первый комментарий всегда нормальный.',
+      text: 'Под постом «Росы» снова продают гаражи. Откройте все отзывы, не попав на спам. Цифра на клетке показывает, сколько ботов вокруг, в том числе по диагонали. Спрячьте их правой кнопкой мыши или долгим нажатием. Первый ход безопасен.',
       btns: [['Начать модерацию', function () { K.set('seen:' + KEY, true); }]] });
   }
   window.__g = {

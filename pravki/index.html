@@ -1,15 +1,12 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Правки · Сделайте вирусно</title>
 <meta name="description" content="Маджонг из правок, которые получает маркетолог: собирайте три одинаковые правки, пока лоток не переполнился.">
-<meta name="theme-color" content="#7B1515">
+<meta name="theme-color" content="#861624">
 <link rel="icon" href="../kit/icon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800&display=swap">
 <link rel="stylesheet" href="../kit/kit.css">
 <style>
 .pv{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;gap:8px}
@@ -40,8 +37,9 @@
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tools button{color:#FFB8B0}}
 @media (prefers-reduced-motion: reduce){.slot.pop .tile,.slot.hit .tile{animation:none}}
 </style>
+<link rel="stylesheet" href="../kit/december.css">
 </head>
-<body>
+<body class="arcade">
 <div class="kit-wrap fill">
   <header class="kit-top" id="kitTop"></header>
   <div class="kit-stats" id="kitStats"></div>
@@ -53,7 +51,7 @@
       <div class="tools"><button type="button" id="undo">Отменить</button><button type="button" id="shuf">Перемешать</button></div>
     </div>
   </main>
-  <p class="kit-hint">Тёмные правки ещё прикрыты другими. Когда в лотке соберутся семь правок без тройки, созвон сорван. <kbd>Esc</kbd> прячет игру.</p>
+  <p class="kit-hint">Затемнённые карточки лежат под другими. Не дайте лотку заполниться. <kbd>Esc</kbd> прячет игру.</p>
 </div>
 <script src="../kit/kit.js"></script>
 <script>
@@ -63,20 +61,20 @@
   var KEY = 'pravki';
   var C = 6, R = 7, TRAY = 7;
   var SRC = {
-    gd:   { n: 'Руководитель', s: 'Руков.', c: '#7B1515' },
-    own:  { n: 'Завод «Роса»', s: 'Роса', c: '#8E44D8' },
-    wife: { n: 'Чат отдела', s: 'Чат', c: '#D6336C' },
-    law:  { n: 'Юрист', s: 'Юрист', c: '#2F5BD3' },
-    sale: { n: 'Продажи', s: 'Продажи', c: '#1E9E62' },
-    fin:  { n: 'Финансы', s: 'Финансы', c: '#C99300' },
-    hr:   { n: 'HR', s: 'HR', c: '#16A3B8' },
+    gd:   { n: 'Руководитель', s: 'Руков.', c: '#861624' },
+    own:  { n: 'Завод «Роса»', s: 'Роса', c: '#764470' },
+    wife: { n: 'Чат отдела', s: 'Чат', c: '#bc425e' },
+    law:  { n: 'Юрист', s: 'Юрист', c: '#405585' },
+    sale: { n: 'Продажи', s: 'Продажи', c: '#266652' },
+    fin:  { n: 'Финансы', s: 'Финансы', c: '#a96616' },
+    hr:   { n: 'HR', s: 'HR', c: '#238488' },
     it:   { n: 'Безопасность', s: 'Безопасн.', c: '#5B6B80' },
-    reg:  { n: 'Филиалы', s: 'Филиалы', c: '#FF7A2F' }
+    reg:  { n: 'Филиалы', s: 'Филиалы', c: '#cc5834' }
   };
   var PR = [
     { s: 'gd',   w: 'ЛОГО ↑',     t: 'Сделайте логотип побольше' },
-    { s: 'law',  w: '«ЛУЧШИЙ»',   t: 'Уберите слово «лучший», без фактов нельзя' },
-    { s: 'sale', w: 'ПРОМОКОД',   t: 'Добавьте промокод на скидку в угол' },
+    { s: 'law',  w: '«ЛУЧШИЙ»',   t: 'А «лучший» мы чем подтвердим?' },
+    { s: 'sale', w: 'ПРОМОКОД',   t: 'Приткните промокод куда-нибудь в угол' },
     { s: 'wife', w: 'СНЕЖИНКИ',   t: 'Добавьте ещё снежинок, мало праздника' },
     { s: 'fin',  w: '−30%',       t: 'Бюджет режем на треть, охваты оставляем' },
     { s: 'gd',   w: 'В РЕКИ',     t: 'Нужно, чтобы точно залетело в рекомендации' },
@@ -86,7 +84,7 @@
     { s: 'gd',   w: 'БЕЗ ТЗ',     t: 'Вы там сами придумайте, только быстро' },
     { s: 'hr',   w: 'ВАКАНСИЯ',   t: 'Допишите вакансию технолога в подвале' },
     { s: 'wife', w: 'КОТИК',      t: 'А можно ёлочную игрушку и котика?' },
-    { s: 'law',  w: 'СНОСКА',     t: 'Добавьте сноску мелким на двенадцать строк' },
+    { s: 'law',  w: 'СНОСКА',     t: 'Добавьте двенадцать строк мелким шрифтом' },
     { s: 'reg',  w: 'ЧЕЛЯБИНСК',  t: 'Поменяйте Москву на родную набережную' },
     { s: 'sale', w: 'QR',         t: 'Добавьте QR-код, а лучше три' },
     { s: 'it',   w: 'ПАРОЛЬ',     t: 'Доступ к кабинету после праздников' },
@@ -94,14 +92,14 @@
     { s: 'gd',   w: 'ПОСОЛИДНЕЕ', t: 'Поярче, но чтобы строго и солидно' }
   ];
   var LOSE = [
-    'Семь правок висят разом. Дизайнер закрыл ноутбук до 9 января.',
-    'Правки спорят друг с другом. Предстоит ещё один созвон 30 декабря.',
-    'Юрист и продажи спорят в чате уже сорок минут. Макет никто не открыл.'
+    'Семь правок висят разом. Дизайнер прикрыл ноутбук. В образовавшуюся щель просунули восьмую.',
+    'Пока мы двигали снежинку влево, пришла просьба подвинуть её вправо. Знакомо?',
+    'Юрист и отдел продаж спорят в чате сорок минут. Макет ещё никто не открыл.'
   ];
   var WIN = [
-    'Все правки внесены. Руслан: «Отлично. А логотип чуть-чуть больше всё-таки попробуем?»',
+    'Руслан набрал «А логотип чуть-чуть…» и стёр. С наступающим!',
     'Макет утверждён до курантов. Можно резать салаты.',
-    'Согласовано всеми. Даже юрист поставил огонёк.'
+    'Жанна впервые поставила огонёк без сноски. Пора к ёлке.'
   ];
 
   function spec(L) {
@@ -297,7 +295,7 @@
   if (window.ResizeObserver) new ResizeObserver(layout).observe(stage); else window.addEventListener('resize', layout);
   layout(); renderTray(); hud();
   if (!K.get('seen:' + KEY, false)) {
-    K.card({ stamp: 'Зимняя веранда', title: 'Правки', text: 'До боя курантов три дня, а на макет навалились правки от всех сразу. Берите открытые правки в лоток. Три одинаковые вносятся разом и освобождают место. Если в лотке соберутся семь правок без тройки — созвон сорван.',
+    K.card({ stamp: 'Зимняя веранда', title: 'Правки', text: 'Все отделы одновременно вспомнили про новогодний макет. Помогите Свете разобрать правки. Нажимайте на открытые карточки. Три одинаковые исчезнут из лотка. Заполните все семь мест без тройки — придётся созваниваться ещё раз.',
       btns: [['Начать', function () { K.set('seen:' + KEY, true); }]] });
   }
   window.__g = { get S() { return S; }, pick: pick, start: start, covered: function (id) { return coveredIn(S.tiles, S.tiles[id]); } };

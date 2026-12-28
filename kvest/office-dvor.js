@@ -82,13 +82,10 @@
     for (x = 0; x < COLS; x++) { var a = I(x + 0.15, ROWS + 1.5), b = I(x + 0.6, ROWS + 1.5); c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); }
   });
 
-  // ——— твёрдое ———
-  for (var yy = 3; yy < ROWS; yy++) for (var xx = 0; xx < COLS; xx++) if (gtype(xx, yy) === 'soil') W.block(xx, yy);
-
   // ——— зимние объекты ———
   function circ(c, p, r, col) { c.fillStyle = col; c.beginPath(); c.arc(p[0], p[1], r, 0, 7); c.fill(); }
   function pine(x, y, s, lights) {
-    W.block(Math.floor(x), Math.floor(y));
+    W.footprint(x-.24*s,y-.24*s,x+.24*s,y+.24*s);
     W.prop(x + y, function (c) {
       var p = W.iso(x, y, 0);
       W.shadow(x + 0.15, y + 0.15, 0.6 * s, 0.14);
@@ -108,7 +105,7 @@
     });
   }
   function snowBush(x, y, s) {
-    W.block(Math.floor(x), Math.floor(y));
+    W.footprint(x-.33*s,y-.33*s,x+.33*s,y+.33*s);
     W.prop(x + y, function (c) {
       var p = W.iso(x, y, 0);
       W.shadow(x + 0.1, y + 0.1, 0.44 * s, 0.12);
@@ -117,7 +114,7 @@
     });
   }
   function lamp(x, y) {
-    W.block(Math.floor(x), Math.floor(y));
+    W.footprint(x-.09,y-.09,x+.09,y+.09);
     W.lights.push([x, y, 60, 128, 'rgba(255,212,132,.44)']);
     W.prop(x + y, function (c) {
       W.shadow(x, y, 0.18, 0.16);
@@ -151,7 +148,7 @@
     });
   }
   function uTable(x, y, col) {
-    W.block(Math.floor(x), Math.floor(y));
+    W.footprint(x-.48,y-.48,x+.48,y+.48);
     W.prop(x + y, function (c) {
       W.shadow(x, y, 0.6, 0.12);
       W.cyl(x, y, 0, 0.06, 20, '#4A4F57'); W.cyl(x, y, 20, 0.48, 3, '#EFE8E0', '#FAF7F2');
@@ -167,16 +164,20 @@
       c.globalAlpha = 1;
     });
   }
-  function pole(x, y, h) { W.block(Math.floor(x), Math.floor(y)); W.prop(x + y, function () { W.box(x - 0.04, y - 0.04, 0, 0.08, 0.08, h, '#5A4634'); }); }
+  function pole(x, y, h) { W.footprint(x-.05,y-.05,x+.05,y+.05); W.prop(x + y, function () { W.box(x - 0.04, y - 0.04, 0, 0.08, 0.08, h, '#5A4634'); }); }
   function garland(a, b, z) {
     W.lights.push([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, z - 8, 95, 'rgba(243,201,105,.35)']);
     W.prop(1e5, function (c) {
       var p0 = W.iso(a[0], a[1], z), p1 = W.iso(b[0], b[1], z), mx = (p0[0] + p1[0]) / 2, my = (p0[1] + p1[1]) / 2 + 22;
       c.strokeStyle = 'rgba(46,32,30,.55)'; c.lineWidth = 1; c.beginPath(); c.moveTo(p0[0], p0[1]); c.quadraticCurveTo(mx, my, p1[0], p1[1]); c.stroke();
-      for (var i = 1; i < 12; i++) {
-        var t = i / 12, x = (1 - t) * (1 - t) * p0[0] + 2 * (1 - t) * t * mx + t * t * p1[0], y = (1 - t) * (1 - t) * p0[1] + 2 * (1 - t) * t * my + t * t * p1[1];
-        circ(c, [x, y + 3], 5.5, 'rgba(243,201,105,.24)');
-        circ(c, [x, y + 3], 2.4, i % 3 === 0 ? '#F3C969' : i % 3 === 1 ? '#FFF4D6' : '#E8B5B8');
+      var bulbs = Math.max(9,Math.round(Math.hypot(p1[0]-p0[0],p1[1]-p0[1])/24));
+      for (var i = 1; i < bulbs; i++) {
+        var t = i / bulbs, x = (1 - t) * (1 - t) * p0[0] + 2 * (1 - t) * t * mx + t * t * p1[0], y = (1 - t) * (1 - t) * p0[1] + 2 * (1 - t) * t * my + t * t * p1[1];
+        var intensity = W.o.reduced ? 1 : .75 + .25*Math.sin(W.t*2+i*1.3);
+        c.fillStyle='#604130';c.fillRect(x-1.5,y,3,4);
+        circ(c,[x,y+6],10*intensity,'rgba(255,165,60,.28)');
+        circ(c,[x,y+6],4.8,'#ffa838');
+        circ(c,[x,y+6],3.8*intensity,'#fff5d4');
       }
     });
   }
@@ -222,7 +223,10 @@
   // ——— беседка: «Контент-план» ———
   (function () {
     var x0 = 3.3, y0 = 5.3, x1 = 6.7, y1 = 8.7, H = 62, post = '#FAF7F2', rail = '#E8DED3', roof = '#7B1515';
-    W.block(3, 5); W.block(6, 5); W.block(3, 8); W.block(6, 8); W.block(4, 6, 5, 7);
+    W.footprint(x0,y0,x1,y0+.16);
+    W.footprint(x0,y0,x0+.16,y1);
+    W.footprint(x1-.16,y1-.16,x1,y1);
+    W.footprint(4.5,6.6,5.65,7.55);
     W.prop(x0 + y0 + 1, function () {
       W.box(x0, y0, 0, 0.16, 0.16, H, post); W.box(x1 - 0.16, y0, 0, 0.16, 0.16, H, post); W.box(x0, y1 - 0.16, 0, 0.16, 0.16, H, post);
       W.box(x0 + 0.16, y0 + 0.03, 22, x1 - x0 - 0.32, 0.08, 3, rail); W.box(x0 + 0.03, y0 + 0.16, 22, 0.08, y1 - y0 - 0.32, 3, rail);
@@ -255,7 +259,7 @@
   garland([15.1, 4.0], [21.9, 9.2], 76); garland([21.9, 4.0], [15.1, 9.2], 76); garland([15.1, 9.2], [21.9, 9.2], 76);
 
   // ——— большая новогодняя ёлка вместо летнего фонтана ———
-  for (var fy = 11; fy <= 13; fy++) for (var fx = 11; fx <= 13; fx++) W.block(fx, fy);
+  W.footprint(11.35,11.6,13.65,13.75);
   W.lights.push([12.5, 12.5, 52, 165, 'rgba(243,201,105,.52)']);
   W.prop(25.2, function (c) {
     var cx = 12.5, cy = 12.5, p = W.iso(cx, cy, 0);
@@ -265,29 +269,60 @@
     W.box(cx - 1.15, cy + 0.45, 8, 0.45, 0.4, 12, '#7B1515', { top: '#F3C969' });
     W.box(cx + 0.65, cy + 0.35, 8, 0.5, 0.42, 15, '#F5E2DD', { top: '#7B1515' });
     W.box(cx - 0.15, cy + 0.85, 8, 0.42, 0.38, 10, '#2F5D50', { top: '#F3C969' });
-    // ствол и 4 яруса пушистой ели
-    c.fillStyle = '#5D402C'; c.fillRect(p[0] - 8, p[1] - 32, 16, 28);
-    var tiers = [[22, 66, 52], [46, 54, 46], [70, 42, 42], [92, 30, 38]];
-    tiers.forEach(function (t) {
-      var yb = p[1] - t[0], w = t[1], h = t[2];
-      W.poly([[p[0] - w, yb], [p[0] + w, yb], [p[0], yb - h]], '#1E4A35');
-      W.poly([[p[0] - w, yb], [p[0], yb - h], [p[0], yb + 3]], '#2B6849');
-      W.poly([[p[0] - w * 0.58, yb - h * 0.34], [p[0] + w * 0.52, yb - h * 0.38], [p[0], yb - h]], 'rgba(244,248,252,.78)');
+    // Каждый ярус отбрасывает тень. Гирлянда повторяет дугу веток.
+    c.save(); c.translate(p[0],p[1]);
+    c.fillStyle='#542827';c.fillRect(-8,-40,16,35);
+    for (var row = 0; row < 6; row++) {
+      var half=69-row*9, baseY=-19-row*21, peak=baseY-50, deep=row%2?'#143935':'#102e30';
+      c.fillStyle=deep;
+      c.beginPath();c.moveTo(0,peak);
+      for (var b=-12;b<=12;b++) {
+        var dx=b*half/12, dy=baseY-Math.abs(b)*.57-(b%2?7:0);
+        c.lineTo(dx,dy);
+      }
+      c.closePath();c.fill();
+      for (var side=-1;side<=1;side+=2) {
+        for (var branch=0;branch<5;branch++){
+          var bx=side*half*(1-branch*.17),by=baseY-9+branch;
+          W.poly([[0,peak],[bx,by],[bx*.65,by-5],[0,by-6]],side<0?'#226053':'#1c4c42');
+          W.poly([[0,peak],[bx*.91,by-5],[bx*.68,by-10],[bx*.59,by-7]],side<0?'#f8f2df':'#bfd2d8');
+        }
+      }
+      for (var light=0;light<9;light++){
+        var u=(light-4)/4, lx=u*half*.81, ly=baseY-9-u*u*10;
+        var warm=light%3!==1;
+        c.fillStyle=warm?'#ffcc69':'#c80e2a';c.beginPath();c.arc(lx,ly,warm?2.1:3.8,0,7);c.fill();
+        if (warm) { c.fillStyle='rgba(255,205,94,'+(.25+Math.sin(W.t*2+row+light)*.13)+')';c.beginPath();c.arc(lx,ly,6,0,7);c.fill(); }
+        c.fillStyle='#fff8ed';c.fillRect(lx-1,ly-1,1.5,1.5);
+      }
+    }
+    // Семь крупных лампочек загораются по мере выполнения поручений.
+    [[0,-133],[-15,-106],[18,-88],[-29,-66],[30,-54],[-41,-33],[5,-29]].forEach(function (pt,i) {
+      var on = W.lit > i;
+      c.fillStyle = on ? '#fff1bc' : '#962537';
+      c.strokeStyle = '#efb264'; c.lineWidth=1.2;
+      c.shadowColor = '#ffb335'; c.shadowBlur = on ? 14 : 0;
+      c.beginPath(); c.arc(pt[0],pt[1],5,0,Math.PI*2); c.fill(); c.stroke();
+      if(on) {
+        c.fillStyle='#fff8e1'; c.fillRect(pt[0]-1,pt[1]-10,2,20);c.fillRect(pt[0]-9,pt[1]-1,18,2);
+      }
     });
-    // шары и мигающая гирлянда
-    var blink = Math.sin(W.t * 3.2) > 0;
-    [[-34, -30, '#F3C969'], [26, -34, '#C73E3A'], [-12, -40, '#FAF7F2'], [14, -52, '#F3C969'], [-22, -56, '#E8B5B8'], [20, -68, '#FAF7F2'], [-14, -76, '#F3C969'], [10, -86, '#C73E3A'], [-6, -98, blink ? '#FFF3BD' : '#F3C969'], [7, -106, '#FAF7F2']].forEach(function (o) {
-      circ(c, [p[0] + o[0], p[1] + o[1]], 4.2, o[2]);
-    });
-    // звезда на макушке
-    var st = [p[0], p[1] - 134];
-    circ(c, st, 12, 'rgba(243,201,105,.38)');
-    circ(c, st, 7, '#F3C969');
+    c.shadowBlur=0;
+    c.translate(0,-172);
+    var halo=c.createRadialGradient(0,0,0,0,0,43);
+    halo.addColorStop(0,'#fff8bc');halo.addColorStop(.38,'#ffb33e9e');halo.addColorStop(1,'#ffb93300');
+    c.fillStyle=halo;c.fillRect(-43,-43,86,86);
+    c.fillStyle='#fff4ba';c.beginPath();
+    for(var ray=0;ray<16;ray++){
+      var angle=Math.PI*ray/8,radius=ray%2?4:ray%4?10:18;
+      c.lineTo(Math.cos(angle)*radius,Math.sin(angle)*radius);
+    }
+    c.closePath();c.fill();c.restore();
   });
-  W.block(9, 11, 9, 13); bench(9.65, 12.5, 'y');
+  W.footprint(9.43,11.6,9.92,13.4); bench(9.65, 12.5, 'y');
 
   // ——— стенд «Доска достижений» у ёлки ———
-  W.block(15, 11);
+  W.footprint(14.9,11.05,16.1,11.25);
   W.lights.push([15.5, 11.4, 52, 95, 'rgba(243,201,105,.45)']);
   W.prop(15.5 + 11.6, function (c) {
     W.box(15.0, 11.15, 0, 0.1, 0.1, 48, '#380C13');
@@ -302,7 +337,7 @@
   });
 
   // клумба с дорожкой: «Змейка согласований»
-  W.block(8, 13);
+  W.footprint(8.15,13.2,8.4,13.36);
   W.prop(8.2 + 13.2, function () {
     W.box(8.25, 13.25, 0, 0.08, 0.08, 34, '#5A4634');
     W.box(7.75, 13.2, 30, 1.0, 0.1, 16, '#FAF7F2');
@@ -311,7 +346,7 @@
   snowBush(5, 14.5, 1.05);
 
   // зимний корт: «Три KPI в ряд»
-  W.block(17, 13, 17, 15);
+  W.footprint(17.55,13.55,17.75,13.7); W.footprint(17.4,15.35,17.9,15.57);
   W.prop(17.7 + 14.5, function () {
     W.box(17.6, 13.55, 0, 0.12, 0.12, 34, '#555B63'); W.box(17.6, 15.35, 0, 0.12, 0.12, 34, '#555B63');
     W.box(17.15, 15.45, 34, 1.0, 0.12, 38, '#261717');
@@ -319,7 +354,7 @@
   });
 
   // кофейня «Воронка» (зимний режим)
-  W.block(13, 16, 15, 17);
+  W.footprint(13.1,16.1,15.9,17.9);
   W.lights.push([14.5, 18, 36, 135, 'rgba(255,212,132,.48)']);
   W.prop(14.5 + 17, function () {
     var x = 13.1, y = 16.1, w = 2.8, d = 1.8, H = 66, body = '#24523A';
@@ -338,7 +373,7 @@
   uTable(17.5, 18.45, '#F3C969'); chair(17.5, 17.9, 'n');
 
   // лавочка отдыха (Тёма греется в пледе)
-  W.block(2, 18, 3, 18);
+  W.footprint(2,17.78,3.8,18.27);
   bench(2.9, 18.0, 'x');
   W.prop(3 + 18.12, function (c) {
     var bl = W.iso(3.0, 18.0, 15);
@@ -354,6 +389,12 @@
   snowBush(9.4, 10.3, 0.85); snowBush(7.6, 10.6, 0.8); snowBush(0.9, 14.3, 0.85); snowBush(17.4, 9.6, 0.85); snowBush(20.2, 18.6, 0.9);
   lamp(10.4, 5.2); lamp(14.6, 5.3); lamp(10.35, 9.7); lamp(15.2, 10.4); lamp(9.4, 15.6); lamp(16.7, 16.8);
 
+  // Гирлянды над дорожками крепятся к соседним фонарям.
+  garland([1,8.15],[10.35,9.7],60);
+  garland([15.2,10.4],[23.2,9.15],60);
+  garland([1,17.8],[9.4,15.6],60);
+  garland([16.7,16.8],[23.2,18.1],60);
+
   // периметр кластера с открытыми проходами в оба корпуса!
   for (var hy = 3; hy < ROWS; hy++) {
     // слева открыты y=16..17 (двери бьюти-завода «Роса»)
@@ -367,46 +408,46 @@
   var npcList = [
     { id: 'albert', name: 'Альберт Михайлович', role: 'хранитель проходной', x: 11.5, y: 4.35, ax: 11.5, ay: 5.35, pose: 'stand', face: 1, flip: 1,
       look: { shirt: '#7B1515', pants: '#342A2B', skin: '#F3CDB4', hair: '#E8E6E1', style: 'short', acc: 'glasses', seed: 9 },
-      lines: ['Бери лимонную карамельку. В\u00A0декабре без\u00A0неё никуда.', 'С\u00A0Миасса тянет — застёгивай куртку.', 'Я\u00A0вам обеим командам тридцать лет калитку открываю: вы\u00A0хорошие ребята.'] },
-    { id: 'ksusha', name: 'Ксюша', role: 'SMM', ax: 6.5, ay: 6.5, x: 4.75, y: 6.3, pose: 'sit', dk: 0.01, face: 1, flip: 1,
+      lines: ["Карамельку? В левом кармане лимонные. В правом тоже, но те на январь.", "С Миасса тянет. Застегни куртку, я подожду.", "Вон в том окне опять свет. Схожу напомню, что уже можно домой."] },
+    { id: 'ksusha', name: 'Ксюша', role: 'SMM-редактор', ax: 6.5, ay: 6.5, x: 4.75, y: 6.3, pose: 'sit', dk: 0.01, face: 1, flip: 1,
       look: { shirt: '#8E446B', pants: '#3A3F55', skin: '#F5D0B5', hair: '#C0612B', style: 'bob', acc: 'glasses', seed: 1 },
-      lines: ['Надо разложить сетку на\u00A0январские, а\u00A0руки уже режут оливье.', 'Пихтовый раф спасает лучше любого таргета.', '31-е декабря в\u00A0таблице даёт двойной охват.'] },
+      lines: ["Нарезала контент на неделю и огурцы на салат. Теперь главное ничего не перепутать.", "Мама под каждым нашим постом пишет «Красавица». Даже под фото крема.", "Хочу на каникулах хоть раз выложить ноги на диван."] },
     { id: 'dima', name: 'Дима', role: 'таргетолог', x: 19.05, y: 5.2, pose: 'sit', dk: 0.01, face: 1, flip: 1, phone: true,
       look: { shirt: '#2F5BD3', pants: '#2B2F3A', skin: '#E8B894', hair: '#1E1A18', style: 'cap', seed: 2 },
-      lines: ['Ставки к\u00A0Новому году улетели в\u00A0космос.', 'Зато на\u00A0корте лёд ровный.', 'Двигаемся без\u00A0суеты. Но\u00A0быстро.'] },
+      lines: ["На льду я играю в защите. В основном защищаю колени.", "Хорошо на катке. Сразу видно, кто откуда пришёл и где упал.", "Если шайба опять прилетит в сугроб, весной заберём."] },
     { id: 'sveta', name: 'Света', role: 'дизайнер', x: 20.1, y: 5.25, pose: 'sit', dk: 0.01, face: 1, flip: -1,
       look: { shirt: '#F3C969', pants: '#5B6B80', skin: '#F6D7C3', hair: '#E8C36A', style: 'long', seed: 3 },
-      lines: ['Прислали правку: «добавьте снежинок, но\u00A0не\u00A0зимне».', 'Шрифт «попраздничнее, но\u00A0строгий» это\u00A0какой?', 'После 1\u00A0января обещала себе не\u00A0открывать Фигму три дня.'] },
-    { id: 'oleg', name: 'Олег', role: 'продажи', x: 15.2, y: 18.55, pose: 'stand', face: -1, flip: 1,
+      lines: ["Нарисовала сто снежинок. На улице посмотрела — у них всё по-другому.", "Кто повесил шарик на ёлку по центру? Дайте обниму.", "На каникулах открываю только мандарины. И то через один."] },
+    { id: 'oleg', name: 'Олег', role: 'менеджер по продажам', x: 15.2, y: 18.55, pose: 'stand', face: -1, flip: 1,
       look: { shirt: '#FFFFFF', pants: '#1F2937', skin: '#EBC2A0', hair: '#6B4A32', style: 'short', acc: 'tie', seed: 4 },
-      lines: ['Тсс, не\u00A0говори никому, что\u00A0я\u00A0тут, в\u00A0таблице я\u00A0«не\u00A0в\u00A0сети».', 'Мне один пихтовый раф и\u00A0сто заказов к\u00A0вечеру.', 'На\u00A0«Белом рынке» вечером очередь за\u00A0подарками.'] },
+      lines: ["Я сейчас вне сети. Скажи, если будет видно из окна.", "Взял раф на двоих. Второй пока не знает. Будешь?", "Нашёл подарок человеку, у которого всё есть. Батарейки."] },
     { id: 'tamara', name: 'Тамара Ивановна', role: 'бухгалтер', ax: 16.5, ay: 17.5, x: 17.5, y: 17.9, pose: 'sit', dk: 0.01, face: 1, flip: 1, cup: true,
       look: { shirt: '#7B1515', pants: '#3B2F3F', skin: '#F3CDB4', hair: '#B9A27E', style: 'bun', acc: 'glasses', seed: 5 },
-      lines: ['Годовой акт сам себя через сугроб не\u00A0перенесёт.', 'Чай с\u00A0облепихой. Без\u00A0сахара и\u00A0без\u00A0правок.', 'Отнеси бумаги в\u00A0агентство, пока я\u00A0допиваю.'] },
-    { id: 'lesha', name: 'Лёша', role: 'контент', x: 7.7, y: 14.5, pose: 'stand', face: 1, flip: 1, orbit: { cx: 5, cy: 14.5, rx: 2.78, ry: 2.5, sp: 0.3 },
+      lines: ["Термос маленький, а чаю в нём на весь двор. Проверено в декабре.", "Кто потерял одну варежку, подойдите ко мне. Если вторую тоже — свяжу.", "Смотри, как в шарике вся ёлка помещается. И мы с тобой по краям."] },
+    { id: 'lesha', name: 'Лёша', role: 'контент-мейкер', x: 7.7, y: 14.5, pose: 'stand', face: 1, flip: 1, orbit: { cx: 5, cy: 14.5, rx: 2.78, ry: 2.5, sp: 0.3 },
       look: { shirt: '#2F5D50', pants: '#33363D', skin: '#F0C8A8', hair: '#2A211C', style: 'curly', acc: 'phones', seed: 6 },
-      lines: ['Хожу кругами вокруг ёлки, как\u00A0наш макет.', 'Шаги на\u00A0морозе — единственный KPI, который растёт.', 'На\u00A0набережной Миасса сегодня красиво.'] },
+      lines: ["Мне сказали снять круговой обзор. Я на всякий случай пошёл на второй круг.", "Счётчик шагов прислал поздравление первым.", "На набережной сейчас такой свет! Жаль, руки в варежках."] },
     { id: 'tema', name: 'Тёма', role: 'стажёр', ax: 2.5, ay: 17.1, x: 2.7, y: 18, z: 4, pose: 'hidden',
       look: { shirt: '#5B8DEF', pants: '#33363D', skin: '#F1C9A5', hair: '#5B3A29', style: 'short', seed: 7 },
-      lines: ['Zzz… отложка на\u00A0январь… zzz', 'Я\u00A0не\u00A0сплю, я\u00A0заземляюсь под\u00A0пледом.', 'Ещё пять минут и\u00A0пойду в\u00A0Арт-сквер.'] }
+      lines: ["Я на минутку закрыл глаза. Сколько сейчас декабря?", "Во сне все комментарии начинались со «спасибо».", "Можно я ещё пять минут побуду сугробом?"] }
   ];
 
   // ——— интерактивные места во дворе ———
   var spotList = [
     { id: 'board_ach', place: 'У\u00A0ёлки', game: 'Доска достижений', x: 15.5, y: 12.15, tx: 15.5, ty: 11.2, tz: 56, hx: 15.5, hy: 11.2, hr: 1.2, seed: 0.15, badge: '★',
       text: 'Все 18\u00A0значков, очки квестов и\u00A0гайд от\u00A0«Сестёр».' },
-    { id: 'kontent-plan', place: 'Беседка', game: 'Контент-план', x: 7.35, y: 7.2, tx: 5, ty: 7, tz: 122, hx: 5, hy: 7, hr: 1.9, seed: 0.3, href: '../kontent-plan/',
-      text: 'Разложите посты по\u00A0таблице праздничной недели 28.12–03.01. 31\u00A0декабря даёт двойной охват.' },
+    { id: 'kontent-plan', place: 'Беседка', game: 'Контент-план', x: 7.35, y: 7.2, tx: 5, ty: 7, tz: 172, hx: 5, hy: 7, hr: 1.9, seed: 0.3, href: '../kontent-plan/',
+      text: 'Распределите посты по дням недели. Заполните строку или столбец, чтобы освободить место. За 31 декабря получите двойной охват.' },
     { id: 'pravki', place: 'Зимняя веранда', game: 'Правки', x: 16.5, y: 7.05, tx: 16.5, ty: 5.6, tz: 104, hx: 16.5, hy: 5.6, hr: 1.2, seed: 0.5, href: '../pravki/',
-      text: 'Маджонг предновогодних правок: три одинаковые вносятся разом, в\u00A0лотке семь мест.' },
+      text: 'Помогите Свете разобрать правки. В лотке семь мест. Три одинаковые карточки исчезают вместе.' },
     { id: 'kpi', place: 'Зимний корт', game: 'Три KPI в\u00A0ряд', x: 16.45, y: 14.5, tx: 17.7, ty: 14.5, tz: 86, hx: 17.7, hy: 14.5, hr: 1.3, seed: 0.7, href: '../kpi/',
-      text: 'Собирайте показатели три в\u00A0ряд и\u00A0закройте IV\u00A0квартал до\u00A0боя курантов.' },
+      text: 'Собирайте одинаковые фишки по три в ряд. Успеете выполнить план до последнего хода?' },
     { id: 'soglasovanie', place: 'У\u00A0клумбы', game: 'Змейка согласований', x: 8.6, y: 14.5, tx: 5, ty: 14.5, tz: 44, hx: 5, hy: 14.5, hr: 2.0, seed: 0.2, href: '../soglasovanie/',
       text: 'Проведите новогодний макет через отделы и\u00A0не\u00A0наступите на\u00A0свой хвост.' },
-    { id: 'kommentarii', place: 'У\u00A0большой ёлки', game: 'Комментарии', x: 10.6, y: 12.5, tx: 12.5, ty: 12.5, tz: 82, hx: 12.5, hy: 12.5, hr: 1.7, seed: 0.9, href: '../kommentarii/',
-      text: 'Модерация под\u00A0новогодним постом «Росы»: открывайте отзывы и\u00A0прячьте спам-ботов.' },
+    { id: 'kommentarii', place: 'У\u00A0большой ёлки', game: 'Комментарии', x: 10.6, y: 12.5, tx: 12.5, ty: 13.8, tz: 15, hx: 12.5, hy: 12.5, hr: 1.7, seed: 0.9, href: '../kommentarii/',
+      text: 'Под постом «Росы» снова продают гаражи. Откройте отзывы покупателей и спрячьте спам.' },
     { id: 'voronka', place: 'Кофейня «Воронка»', game: 'Воронка', x: 14.5, y: 18.6, tx: 14.5, ty: 17, tz: 104, hx: 14.5, hy: 17, hr: 1.6, seed: 0.4, href: '../voronka/',
-      text: 'Бросайте показы зимнего дропа в\u00A0воронку и\u00A0дорастите до\u00A0постоянного клиента.' }
+      text: 'Соединяйте одинаковые шары. Из двух показов получится клик. Сможете дойти до постоянного клиента?' }
   ];
   var npcs = {}, spots = {};
   npcList.forEach(function (n) { npcs[n.id] = n; });

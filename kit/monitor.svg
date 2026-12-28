@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="#ffcc74">
+<path d="M195 64h7v9h9v6h-9v8h-7v-8h-8v-6h8Z"/>
+<path fill="#7aca92" d="M194 91h10v9h10v10h10v10h-13v6h12v9h10v10h-14v6h15v9h11v10h-92v-10h11v-9h15v-6h-14v-10h10v-9h12v-6h-13v-10h10v-10h10Z"/>
+<path d="M193 170h12v10h-12zM124 92h4v4h-4zM259 165h4v4h-4zM182 115h6v6h-6zM208 148h6v6h-6zM159 71h3v3h-3zM247 116h3v3h-3zM172 152h6v6h-6zM281 75h5v5h-5zM134 164h4v4h-4z"/>
+<path fill="#ff5457" d="M188 134h8v8h-8zM221 158h8v8h-8zM204 109h8v8h-8zM178 160h8v8h-8z"/>
+<g fill="#fff4d5"><path d="M98 136h4v4h-4zM275 114h5v5h-5zM156 120h4v4h-4zM256 80h3v3h-3zM296 146h3v3h-3zM142 147h4v4h-4zM234 90h3v3h-3z"/><animate attributeName="opacity" values=".2;1;.2" dur="2s" repeatCount="indefinite"/></g>
+<text x="199" y="211" font-family="monospace" font-size="24" font-weight="bold" text-anchor="middle" fill="#fff0d8">2027</text></svg>

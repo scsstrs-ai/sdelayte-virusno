@@ -4,7 +4,7 @@
   window.KVF = function (W) {
     var shade = Iso.shade, hash = Iso.hash, FONT = (window.Kit && Kit.FONT) || "Onest, sans-serif";
     function circ(c, p, r, col) { c.fillStyle = col; c.beginPath(); c.arc(p[0], p[1], r, 0, 7); c.fill(); }
-    function blockRect(x0, y0, x1, y1) { W.block(Math.floor(x0 + 0.01), Math.floor(y0 + 0.01), Math.floor(x1 - 0.01), Math.floor(y1 - 0.01)); }
+    function blockRect(x0,y0,x1,y1) { W.footprint(x0,y0,x1,y1); }
     var F = { circ: circ };
 
     // ——— полы (вызывать внутри W.bakeGround) ———
@@ -34,12 +34,22 @@
     F.rug = function (c, x0, y0, x1, y1, col, edge) {
       W.dia(x0, y0, x1 - x0, y1 - y0, edge || shade(col, -0.2));
       W.dia(x0 + 0.12, y0 + 0.12, x1 - x0 - 0.24, y1 - y0 - 0.24, col);
+      var p=W.iso(x0,y0), w=(x1-x0)*W.TS, h=(y1-y0)*W.TS;
+      c.save();c.translate(p[0],p[1]); c.strokeStyle='#ffe3acbb'; c.lineWidth=1.2;
+      c.strokeRect(7,7,w-14,h-14); c.setLineDash([1,4]);c.strokeRect(10,10,w-20,h-20);
+      c.setLineDash([]);c.translate(w/2,h/2); c.rotate(Math.PI/4);
+      var side=Math.min(w,h)*.35;
+      c.strokeStyle='#ffdea27a'; c.strokeRect(-side/2,-side/2,side,side);c.restore();
     };
     F.floorText = function (c, x, y, text, color) {
       var p = W.iso(x, y);
       c.save(); if (W.flat) c.transform(1, 0, 0, 1, p[0], p[1]); else c.transform(1, 0.5, -1, 0.5, p[0], p[1]);
-      c.font = '800 13px ' + FONT; c.fillStyle = color || 'rgba(28,19,19,.22)'; c.textAlign = 'left'; c.textBaseline = 'middle';
-      c.fillText(text, 0, 0); c.restore();
+      c.font = '600 10px "Onest Local",sans-serif';
+      c.textAlign = 'left'; c.textBaseline = 'middle';
+      var w = Math.min(164, c.measureText(text).width+21);
+      c.fillStyle='#fff2d6cb'; c.beginPath();c.roundRect(0,-13,w,17,4);c.fill();
+      c.fillStyle='#991927';c.fillRect(5,-8,2,7);
+      c.fillStyle=color || '#55202a'; c.fillText(text,11,-4,w-14);c.restore();
     };
 
     // ——— окна на дальних наружных стенах (линии y=0 и x=0) ———
@@ -147,7 +157,7 @@
     };
     F.plant = function (x, y, s, big) {
       s = s || 1;
-      W.block(Math.floor(x), Math.floor(y));
+      W.footprint(x-.2*s, y-.2*s, x+.2*s, y+.2*s);
       W.prop(x + y, function (c) {
         W.shadow(x, y, 0.3 * s, 0.15);
         W.cyl(x, y, 0, 0.2 * s, 14 * s, '#C46A42', '#5A3A28');
@@ -208,7 +218,7 @@
       });
     };
     F.cooler = function (x, y) {
-      W.block(Math.floor(x), Math.floor(y));
+      W.footprint(x-0.22, y-0.22, x+0.22, y+0.22);
       W.prop(x + y, function () {
         W.shadow(x, y, 0.3, 0.15);
         W.box(x - 0.22, y - 0.22, 0, 0.44, 0.44, 30, '#F3F3F1');
@@ -217,7 +227,7 @@
       });
     };
     F.fridge = function (x, y, label, col) {
-      W.block(Math.floor(x), Math.floor(y));
+      W.footprint(x-0.3, y-0.3, x+0.3, y+0.3);
       W.prop(x + y, function () {
         W.shadow(x, y, 0.35, 0.15);
         W.box(x - 0.3, y - 0.3, 0, 0.6, 0.6, 62, col || '#F1F1EE');
@@ -227,7 +237,7 @@
       });
     };
     F.printer = function (x, y) {
-      W.block(Math.floor(x), Math.floor(y));
+      W.footprint(x-0.32, y-0.25, x+0.32, y+0.25);
       W.prop(x + y, function () {
         W.shadow(x, y, 0.35, 0.15);
         W.box(x - 0.32, y - 0.25, 0, 0.64, 0.5, 26, '#D5D8DC');
@@ -238,7 +248,7 @@
       });
     };
     F.tvStand = function (x, y, text) { // экран на ножках, смотрит в +y
-      W.block(Math.floor(x), Math.floor(y));
+      W.footprint(x-0.64, y-0.1, x+0.64, y+0.1);
       W.prop(x + y, function () {
         W.box(x - 0.05, y - 0.05, 0, 0.1, 0.1, 40, '#30353C');
         W.box(x - 0.8, y - 0.06, 36, 1.6, 0.1, 40, '#1C1F24');
@@ -247,7 +257,7 @@
       });
     };
     F.easel = function (x, y, title, lines) {
-      W.block(Math.floor(x), Math.floor(y));
+      W.footprint(x-0.48, y-0.09, x+0.48, y+0.09);
       W.prop(x + y, function () {
         W.box(x - 0.5, y - 0.04, 0, 0.06, 0.06, 66, '#5A4634'); W.box(x + 0.44, y - 0.04, 0, 0.06, 0.06, 66, '#5A4634');
         W.box(x - 0.55, y - 0.03, 22, 1.1, 0.06, 44, '#FFFFFF', { left: '#FAFAF8' });
@@ -268,7 +278,7 @@
       });
     };
     F.coats = function (x, y) {
-      W.block(Math.floor(x), Math.floor(y));
+      W.footprint(x-0.37, y-0.27, x+0.37, y+0.27);
       W.prop(x + y, function (c) {
         W.shadow(x, y, 0.25, 0.15);
         W.cyl(x, y, 0, 0.03, 64, '#5A4634');
@@ -277,7 +287,7 @@
       });
     };
     F.pallet = function (x, y, col, h) {
-      W.block(Math.floor(x), Math.floor(y));
+      W.footprint(x-0.42, y-0.42, x+0.42, y+0.42);
       W.prop(x + y, function () {
         W.shadow(x, y, 0.45, 0.15);
         W.box(x - 0.42, y - 0.42, 0, 0.84, 0.84, 5, '#B98A5A');
@@ -302,7 +312,7 @@
       })(yy);
     };
     F.machine = function (x, y, label, col) {
-      W.block(Math.floor(x), Math.floor(y), Math.floor(x + 0.99), Math.floor(y));
+      W.footprint(x+.05,y+.1,x+.95,y+.9);
       W.prop(x + 1 + y + 0.5, function () {
         W.shadow(x + 0.5, y + 0.5, 0.6, 0.15);
         W.box(x + 0.05, y + 0.1, 0, 0.9, 0.8, 44, col || '#5B6B80');
@@ -330,7 +340,7 @@
     };
     // стенд бьюти-завода «Роса» (ROSA LAB)
     F.beautyStand = function (x, y) {
-      W.block(Math.floor(x - 0.6), Math.floor(y - 0.4), Math.floor(x + 0.6), Math.floor(y + 0.4));
+      W.footprint(x-.9,y-.52,x+.9,y+.52);
       W.prop(x + y + 0.5, function (c) {
         W.shadow(x, y, 0.98, 0.14);
         W.box(x - 0.9, y - 0.52, 0, 1.8, 1.04, 18, '#EFE6DC', { top: '#FAF7F2', left: '#E6DBD0', right: '#D4C7BA' });
@@ -352,7 +362,7 @@
     // наряженная офисная ёлочка
     F.miniTree = function (x, y, s) {
       s = s || 1;
-      W.block(Math.floor(x), Math.floor(y));
+      W.footprint(x-.26*s, y-.26*s, x+.26*s, y+.26*s);
       W.prop(x + y + 0.1, function (c) {
         var p = W.iso(x, y, 0);
         W.shadow(x, y, 0.42 * s, 0.16);

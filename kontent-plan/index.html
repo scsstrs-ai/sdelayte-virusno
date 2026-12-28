@@ -1,23 +1,21 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Контент-план · Сделайте вирусно</title>
 <meta name="description" content="Головоломка про новогодний контент-план: раскладывайте рилс, сторис, карусели и&nbsp;эфиры до&nbsp;курантов.">
-<meta name="theme-color" content="#7B1515">
+<meta name="theme-color" content="#861624">
 <link rel="icon" href="../kit/icon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800&display=swap">
 <link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../kit/december.css">
 </head>
-<body>
+<body class="arcade">
 <div class="kit-wrap fill">
   <header class="kit-top" id="kitTop"></header>
   <div class="kit-stats" id="kitStats"></div>
   <main class="kit-stage" id="stage"><canvas id="cv" aria-label="Таблица контент-плана: восемь рубрик, семь дней новогодней недели"></canvas></main>
-  <p class="kit-hint">Перетащите публикацию из&nbsp;бэклога в&nbsp;таблицу или&nbsp;нажмите на&nbsp;неё, а&nbsp;потом на&nbsp;клетку. Заполненная рубрика или&nbsp;день уходят в&nbsp;публикацию. <kbd>Esc</kbd> прячет игру.</p>
+  <p class="kit-hint">Перетащите пост в&nbsp;план или выберите его и&nbsp;нажмите на&nbsp;клетку. Заполните строку или столбец, чтобы опубликовать посты. <kbd>Esc</kbd> прячет игру.</p>
 </div>
 <script src="../kit/kit.js"></script>
 <script>
@@ -30,16 +28,16 @@
   var RUBS = ['Охватные', 'Продающие', 'Вовлекающие', 'Экспертные', 'Имиджевые', 'Полезные', 'Отзывы и UGC', 'Ситуативные'];
   var LETTERS = 'ABCDEFGHI';
   var FMT = {
-    post:   { n: 'Пост',           c: '#2F5BD3', w: 9,   d: 'картинка и текст', cells: [[0,0]] },
-    story:  { n: 'Сторис',         c: '#FF7A2F', w: 10,  d: 'вертикальная, живёт сутки', cells: [[0,0],[0,1]] },
-    reels:  { n: 'Рилс',           c: '#7B1515', w: 9,   d: 'вертикальное видео', cells: [[0,0],[0,1],[0,2]] },
-    car:    { n: 'Карусель',       c: '#8E44D8', w: 7,   d: 'слайды листают вбок', cells: [[0,0],[1,0],[2,0]] },
+    post:   { n: 'Пост',           c: '#405585', w: 9,   d: 'картинка и текст', cells: [[0,0]] },
+    story:  { n: 'Сторис',         c: '#cc5834', w: 10,  d: 'вертикальная, живёт сутки', cells: [[0,0],[0,1]] },
+    reels:  { n: 'Рилс',           c: '#861624', w: 9,   d: 'вертикальное видео', cells: [[0,0],[0,1],[0,2]] },
+    car:    { n: 'Карусель',       c: '#764470', w: 7,   d: 'слайды листают вбок', cells: [[0,0],[1,0],[2,0]] },
     live:   { n: 'Эфир',           c: '#380C13', w: 6,   d: 'горизонтальное видео', cells: [[0,0],[1,0]] },
-    long:   { n: 'Лонгрид',        c: '#1E9E62', w: 6,   d: 'дочитают трое', cells: [[0,0],[1,0],[0,1],[1,1]] },
-    ugc:    { n: 'UGC-креатор',    c: '#D6336C', w: 6,   d: 'снимает на телефон, как умеет', rot: true, cells: [[1,0],[2,0],[0,1],[1,1]] },
-    give:   { n: 'Розыгрыш',       c: '#E0A800', w: 5,   d: 'подписка, репост, отписка', rot: true, cells: [[0,0],[1,0],[2,0],[1,1]] },
+    long:   { n: 'Лонгрид',        c: '#266652', w: 6,   d: 'дочитают трое', cells: [[0,0],[1,0],[0,1],[1,1]] },
+    ugc:    { n: 'UGC-креатор',    c: '#bc425e', w: 6,   d: 'снимает на телефон, как умеет', rot: true, cells: [[1,0],[2,0],[0,1],[1,1]] },
+    give:   { n: 'Розыгрыш',       c: '#b76920', w: 5,   d: 'подписка, репост, отписка', rot: true, cells: [[0,0],[1,0],[2,0],[1,1]] },
     collab: { n: 'Коллаб',         c: '#5B6B80', w: 6,   d: 'два бренда в одном посте', rot: true, cells: [[0,0],[0,1],[1,1]] },
-    mara:   { n: 'Марафон',        c: '#16A3B8', w: 2,   d: 'пять дней подряд', cells: [[0,0],[1,0],[2,0],[3,0],[4,0]] },
+    mara:   { n: 'Марафон',        c: '#238488', w: 2,   d: 'пять дней подряд', cells: [[0,0],[1,0],[2,0],[3,0],[4,0]] },
     spec:   { n: 'Спецпроект',     c: '#A0522D', w: 3,   d: 'согласуют до марта', rot: true, cells: [[0,0],[0,1],[0,2],[1,2],[2,2]] },
     bf:     { n: 'Новогодний спецпроект', c: '#380C13', w: 1.2, d: 'главный релиз до курантов', cells: [[0,0],[1,0],[2,0],[0,1],[1,1],[2,1],[0,2],[1,2],[2,2]] }
   };
@@ -48,18 +46,18 @@
     'Ира: «Лучше один ролик со смыслом, чем три ради галочки».',
     'Руслан: «Охват вижу. А с маркировкой всё чисто?»',
     'Ира: «Дайте людям выдохнуть хотя бы после боя курантов».',
-    'Руслан: «В субботу второй числа? У меня кортизол скакнул».',
-    'Ира: «Если всё влезает без боли — план хороший».'
+    'Руслан: «Второго января в восемь утра? Я ещё первое не закончил».',
+    'Ира: «Если в план поместился выходной, берём».'
   ];
   var OVER = [
-    'Руслан: «На 31 декабря пусто. Значит, без охватов».',
+    'Руслан: «А давайте уберём один пост? Никогда раньше этого не говорил».',
     'Ира: «Хотели уместить весь январь в одну неделю — не вышло».',
-    'Руслан: «Свернём всё в одну сторис-поздравление, и дело с концом».',
+    'Руслан: «Можно я поздравлю всех в одной сторис?».',
     'Ира: «Спецпроект подождёт до 2 января. Сейчас важнее гирлянда».'
   ];
   var TABS = [
     { n: 'Контент-план_январь' },
-    { n: 'Медиаплан_2027', t: 'Медиаплан проверяют на правила с 1 января' },
+    { n: 'Медиаплан_2027', t: 'В январском плане проверяют размещения' },
     { n: 'Отчёт_до_курантов', t: 'Файл открыт у Иры. Только чтение' }
   ];
 
@@ -149,7 +147,7 @@
       Object.keys(set).forEach(function (k) { k = +k; var cell = S.board[k]; if (cell) fx.push({ k: k, t: cell.t, t0: now }); S.board[k] = null; });
       var names = L.r.map(function (y) { return '«' + RUBS[y] + '»'; }).concat(L.c.map(function (x) { return DAYS[x] + ' ' + DATES[x]; }));
       var msg;
-      if (fri) msg = '31 декабря закрыто: охват ×2';
+      if (fri) msg = 'План на 31 декабря готов. Охват ×2';
       else if (n === 1 && L.r.length) msg = 'Рубрика «' + RUBS[L.r[0]] + '» закрыта на неделю';
       else if (n === 1) msg = DAYS[L.c[0]] + ' ' + DATES[L.c[0]] + ': день закрыт';
       else msg = 'Закрыто сразу: ' + names.join(', ');
@@ -159,6 +157,12 @@
       else if (Math.random() < 0.3) K.toast(K.rand(PALYCH), 3200);
       popup = { text: '+' + K.fmt(gain), t0: now };
     } else S.combo = 0;
+    var mission = S.score >= 1500 && K.get('kv:run:dvor:d1',null)?.f;
+    if (mission && mission.took && S.reached !== mission._t0) {
+      S.reached = mission._t0;
+      K.played(KEY,S.score);
+      K.toast('Ксюша ждёт у беседки. Можно вернуться во двор!',3500);
+    }
     if (S.tray.every(function (t) { return !t; })) refill();
     if (!S.tray.some(canPlace)) S.over = true;
     save(); hud(); dirty = true;
@@ -169,7 +173,7 @@
     var r = K.record(KEY, S.score, 'охват ' + K.fmt(S.score));
     K.del(SKEY);
     hud();
-    K.card({ stamp: r.isNew ? 'Новый рекорд' : 'План сорван', title: 'Контент-план не влез', text: K.rand(OVER),
+    K.card({ stamp: r.isNew ? 'Новый рекорд' : 'План сорван', title: 'В плане нет места', text: K.rand(OVER),
       nums: [['Охват', K.fmt(S.score)], ['Закрыто', S.lines], ['Рекорд', K.fmt(r.best)]],
       btns: [['Новый план', newGame]] });
   }
@@ -195,7 +199,7 @@
   var cv = document.getElementById('cv'), ctx = cv.getContext('2d'), stage = document.getElementById('stage');
   var dpr = 1, cs = 40, W = 0, H = 0, RN = 24, RUB = 90, FXH = 30, LH = 18, HH = 30, TB = 26, bx = 0, by = 0, sheetH = 0;
   var trayY = 0, slotW = 0, trayH = 0, ts = 0, labelH = 20, dirty = true, tok = {};
-  var SH = { bg: '#FFFFFF', line: '#E2E4E8', head: '#F3F4F6', headInk: '#5F6670', ink: '#202124', sel: '#1E8E4E', fri: '#1C1313' };
+  var SH = { bg: '#fffdf7', line: '#e2d6c7', head: '#f7e8d6', headInk: '#74454a', ink: '#42131b', sel: '#236251', fri: '#811524' };
   function readTok() { tok = { muted: K.tok('muted'), red: K.tok('red'), ink: K.tok('panel-ink'), soft: K.tok('soft'), cell: K.tok('cell') }; dirty = true; }
   function layout() {
     var st = getComputedStyle(stage);
@@ -430,7 +434,7 @@
     ctx.strokeStyle = 'rgba(0,0,0,.12)'; ctx.lineWidth = 1; rr(0.5, 0.5, W - 1, sheetH - 1, 10); ctx.stroke();
 
     // бэклог
-    txt('Бэклог публикаций', 2, trayY - 1, '700 11px ' + K.FONT, tok.muted, 'left');
+    txt('Запас публикаций', 2, trayY - 1, '700 11px ' + K.FONT, tok.muted, 'left');
     for (var i = 0; i < 3; i++) {
       var sx = i * slotW, p = S.tray[i];
       if (sel === i && p) { ctx.fillStyle = tok.soft; rr(sx + 3, trayY + 6, slotW - 6, trayH + labelH - 6, 12); ctx.fill(); ctx.strokeStyle = tok.red; ctx.lineWidth = 2; ctx.stroke(); }
@@ -507,7 +511,7 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { dirty = true; });
   requestAnimationFrame(loop);
   if (!K.get('seen:' + KEY, false)) {
-    K.card({ stamp: 'Беседка', title: 'Контент-план', text: 'Предновогодняя неделя 28.12–03.01, а план пустой. Перетаскивайте рилс, сторис, карусели и эфиры из бэклога в таблицу. Как только рубрика или день заполнены целиком, они уходят в публикацию. Четверг 31.12 даёт двойной охват.',
+    K.card({ stamp: 'Беседка', title: 'Контент-план', text: 'До праздника четыре дня. У Ксюши гора постов и пустой план на неделю с 28 декабря по 3 января. Перетаскивайте посты в таблицу. Заполните день или рубрику целиком, чтобы освободить клетки. За 31 декабря получите двойной охват.',
       btns: [['Начать', function () { K.set('seen:' + KEY, true); }]] });
   }
   window.__g = { get S() { return S; }, place: place, fits: fits, canPlace: canPlace, newGame: newGame, FMT: FMT,
