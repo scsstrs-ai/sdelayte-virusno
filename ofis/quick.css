@@ -138,3 +138,89 @@ body:has(#layer:not([hidden])) #tools{visibility:hidden}
  #panel .answers button{min-height:41px;padding:6px 9px;font-size:14px}
  .answers{gap:5px}
 }
+
+/* Завод «Роса». Короткий пролог, разговор и последствия одного ответа. */
+.sasha #meter [data-gain="10"]:after{content:"★"}
+.sasha #meter [data-gain="-10"]{background:#ffeedc}
+.sasha #meter [data-gain="-10"]:after{content:"−"}
+.sasha #pins .beacon[data-target=desk_phone] i{font-size:0}
+.sasha #pins .beacon[data-target=desk_phone] i:after{content:"☎";font:20px Arial}
+.opening #world header,.opening #world footer{display:none}
+.sasha:has(#layer:is(.decision,.response):not([hidden])) #world footer{display:none}
+#layer #readFurther{left:12px;right:auto;top:calc(64px + env(safe-area-inset-top));padding:9px 10px}
+@media(max-width:760px) and (orientation:portrait){
+ #layer #readFurther{left:7px;right:auto;top:calc(8px + env(safe-area-inset-top));font-size:12px}
+}
+#layer.intro{background:linear-gradient(95deg,#3d07111f,#440410b0)}
+#layer.intro #panel{background:linear-gradient(140deg,#7c111e,#440611);color:var(--cream);border:1px solid #ffc58055}
+#layer.intro .who{padding:0}
+#layer.intro .who small{color:#ffce9a}
+#layer.intro .who canvas{border:2px solid var(--apricot)}
+#layer.intro #title{font:400 clamp(40px,4vw,58px)/1 var(--font-display);color:var(--apricot);margin:20px 0 16px}
+#layer.intro p{font-size:16px;line-height:1.43;text-wrap:pretty}
+#layer.intro .rules{margin-top:16px;background:#ffffff10;border-radius:16px;padding:13px 16px;font-size:14px;line-height:1.43;color:#ffdbad}
+.step{margin-top:18px}
+.step button{width:100%;display:flex;align-items:center;justify-content:center;gap:12px;border-radius:18px;min-height:54px;padding:12px 15px;font-size:16px;font-weight:650;color:var(--cream);background:var(--wine)}
+#begin{color:var(--plum);background:var(--apricot)}
+#introAlt{display:block;margin:5px auto -10px;color:#ffe4c2;min-height:42px}
+#layer.decision #title{font:400 clamp(37px,3vw,45px)/1.03 var(--font-display);color:var(--wine);margin:15px 0}
+#panel .lead p,#panel .speech p,#panel .bridge p,#panel p.prompt{font-size:16px;line-height:1.34;margin:0 0 9px;text-wrap:pretty}
+#panel p.prompt{font-size:18px;font-weight:550;letter-spacing:-.015em;margin-bottom:16px}
+#panel .lead strong,#panel .speech strong,#panel .bridge strong{color:var(--wine);font-size:.91em;margin-right:4px}
+#panel p.mine strong{color:#32634b}
+#panel p.direction{font-style:italic;font-size:14px;color:#83513c}
+#panel .note{font-size:12px;display:block;margin-top:11px;color:#855543}
+#layer.response #title{display:flex;align-items:center;gap:12px;font:600 17px 'Onest Local',Arial,sans-serif;margin:18px 0 15px;color:var(--wine)}
+#layer.response #title b{font:700 21px 'Onest Local',Arial,sans-serif;border-radius:20px;padding:4px 13px;animation:point-in .32s ease-out}
+.plus{background:#d8edd5;color:#1c573a}
+.minus{background:#ffdfd5;color:#8c1a20}
+.bridge{background:#f3e6d4;border-radius:16px;padding:14px 16px;margin-top:16px}
+#panel .bridge p{font-size:15px}
+#panel .bridge p:last-child{margin-bottom:0}
+.epilogue{font-size:13px;font-weight:600;margin-bottom:10px;text-transform:uppercase;letter-spacing:.04em;color:#993f20}
+.cardCaption{font:400 38px/1.1 var(--font-display);color:var(--wine);padding:2px 48px 14px 3px}
+@media(hover:hover){
+ #continue:hover{background:var(--plum)}
+ #begin:hover{background:#ffdfa4}
+ #introAlt:hover{text-decoration:underline}
+}
+@media(max-width:760px){
+ #layer.intro #panel{padding:19px 20px max(20px,env(safe-area-inset-bottom))}
+ #layer.intro #title{font-size:39px;margin:15px 0}
+ #layer.intro p{font-size:15px;line-height:1.36;margin-bottom:9px}
+ #layer.decision #title{font-size:35px;margin:12px 0}
+ #panel .lead p,#panel .speech p,#panel .bridge p{font-size:15px}
+ #panel p.prompt{font-size:16px;margin-bottom:13px}
+ .step{margin-top:14px}
+ .step button{min-height:49px;font-size:15px}
+ .sasha #objective small{font-size:12px;margin-right:9px}
+ .sasha #objective b{font-size:14px}
+}
+@media(max-height:720px),(max-width:360px){
+ #layer:is(.decision,.response,.intro) #panel{padding:15px 16px max(16px,env(safe-area-inset-bottom))}
+ #layer:is(.decision,.response,.intro) .who canvas{width:45px;height:45px}
+ #layer:is(.decision,.response) .who strong{font-size:16px}
+ #layer:is(.decision,.response) .who small{font-size:12px}
+ #layer.intro #title,#layer.decision #title{font-size:33px;margin:10px 0}
+ #layer.intro p,#panel .lead p,#panel .speech p,#panel .bridge p,#layer.intro .rules{font-size:14px;margin-bottom:7px;line-height:1.3}
+ #panel p.prompt{font-size:15px;margin-bottom:10px}
+ #layer.response #title{margin:10px 0}
+ #layer.response #panel :is(.speech,.bridge) p{margin-bottom:4px}
+ .epilogue{margin-bottom:6px}
+ .bridge,#layer.intro .rules{padding:10px 12px;margin-top:10px}
+ #layer.decision .answers{gap:6px}
+ #layer.decision .answers button{font-size:14px;padding:8px 10px;min-height:44px;gap:8px}
+ .step{margin-top:11px}
+ .step button{min-height:44px}
+ #introAlt{margin-top:0}
+ .cardCaption{font-size:31px;padding-bottom:11px}
+}
+@media(max-width:375px){
+ .sasha #objective small{display:none}
+ .sasha #objective b{font-size:15px}
+ #panel .note{font-size:11px;margin-top:8px}
+}
+@media(max-height:560px) and (orientation:landscape){
+ #layer.intro #panel,#layer.decision #panel,#layer.response #panel{max-height:96dvh;width:min(77vw,610px)}
+ #layer.intro #title,#layer.decision #title{font-size:30px}
+}

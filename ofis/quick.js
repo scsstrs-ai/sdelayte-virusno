@@ -6,61 +6,14 @@ const $=id=>document.getElementById(id), K=Kit;
 const params=new URLSearchParams(location.search);
 const role=params.get('side'), factory=role==='client', hero=factory?'Саша':'Женя';
 const other=factory?'agency':'client', otherName=factory?'Женю':'Сашу';
-const threshold=70, key='quick:1:'+role;
+const script=KV.quickSasha;
+const threshold=factory?30:70, maxScore=factory?50:100;
+const key=factory?'quick:2:client':'quick:1:agency';
 const challenge=params.get('beat');
-const rival=/^(?:[0-9]0|100)$/.test(challenge)?Number(challenge):null;
-const rounds=factory?[
-  {
-    id:'danya', go:'К Дане', job:'Ведёт соцсети',
-    line:'Саш, Ника звонила. В январе в этом канале реклама под запретом. Угадай, что я поставил на 3 января?',
-    clue:'В очереди · Ролик «Росы» с промокодом ДАНЯ',
-    options:[
-      ['Убери слово «реклама»',0,'Убрал. А промокод переименовать в НЕ_РЕКЛАМА?'],
-      ['Сними пост с таймера. Ролик пригодится в VK',20,'Снял. Пульс снова двузначный.'],
-      ['Удали пост вместе с исходниками',10,'Удалил. А у нас запасной Даня есть? Этот плачет.']
-    ]
-  },
-  {
-    id:'veronika', go:'К Веронике', job:'Главный технолог',
-    line:'Даня просил сказать в камеру «Этот крем — база». Я спросила, какая именно. Он лёг. Переснимаем?',
-    clue:'Дубль № 1 · «Эмульсионная, что ли?»',
-    options:[
-      ['Оставим этот дубль вместе со смехом Дани',20,'У нас первый комментарий. «Можно ещё с этой женщиной?» Это Даня.'],
-      ['Давайте по бумажке. «Нежность в каждом…»',10,'…тюбике. А можно я вернусь в лабораторию? Там я ещё личность.'],
-      ['А давайте вы станцуете в костюме тюбика?',0,'Хорошо. А вы в костюме крышечки.']
-    ]
-  },
-  {
-    id:'zhanna', go:'К Жанне', job:'Юрист',
-    line:'Мы просто подарили Миле крем. Почему она просит продлить дедлайн?',
-    clue:'На открытке · «С Новым годом! Ждём три сторис до 18:00»',
-    options:[
-      ['Дадим ей до завтра',0,'А на день рождения мы ей что подарим? Испытательный срок?'],
-      ['Предложим ей отдельную платную съёмку',10,'Она согласна. Осталось познакомить эту идею с бюджетом.'],
-      ['Извинимся. Подарок её, постов не ждём',20,'Она обрадовалась. Крем уже у мамы. Мама тоже переживала за дедлайн.']
-    ]
-  },
-  {
-    id:'inna', go:'К Инне', job:'Финансовый директор',
-    line:'Саш, сколько уже заплатили блогерам? Только быстро. Сейчас мой припев.',
-    clue:'Блогеры · Лере 30 000 ₽, Косте 40 000 ₽. Караоке · 35 000 ₽.',
-    options:[
-      ['105 000 ₽',0,'Я польщена. Но пока я пою для души.'],
-      ['70 000 ₽',20,'Всё верно. А теперь отойди от колонки.'],
-      ['40 000 ₽',10,'Это только Костя. Леру ты забыла. Она сейчас на бэк-вокале.']
-    ]
-  },
-  {
-    id:'polina', go:'К директору', job:'Генеральный директор',
-    line:'Сашенька, вижу, ролик разлетелся. А сколько тюбиков у нас купили?',
-    clue:'1 200 просмотров · 70 в корзине · 18 оплачено',
-    options:[
-      ['Семьдесят. Уже в корзине!',0,'У меня в корзине яхта, Сашенька. Вы видите у меня яхту?'],
-      ['Пока знаю только про 1 200 просмотров',10,'Я тоже посмотрела. Причём шесть раз.'],
-      ['Восемнадцать. И все оплачены',20,'Уже девятнадцать. Сашенька, а промокод ДАНЯ ещё действует?']
-    ]
-  }
-]:[
+const rival=(factory?/^-?(10|30|50)$/:/^(?:[0-9]0|100)$/).test(challenge)?Number(challenge):null;
+const number=n=>String(n).replace('-','−');
+const delta=n=>(n>=0?'+':'')+number(n);
+const rounds=factory?script.rounds:[
   {
     id:'alina', go:'К Алине', job:'Работает с блогерами',
     line:'Блогер снял распаковку нашего крема. В кадре он, ёлка и крем. Чужой. До выхода час.',
@@ -116,13 +69,15 @@ const rounds=factory?[
 const previous=K.get(key,null);
 let picks=Array.isArray(previous?.picks)&&previous.picks.length<=rounds.length&&
   previous.picks.every(i=>Number.isInteger(i)&&i>=0&&i<3)?previous.picks:[];
+let introduced=!factory||picks.length>0||previous?.introduced===true;
+let phase=previous?.phase==='reply'&&picks.length?'reply':'map';
 const done=()=>picks.length===rounds.length;
 const reply=i=>rounds[i].options[picks[i]];
 const total=()=>picks.reduce((sum,_,i)=>sum+reply(i)[1],0);
 const current=()=>rounds[picks.length];
 const stage=$('stage'), cv=$('cv'), layer=$('layer'), panel=$('panel');
 const blocked=()=>!layer.hidden||K.bossOn()||K.cardOpen();
-const {W,npcs,looks}=KV.quarter(stage,cv,{blocked,onTalk:talk,placeOffer:position});
+const {W,npcs,looks}=KV.quarter(stage,cv,{blocked,onTalk:talk,onSpot:talk,placeOffer:position});
 const p=W.player;
 p.look=looks[role];
 W.spots.forEach(s=>s.off=true);
@@ -130,7 +85,28 @@ npcs.polina.name='Полина Викторовна';
 const spawn=factory?[5.5,13]:[62,8.5];
 const safe=pos=>Array.isArray(pos)&&pos.length===2&&pos.every(Number.isFinite)&&W.free(...pos);
 [p.x,p.y]=safe(previous?.position)?previous.position:spawn;
-const target=()=>done()?null:npcs[current().id];
+const phone={id:'desk_phone',name:'Телефон Саши',x:3.1,y:12.12,tx:3.15,ty:10.98,tz:43,hr:.58};
+if(factory){
+  document.body.classList.add('sasha');
+  W.spots.push(phone);
+  // Алина заехала на завод за подарками. Подход у левого края стола.
+  Object.assign(npcs.alina,{x:12.9,y:16.3,ax:11.9,ay:16.4,face:1,flip:-1});
+  W.prop(10001,ctx=>{
+    const [x,y]=W.iso(3.12,11.25,39);
+    ctx.save();ctx.translate(x,y);
+    ctx.rotate(-.2+(!K.reduced&&!phone.off?Math.sin(W.t*28)*.09:0));
+    ctx.fillStyle='#421221';W.rr(ctx,-7,-12,14,24,3);ctx.fill();
+    ctx.fillStyle=phone.off?'#d5ab94':'#ffcb76';ctx.fillRect(-5,-9,10,16);ctx.restore();
+  });
+  W.prop(10002,()=>{
+    for(const [x,y,h,c] of [[13.45,17.25,15,'#a3232e'],[13.98,17.05,20,'#326651'],[14.45,17.36,11,'#a3232e']]){
+      W.box(x,y,25,.39,.36,h,c);
+      W.box(x,y,25+h,.42,.38,3,'#f9be70');
+      W.box(x,y+.01,25,.075,.39,h+4,'#ffdfa2');
+    }
+  });
+}
+const target=()=>done()?null:current().spot?phone:npcs[current().id];
 const arrow='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>';
 const closeButton='<button id="dismiss" aria-label="Вернуться на карту">×</button>';
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
@@ -140,7 +116,7 @@ const portrait=(el,id)=>{
   W.person(c,21,58,looks[id]||npcs[id].look,{face:1,flip:1});c.restore();
   KV.portrait(el,id);
 };
-$('places').outerHTML='<div id="scoreboard"><div><strong id="points"></strong><small>Повышение от 70</small></div><div id="meter"></div></div>';
+$('places').outerHTML='<div id="scoreboard"><div><strong id="points"></strong><small>Повышение от '+threshold+'</small></div><div id="meter"></div></div>';
 $('guide').remove();
 $('identity').setAttribute('aria-label','Меню игры и выбор роли');
 $('identity').querySelector('span').innerHTML=hero+'<small>Меню ↓</small>';
@@ -175,15 +151,15 @@ addEventListener('keydown',unlock);
 document.addEventListener('visibilitychange',sound);
 sound();
 function save(){
-  K.set(key,{picks,position:[p.x,p.y],summary:done()?total()+' из 100':'Встреча '+(picks.length+1)+' из 5',
+  K.set(key,{picks,phase,introduced,position:[p.x,p.y],summary:done()?number(total())+' из '+maxScore:'Встреча '+(picks.length+1)+' из 5',
     task:done()?'Посмотреть результат':current().go,end:done()});
   K.set('quick:1:last',role);
 }
 function position(){
   const n=target();
   if(!n||blocked())return;
-  const [u,v]=W.iso(n.x,n.y,0);
-  const [x,y]=W.toScreen(u,v-(n.pose==='sit'?61:75));
+  const [u,v]=W.iso(n.tx??n.x,n.ty??n.y,n.tz||0);
+  const [x,y]=W.toScreen(u,v-(n===phone?23:n.pose==='sit'?61:75));
   const w=pin.offsetWidth,h=pin.offsetHeight;
   const top=clamp(y-h,10,W.vh-h-12);
   const tools=$('tools');
@@ -202,20 +178,26 @@ function lineOfReply(){
 }
 function paint(){
   const score=total();
-  $('points').textContent=score+' / 100';
+  $('points').textContent=number(score)+' / '+maxScore;
   $('meter').innerHTML=rounds.map((_,i)=>'<i'+(i<picks.length?' data-gain="'+reply(i)[1]+'"':'')+'></i>').join('');
-  $('scoreboard').setAttribute('aria-label',score+' из 100. Решений принято '+picks.length+' из 5.');
+  $('scoreboard').setAttribute('aria-label',number(score)+' из '+maxScore+'. Решений принято '+picks.length+' из 5.');
+  phone.off=picks.length>0;
   W.objective=target();
   pin.hidden=done();
   if(!done()){
-    pin.dataset.target=current().id;
+    pin.dataset.target=target().id;
     pin.querySelector('span').textContent=target().name;
     pin.setAttribute('aria-label',current().go);
   }
   if(!picks.length){
-    const lead=rival!==null?'Вызов от друга · '+rival+' из 100':(factory?'Завод «Роса»':'Агентство «Родные»')+' · 26 декабря';
-    report.innerHTML='<div><small>'+lead+'</small><span>Ты '+hero+'. '+
-      (factory?'Спаси запуск крема':'Спаси кампанию «Росы»')+' за пять решений.</span></div>';
+    const lead=rival!==null?'Вызов от друга · '+number(rival)+' из '+maxScore:(factory?'Завод «Роса»':'Агентство «Родные»')+' · 26 декабря';
+    report.innerHTML='<div><small>'+lead+'</small><span>'+
+      (factory?script.first:'Ты Женя. Спаси кампанию «Росы» за пять решений.')+'</span></div>';
+  }else if(factory){
+    const i=picks.length-1;
+    const [,gain]=reply(i);
+    const line=done()?verdict():rounds[i].bridge[0][1];
+    report.innerHTML='<div><small><b>'+delta(gain)+'</b> '+rounds[i].chapter+'</small><span>'+line+'</span></div>';
   }else{
     report.innerHTML=lineOfReply();
     portrait(report.querySelector('canvas'),rounds[picks.length-1].id);
@@ -229,15 +211,16 @@ function walk(){
   if(blocked())return;
   if(done())return result();
   cv.focus({preventScroll:true});
-  if(!W.goNpc(target()))K.toast('Подойди со стороны двери.');
+  if(!(target()===phone?W.goSpot(phone):W.goNpc(target())))K.toast('Подойди со стороны двери.');
 }
 pin.onclick=next.onclick=walk;
 function show(kind,html,n){
   stop();
   W.speaker=n||null;W.spaceAbove=W.vh;
-  W.o.portraitOffset=n?()=>innerWidth<=760?[0,panel.offsetHeight/2-42]:[panel.offsetWidth/2,0]:null;
+  W.o.portraitOffset=n?()=>innerWidth<=760&&innerHeight>560?
+    [0,panel.offsetHeight/2-(factory?0:42)]:[panel.offsetWidth/2,0]:null;
   panel.innerHTML=closeButton+html;
-  $('dismiss').onclick=close;
+  $('dismiss').onclick=()=>{close();if(factory){phase='map';save()}};
   layer.className=kind;layer.hidden=false;$('world').inert=true;
   panel.scrollTop=0;panel.focus({preventScroll:true});
 }
@@ -249,9 +232,10 @@ function talk(n){
   if(blocked())return;
   if(n!==target()){
     const aside=['У меня обед. С ноября.','Всё, что срочно, я уже загадала.','Можно я просто постою у ёлки?'];
-    K.toast(aside[picks.length%3]+(done()?'':' Тебя ждёт '+target().name+'.'));return;
+    K.toast(aside[picks.length%3]+(done()?'':target()===phone?' У тебя телефон звонит!':' Тебя ждёт '+target().name+'.'));return;
   }
   const q=current();
+  if(factory)return askSasha(q,n);
   show('question',
     '<div class="who"><canvas width="162" height="162"></canvas><div><strong>'+n.name+
     '</strong><small>'+q.job+' · '+(picks.length+1)+' из 5</small></div></div>'+
@@ -271,14 +255,109 @@ function talk(n){
   });
 }
 
+
+// Короткий пролог. Переходы идут по нажатию, камера не задерживает игрока.
+let phoneAudio;
+function ring(){
+  if(!music||K.bossOn()||document.hidden||!window.AudioContext)return;
+  try{
+    phoneAudio??=new AudioContext();
+    const ctx=phoneAudio;
+    for(const offset of [.04,.33])for(const hz of [440,480]){
+      const oscillator=ctx.createOscillator(),gain=ctx.createGain(),at=ctx.currentTime+offset;
+      oscillator.frequency.value=hz;
+      oscillator.connect(gain).connect(ctx.destination);
+      gain.gain.setValueAtTime(0,at);
+      gain.gain.linearRampToValueAtTime(.026,at+.025);
+      gain.gain.setValueAtTime(.026,at+.13);
+      gain.gain.linearRampToValueAtTime(0,at+.21);
+      oscillator.start(at);oscillator.stop(at+.22);
+    }
+  }catch{ /* Значок входящего звонка виден и без звука. */ }
+}
+function startDay(){
+  W.o.cameraCue=null;introduced=true;
+  document.body.classList.remove('opening');
+  close();save();paint();if(!picks.length)ring();
+  next.focus({preventScroll:true});
+}
+function intro(index=0){
+  const frame=script.intro[index];
+  document.body.classList.add('opening');
+  show('intro',
+    '<div class="who"><canvas width="210" height="210"></canvas><div><strong>26 декабря · 09:00</strong>'+
+    '<small>Завод «Роса» · Маркетинг</small></div></div>'+
+    '<h2 id="title">'+frame.title+'</h2>'+
+    frame.copy.map(s=>'<p>'+s+'</p>').join('')+
+    (index?'<div class="rules">'+script.rules+' Можно один раз ошибиться. Мы же все люди. Особенно в декабре.</div>':'')+
+    '<div class="step"><button id="begin">'+frame.button+arrow+'</button></div>'+
+    '<button id="introAlt">'+(index?'← Назад':'Пропустить знакомство')+'</button>');
+  $('dismiss').hidden=true;
+  portrait(panel.querySelector('canvas'),'client');
+  $('begin').onclick=index?startDay:()=>intro(1);
+  $('introAlt').onclick=index?()=>intro():startDay;
+  const from=index?[W.cam.x,W.cam.y]:W.iso(34.5,10.5);
+  const to=index?W.iso(22,11.1):W.iso(5.4,12.7);
+  let time=0;
+  W.o.cameraCue=dt=>{
+    time+=dt;
+    const u=K.reduced?1:Math.min(1,time/(index?1.2:2.5));
+    const eased=u*u*(3-2*u);
+    W.zoom=W.baseZoom*(1+(index ? .34 : .1)*eased);
+    const bottom=innerWidth<=760&&innerHeight>560;
+    const offset=(panel.offsetWidth+32)/2/W.zoom;
+    W.cam.x=from[0]+(to[0]-from[0]+(bottom?0:offset))*eased;
+    W.cam.y=from[1]+(to[1]-from[1]+(bottom?panel.offsetHeight/2/W.zoom:0))*eased;
+  };
+}
+const speaker=id=>id==='client'?'Саша':npcs[id].name;
+function dialogue(lines){
+  return lines.map(([id,text])=>id?
+    '<p class="'+(id==='client'?'mine':'theirs')+'"><strong>'+speaker(id)+'</strong> — '+text+'</p>':
+    '<p class="direction">'+text+'</p>').join('');
+}
+function byline(q,i){
+  return '<div class="who"><canvas width="150" height="150"></canvas><div><strong>'+speaker(q.id)+
+    '</strong><small>'+q.job+' · '+(i+1)+' из 5</small></div></div>';
+}
+function askSasha(q,n){
+  show('question decision',byline(q,picks.length)+
+    '<h2 id="title">'+q.chapter+'</h2>'+
+    (q.lead?'<div class="lead">'+dialogue(q.lead)+'</div>':'')+
+    '<p class="prompt">'+q.line+'</p>'+
+    '<div class="answers">'+q.options.map(([option],i)=>'<button data-pick="'+i+'"><i>'+(i+1)+'</i>'+option+'</button>').join('')+'</div>'+
+    (q.note?'<small class="note">'+q.note+'</small>':''),n);
+  portrait(panel.querySelector('canvas'),q.id);
+  panel.querySelectorAll('[data-pick]').forEach((button,i)=>button.onclick=()=>{
+    if(current()!==q||K.bossOn()||layer.hidden)return;
+    picks.push(i);phase='reply';save();paint();reaction();
+  });
+}
+function reaction(){
+  const i=picks.length-1,q=rounds[i];
+  const [,gain,lines]=reply(i);
+  const end=done(),person=q.spot?phone:npcs[q.id];
+  const followup=end?(total()>=threshold?script.promoted:script.party):q.bridge;
+  show('response',byline(q,i)+
+    '<h2 id="title"><b class="'+(gain<0?'minus':'plus')+'">'+delta(gain)+'</b> '+number(total())+' из '+maxScore+'</h2>'+
+    '<div class="speech">'+dialogue(lines)+'</div>'+
+    '<div class="bridge">'+(end?'<div class="epilogue">Решение директора</div>':'')+dialogue(followup)+'</div>'+
+    '<div class="step"><button id="continue">'+(end?'Мой результат':current().go)+arrow+'</button></div>',person);
+  portrait(panel.querySelector('canvas'),q.id);
+  $('continue').onclick=()=>{
+    if(K.bossOn())return;
+    phase='map';save();
+    if(end)result();
+    else{close();walk()}
+  };
+}
+
 function award(){
   const score=total();
-  if(score===100)return factory?['Богиня дедлайнов','Даже «срочно» ждёт, пока я допью кофе.']:
-    ['Богиня согласований','Я получила «ок» с первого раза. Письменно.'];
-  if(score>=threshold)return factory?['Королева запуска','Спасла январь. В феврале меня не ищите.']:
-    ['Укротительница правок','Клиент сказал «всё супер». И поставил точку.'];
-  if(factory&&picks[3]===0)return ['Продюсер караоке','Записала сольник финотдела в расходы на блогеров.'];
-  if(!factory&&picks[4]===1)return ['Королева сантехники','Продвигала крем. Продала три смесителя.'];
+  if(factory)return script.cards[score];
+  if(score===100)return ['Богиня согласований','Я получила «ок» с первого раза. Письменно.'];
+  if(score>=threshold)return ['Укротительница правок','Клиент сказал «всё супер». И поставил точку.'];
+  if(picks[4]===1)return ['Королева сантехники','Продвигала крем. Продала три смесителя.'];
   if(score>=40)return ['Святая покровительница созвонов','Могла бы стать письмом, но выбрала карьеру.'];
   return ['Богиня «после праздников»','Планы на январь есть. Сам январь пока не в курсе.'];
 }
@@ -286,7 +365,7 @@ function verdict(){
   return total()>=threshold?(factory?'Повышение! Теперь ты глава маркетинга.':'Повышение! Теперь ты ведёшь «Росу».'):'В этот раз без повышения';
 }
 function duel(){
-  return rival===null?'':total()===rival?'Ничья! По '+rival+' из 100.':
+  return rival===null?'':total()===rival?'Ничья! У обоих '+number(rival)+' из '+maxScore+'.':
     total()>rival?'Ты впереди на '+(total()-rival)+'!':'До счёта друга ещё '+(rival-total)+'.';
 }
 // Одну и ту же открытку показываем в игре, сохраняем и отдаём через меню телефона.
@@ -326,10 +405,20 @@ function drawCard(canvas,title,motto){
   ctx.save();ctx.beginPath();ctx.arc(540,187,130,0,Math.PI*2);ctx.clip();
   ctx.drawImage(avatar,410,57,260,260);ctx.restore();
   type(hero+'  /  '+(factory?'Завод «Роса»':'Агентство «Родные»'),540,376,36,gold);
-  type(title,540,489,135,cream,961,true);
-  type(motto,540,600,41,cream,951);
+  // Длинные подписи делим на строки, чтобы их было видно и на телефоне.
+  ctx.font='600 40px "Onest Local", Arial';
+  const two=ctx.measureText(motto).width>950;
+  type(title,540,two?471:489,Math.min(135,2900/title.length),cream,961,true);
+  if(two){
+    const words=motto.split(' ');
+    const breaks=words.slice(1).map((_,j)=>[words.slice(0,j+1).join(' '),words.slice(j+1).join(' ')]);
+    ctx.font='600 40px "Onest Local", Arial';
+    const width=pair=>Math.max(...pair.map(t=>ctx.measureText(t).width));
+    const pair=breaks.sort((a,b)=>width(a)-width(b))[0];
+    pair.forEach((s,j)=>type(s,540,571+j*46,40,cream,955));
+  }else type(motto,540,600,41,cream,951);
   ctx.fillStyle=gold;ctx.beginPath();ctx.roundRect(326,661,428,111,63);ctx.fill();
-  type(total()+' / 100',540,722,72,wine);
+  type(number(total())+' / '+maxScore,540,722,72,wine);
   type(verdict(),540,825,42,cream);
   type('СДЕЛАЙТЕ ВИРУСНО!   ✦   СЁСТРЫ',540,895,27,gold);
 }
@@ -337,17 +426,17 @@ function result(){
   const [title,motto]=award();
   const duelLine=duel();
   show('result',
-    '<div class="last">'+lineOfReply()+'</div>'+
-    '<h2 id="title" class="sr">'+title+'. '+motto+' '+total()+' из 100. '+verdict()+'</h2>'+
+    (factory?'<div class="cardCaption">Твой результат</div>':'<div class="last">'+lineOfReply()+'</div>')+
+    '<h2 id="title" class="sr">'+title+'. '+motto+' '+number(total())+' из '+maxScore+'. '+verdict()+'</h2>'+
     '<canvas id="card" width="1080" height="960" aria-hidden="true"></canvas>'+
     '<div id="status" role="status">'+duelLine+'</div>'+
     '<div class="share"><button id="send">Поделиться</button><button id="png">Скачать PNG</button></div>'+
     '<div class="again"><button id="replay">Ещё раз</button><a href="?side='+other+'">За '+otherName+' →</a></div>');
-  portrait(panel.querySelector('.last canvas'),rounds.at(-1).id);
+  if(!factory)portrait(panel.querySelector('.last canvas'),rounds.at(-1).id);
   const card=$('card'),status=$('status'),send=$('send'),png=$('png');
   drawCard(card,title,motto);
   const link='https://scsstrs-ai.github.io/sdelayte-virusno/ofis/?side='+role+'&beat='+total();
-  const text='Я — '+title+'. '+total()+' из 100 в «Сделайте вирусно!». '+(total()===100?'Повторишь?':'Обгонишь меня?')+' '+link;
+  const text='Я — '+title+'. '+number(total())+' из '+maxScore+' в «Сделайте вирусно!». '+(total()===maxScore?'Повторишь?':'Обгонишь меня?')+' '+link;
   let file;
   function render(){
     if(!card.isConnected)return;
@@ -384,18 +473,20 @@ function result(){
   $('replay').onclick=restart;
 }
 function restart(){
-  picks=[];[p.x,p.y]=spawn;W.camInit=false;
+  picks=[];phase='map';[p.x,p.y]=spawn;W.camInit=false;
   save();close();paint();
 }
 function menu(){
   show('menu','<h2 id="title">До курантов</h2>'+
-    '<p>Нажми на имя или иди стрелками. Чтобы заговорить, нажми E. За ответ — 0, 10 или 20 очков. С 70 тебя повысят.</p>'+
+    '<p>Нажми на имя или иди стрелками. Чтобы заговорить, нажми E. '+(factory?script.rules:'За ответ — 0, 10 или 20 очков. С 70 тебя повысят.')+'</p>'+
     '<nav><button id="back">Вернуться в игру</button>'+
+    (factory?'<button id="opening">Посмотреть знакомство</button>':'')+
     '<a href="?side='+other+'">Играть за '+otherName+'</a>'+
     '<a href="?side=dvor">Во двор к мини-играм</a>'+
     '<a href="?side='+role+'&mode=story">Длинная версия · пять дней</a>'+
     '<a href="../">На главную</a></nav>');
   $('back').onclick=close;
+  if(factory)$('opening').onclick=()=>intro();
 }
 $('identity').onclick=menu;
 $('follow').onclick=()=>{W.pan=null;cv.focus()};
@@ -416,12 +507,27 @@ const boss=K.boss;
 K.boss=show=>{
   boss(show);W.paused=K.bossOn();W.keys={};
   $('world').inert=W.paused||!layer.hidden;layer.inert=W.paused;sound();
+  if(W.paused&&phoneAudio){phoneAudio.close().catch(()=>{});phoneAudio=null}
 };
 $('hideGame').onclick=()=>K.boss(true);
 W.resize();W.bind();paint();W.start();save();
-new ResizeObserver(()=>{W.resize();if(W.speaker)W.spaceAbove=W.vh}).observe(stage);
+new ResizeObserver(()=>{
+  W.resize();
+  if(W.speaker)W.spaceAbove=W.vh;
+  W.draw();
+}).observe(stage);
+const more=$('readFurther');
+function checkScroll(){
+  more.hidden=layer.hidden||panel.scrollHeight-panel.clientHeight-panel.scrollTop<5;
+}
+panel.addEventListener('scroll',checkScroll,{passive:true});
+new ResizeObserver(checkScroll).observe(panel);
+new MutationObserver(checkScroll).observe(panel,{childList:true});
+more.onclick=()=>panel.scrollBy({top:Math.max(70,panel.clientHeight-52),behavior:K.reduced?'instant':'smooth'});
 addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
-if(done())result();
+if(factory&&!introduced)intro();
+else if(factory&&phase==='reply')reaction();
+else if(done())result();
 else if(params.has('menu'))menu();
 if(K.temporary)K.toast('Прогресс сохранится только до закрытия страницы.');
 })();
